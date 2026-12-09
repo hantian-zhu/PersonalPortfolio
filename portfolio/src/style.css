@@ -31,10 +31,13 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
   border-bottom: 1px solid var(--line);
 }
 .name-secondary { color: var(--muted); font-size: .9375rem; font-weight: 500; }
-h1, h2, h3 { line-height: 1.3; }
-h1 { font-size: clamp(2.15rem, 4vw, 3rem); font-weight: 630; margin-top: 4px; }
-:lang(en) h1 { letter-spacing: -.035em; }
-:lang(zh-CN) h1 { letter-spacing: .035em; }
+h1, h2, h3 {
+  font-family: "Noto Serif SC Variable", "Songti SC", SimSun, Georgia, serif;
+  line-height: 1.33;
+}
+h1 { font-size: clamp(2.15rem, 4vw, 3rem); font-weight: 650; margin-top: 4px; }
+:lang(en) h1 { letter-spacing: -.025em; }
+:lang(zh-CN) h1 { letter-spacing: .045em; }
 .subject { margin-top: 7px; color: var(--ink); font-size: clamp(1.05rem, 1.9vw, 1.28rem); font-weight: 500; }
 .work-link {
   display: inline-flex; align-items: center; gap: 9px; margin-top: 19px; min-height: 39px; padding: 6px 12px;
@@ -60,46 +63,15 @@ h3 { font-size: clamp(1.12rem, 2.1vw, 1.37rem); font-weight: 600; margin-top: 4p
 .project-action { font-weight: 600; color: var(--accent); white-space: nowrap; }
 .project-link:hover .project-action { text-decoration: underline; text-underline-offset: 3px; }
 
-.preview { border: 1px solid #ffffff12; height: auto; aspect-ratio: 2.25; border-radius: 9px; overflow: hidden; }
-.preview-zeekr { display: grid; grid-template-columns: .78fr 1.22fr; gap: clamp(10px, 2.4vw, 28px); align-items: center; background: radial-gradient(ellipse at 12% 100%, #3b2f29, transparent 68%), #161a22; color: #f7f5f0; padding: clamp(14px, 2.7vw, 30px); }
-.zeekr-copy > span, .mini-title { display: block; font-size: .65rem; font-weight: 750; letter-spacing: .09em; }
-.zeekr-copy > span { color: #fed091; }
-.zeekr-copy strong { display: block; font-size: clamp(1.8rem, 4vw, 3.1rem); line-height: 1.1; letter-spacing: -.06em; margin-top: 8px; }
-.zeekr-copy strong span { font-size: .55em; color: #ffc785; }
-.charge-meter { margin: 5px 0; height: 5px; background: #4a4650; border-radius: 8px; }
-.charge-meter i { display: block; width: 62%; height: 5px; border-radius: inherit; background: #ffbc6d; }
-.zeekr-copy small { font-size: .7rem; color: #d5ccd6; }
-.zeekr-board { min-width: 0; align-self: center; border: 1px solid #414658; border-radius: 10px; background: #242936; padding: 9px; font-size: .69rem; }
-.zeekr-board > div { display: flex; align-items: center; gap: 5px; padding: 5px 0; }
-.zeekr-board > div + div { border-top: 1px solid #414658; }
-.zeekr-board .board-header { font-weight: 740; font-size: .64rem; letter-spacing: .06em; justify-content: space-between; }
-.board-header span { color: #fed091; font-size: .5rem; }
-.zeekr-board b { color: #e0d7de; margin-left: auto; font-size: .625rem; font-weight: 500; white-space: nowrap; }
-.point { background: #8795b1; width: 5px; height: 5px; flex: none; border-radius: 50%; }
-.active-point { background: #ffbf74; }
+.preview { border: 1px solid #ffffff12; height: auto; aspect-ratio: 16 / 9; border-radius: 9px; overflow: hidden; }
+.preview-screenshot { background: #101113; }
+.preview-screenshot img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .preview-social { position: relative; background: #294637; isolation: isolate; }
 .preview-social img { position: absolute; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 48%; }
 .preview-social::after { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(92deg, #0d251ce8, #132e2288 37%, transparent 72%); }
 .social-caption { padding: clamp(15px, 3vw, 32px); color: #fff; position: absolute; bottom: 0; }
 .social-caption strong { display: block; font-size: clamp(1.2rem, 3vw, 1.85rem); line-height: 1.1; letter-spacing: -.025em; }
 .social-caption span { display: block; margin-top: 7px; color: #e0ebcf; font-size: .73rem; font-weight: 600; }
-.preview-allianz, .preview-temu { display: grid; place-items: center; padding: clamp(15px, 2.7vw, 29px); }
-.preview-allianz { background: radial-gradient(ellipse at 75% 22%, #233a51, transparent 66%), #171f2a; }
-.allianz-window, .temu-window { width: min(100%, 350px); background: #18232e; border: 1px solid #3c5366; border-radius: 9px; padding: 11px 14px; box-shadow: 0 8px 22px #070d1750; }
-.preview-allianz .mini-title { color: #a9caeb; }
-.member-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin: 8px 0; }
-.member-stats div { padding: 4px 8px; border: 1px solid #3c5366; background: #243745; border-radius: 5px; }
-.member-stats span { display: block; color: #b9c9db; font-size: .66rem; }
-.member-stats strong { color: #f0f6ff; font-size: clamp(.95rem, 2.2vw, 1.36rem); }
-.mini-path { display: flex; align-items: center; gap: 4px; color: #d1e6f8; font-size: .635rem; white-space: nowrap; }
-.mini-path span { background: #263f54; border-radius: 4px; padding: 3px 5px; }
-.mini-path i { height: 1px; flex: 1; background: #7290a7; }
-.preview-temu { background: radial-gradient(ellipse at 85% 8%, #4b3429, transparent 67%), #261f1d; }
-.temu-window { background: #2f241f; border-color: #63463a; box-shadow: 0 8px 22px #160b064d; }
-.preview-temu .mini-title { color: #f3ba98; }
-.canvas-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; margin-top: 8px; }
-.canvas-grid span { border: 1px solid #684b3d; color: #f4ccb2; border-radius: 4px; background: #42312a; padding: 7px 5px; font-size: .66rem; line-height: 1.15; font-weight: 660; }
-
 .footer { display: flex; justify-content: space-between; gap: 12px; border-top: 1px solid var(--line); padding-block: 16px 25px; color: var(--muted); font-size: .875rem; }
 @media (max-width: 680px) {
   .shell { width: calc(100% - 36px); }
@@ -107,7 +79,6 @@ h3 { font-size: clamp(1.12rem, 2.1vw, 1.37rem); font-weight: 600; margin-top: 4p
   .intro { grid-template-columns: 1fr; gap: 23px; padding-block: 28px; }
   .intro-bio { padding-inline-start: 13px; }
   .projects { grid-template-columns: 1fr; gap: 14px; }
-  .preview { aspect-ratio: 1.95; min-height: 155px; }
   .work { padding-block: 21px 29px; }
 }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }

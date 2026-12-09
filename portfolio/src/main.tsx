@@ -4,11 +4,12 @@ import "@fontsource/ibm-plex-sans/latin-400.css"
 import "@fontsource/ibm-plex-sans/latin-500.css"
 import "@fontsource/ibm-plex-sans/latin-600.css"
 import "@fontsource-variable/noto-sans-sc"
+import "@fontsource-variable/noto-serif-sc"
 import "./style.css"
 
 const projects = [
   {
-    id: "zeekr-flow", title: "ZEEKR Flow", preview: "zeekr",
+    id: "zeekr-flow", title: "ZEEKR Flow",
     label: ["EV charging coordination", "公共充电协同"],
     description: [
       "An interactive prototype for sharing charging status, coordinating arrivals and rewarding contributions.",
@@ -18,7 +19,7 @@ const projects = [
     action: ["Explore prototype", "查看原型"],
   },
   {
-    id: "social-unlock", title: "Social Unlock", preview: "social",
+    id: "social-unlock", title: "Social Unlock",
     label: ["Prezzee course collaboration", "Prezzee 课程合作项目"],
     description: [
       "Group prices, gifted places and optional buddies make it easier to say yes to a social invitation.",
@@ -28,7 +29,7 @@ const projects = [
     action: ["Explore prototype", "体验原型"],
   },
   {
-    id: "allianz", title: "Allianz Loyalty", preview: "allianz",
+    id: "allianz", title: "Allianz Loyalty",
     label: ["Information systems design", "信息系统设计"],
     description: [
       "A policy-event simulator that lets you follow points, tier upgrades and voucher redemptions through to the member record.",
@@ -38,7 +39,7 @@ const projects = [
     action: ["Run simulation", "体验流程"],
   },
   {
-    id: "temu", title: "Temu Platform Strategy", preview: "temu",
+    id: "temu", title: "Temu Platform Strategy",
     label: ["Digital business model", "数字商业模式分析"],
     description: [
       "An interactive Lean Canvas and marketplace analysis of growth, network effects and governance trade-offs.",
@@ -55,32 +56,14 @@ const savedLanguage = () => {
 
 const socialArtwork = new URL("social-unlock-preview.jpg", document.baseURI).href
 
-function ProjectPreview({ type }: { type: typeof projects[number]["preview"] }) {
-  if (type === "social") return <div className="preview preview-social" aria-hidden="true">
+function ProjectPreview({ id }: { id: typeof projects[number]["id"] }) {
+  if (id === "social-unlock") return <div className="preview preview-social" aria-hidden="true">
     <img src={socialArtwork} alt="" width="1440" height="960" />
     <div className="social-caption"><strong>Make room<br />for connection.</strong><span>Social Unlock · Prezzee concept</span></div>
   </div>
 
-  if (type === "zeekr") return <div className="preview preview-zeekr" aria-hidden="true">
-    <div className="zeekr-copy"><span>CHARGING SESSION</span><strong>62<span>%</span></strong><div className="charge-meter"><i /></div><small>Battery state of charge</small></div>
-    <div className="zeekr-board">
-      <div className="board-header">PEER NET <span>SIMULATION</span></div>
-      <div><span className="point active-point" /> Bondi Junction <b>Stall A4</b></div>
-      <div><span className="point" /> Eastgardens <b>Stall B1</b></div>
-      <div><span className="point" /> Rose Bay <b>Stall 1</b></div>
-    </div>
-  </div>
-
-  if (type === "allianz") return <div className="preview preview-allianz" aria-hidden="true">
-    <div className="allianz-window"><div className="mini-title">MEMBER ACCOUNT</div><div className="member-stats">
-      <div><span>Available points</span><strong>300</strong></div><div><span>Member tier</span><strong>Silver</strong></div>
-    </div><div className="mini-path"><span>Policy event</span><i /><span>Points rules</span><i /><span>Account</span></div></div>
-  </div>
-
-  return <div className="preview preview-temu" aria-hidden="true">
-    <div className="temu-window"><div className="mini-title">LEAN CANVAS</div><div className="canvas-grid">
-      <span>Problem</span><span>Solution</span><span>Customer segments</span><span>Cost structure</span><span>Key metrics</span><span>Revenue logic</span>
-    </div></div>
+  return <div className="preview preview-screenshot" aria-hidden="true">
+    <img src={`./previews/${id}.jpg`} alt="" width="1280" height="720" decoding="async" />
   </div>
 }
 
@@ -126,7 +109,7 @@ function App() {
         <div className="projects">
           {projects.map(project => <article key={project.id} className="project">
             <a href={`./${project.id}/`} className="project-link">
-              <ProjectPreview type={project.preview} />
+              <ProjectPreview id={project.id} />
               <div className="project-copy">
                 <p className="discipline">{project.label[language]}</p>
                 <h3>{project.title}</h3>
