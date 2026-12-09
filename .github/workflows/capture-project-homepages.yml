@@ -44,13 +44,14 @@ jobs:
               assert(widths.every(width => width > 0));
               const nav = page.getByRole('navigation', { name: '主导航' });
               await nav.getByRole('link', { name: '项目', exact: true }).click();
-              await page.getByRole('link', { name: /信息系统/ }).click();
+              const categories = page.getByRole('navigation', { name: '项目分类' });
+              await categories.getByRole('link', { name: /信息系统/ }).click();
               assert.match(page.url(), /#projects\/systems$/);
               assert.equal(await page.locator('.project').count(), 1);
-              await page.getByRole('link', { name: /商业分析/ }).click();
+              await categories.getByRole('link', { name: /商业分析/ }).click();
               assert.match(page.url(), /#projects\/analysis$/);
               assert.equal(await page.locator('.project').count(), 1);
-              await page.getByRole('link', { name: /产品设计/ }).click();
+              await categories.getByRole('link', { name: /产品设计/ }).click();
               assert.equal(await page.locator('.project').count(), 2);
               for (const [label, heading] of [['关于我', '关于我'], ['履历', '个人履历'], ['联系我', '联系我']]) {
                 await nav.getByRole('link', { name: label, exact: true }).click();
@@ -92,7 +93,7 @@ jobs:
                   await page.screenshot({ path: 'project-previews/' + project + '.jpg', type: 'jpeg', quality: 88, animations: 'disabled' });
                   if (project === 'allianz') {
                     await page.getByRole('button', { name: '处理事件' }).click();
-                    assert.match(await page.getByRole('status').textContent(), /400 points added/);
+                    assert.match(await page.locator('.notice').textContent(), /400 points added/);
                     assert.match(await page.locator('.member-metrics dd').first().textContent(), /700/);
                   } else {
                     await page.getByText('问题', { exact: true }).click();
