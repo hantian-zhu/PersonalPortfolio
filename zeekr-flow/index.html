@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="朱汉天的 ZEEKR Flow 项目展示。公共充电协同、软性到达意向与社区激励的交互概念原型。">
+  <title>ZEEKR Flow · 朱汉天 Hantian Zhu</title>
+  <style>
+    :root{color-scheme:dark;--bg:#111318;--ink:#f7f4ec;--muted:#b7bbbf;--line:#383c45;--accent:#ffd38a}
+    *,*::before,*::after{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 system-ui,"Microsoft YaHei",sans-serif}a{color:inherit;text-underline-offset:4px}a:focus-visible{outline:2px solid var(--accent);outline-offset:6px}a:hover{color:var(--accent)}.shell{width:min(1100px,calc(100% - 48px));margin:auto}header{border-bottom:1px solid var(--line)}nav{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:16px}nav a{text-decoration:none}nav ul{display:flex;flex-wrap:wrap;gap:10px 24px;list-style:none;margin:0;padding:0}.hero{padding:clamp(64px,10vw,128px) 0 64px;background:radial-gradient(ellipse at 88% 38%,#2f302b 0%,transparent 55%);border-bottom:1px solid var(--line)}.hero-layout{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(255px,0.6fr);align-items:end;gap:40px}h1,h2,h3,p{margin:0}h1{font-size:clamp(54px,11vw,126px);line-height:1;letter-spacing:-.065em;margin:12px 0 22px}h1 span{color:var(--accent);font-weight:400}h2{font-size:clamp(28px,4vw,42px);line-height:1.2;letter-spacing:-.035em;margin:0 0 24px}h3{font-size:19px}h3+p{margin-top:8px}.lead{font-size:clamp(19px,2.6vw,27px);line-height:1.45;max-width:24em;color:var(--ink)}.meta,.english{color:var(--muted)}.meta{font-size:.875rem;letter-spacing:.06em}.english{margin-top:12px;max-width:49ch}.button{display:inline-flex;margin-top:26px;padding:11px 20px;background:var(--accent);color:#211b13;border-radius:6px;font-weight:700;text-decoration:none}.button:hover{color:#211b13;background:#ffe3b3}.context{border-left:1px solid var(--line);padding:0 0 4px 24px}.context dl{margin:0}.context dt{font-size:.8rem;color:var(--muted);margin-top:17px}.context dt:first-child{margin-top:0}.context dd{margin:4px 0 0}.area{padding:58px 0;border-bottom:1px solid var(--line)}.area p{color:var(--muted)}.steps{padding:0;margin:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.steps li{border:1px solid var(--line);border-radius:12px;padding:20px;background:#171a20}.split{display:grid;grid-template-columns:1fr 1fr;gap:32px}.split article{max-width:47ch}.split p+p{margin-top:13px}footer{padding:28px 0;color:var(--muted);font-size:.9rem}@media(max-width:710px){.hero-layout,.steps,.split{grid-template-columns:1fr}.hero-layout{gap:28px}nav{padding:12px 0}.shell{width:calc(100% - 34px)}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="shell" aria-label="项目导航">
+      <a href="#intro">ZEEKR Flow</a>
+      <ul><li><a href="#journey">体验路径</a></li><li><a href="#credits">贡献与署名</a></li></ul>
+    </nav>
+  </header>
+  <main id="intro">
+    <section class="hero" aria-labelledby="title">
+      <div class="shell hero-layout">
+        <div>
+          <p class="meta">University of Sydney · INFS6016 · Interactive concept</p>
+          <h1 id="title">ZEEKR <span>Flow</span></h1>
+          <p class="lead">让公共充电的等待可预期，让车主更容易协调到达时间。</p>
+          <p class="english" lang="en">A peer-to-peer concept for sharing charging status and coordinating arrivals at public EV charging stations.</p>
+          <a class="button" href="https://jasonwu5isme.github.io/Google-Ai-Studio-Zeekr/#demo">打开原版交互 Demo ↗</a>
+        </div>
+        <aside class="context" aria-label="项目信息">
+          <dl>
+            <dt>个人展示</dt><dd>朱汉天 <span lang="en">Hantian Zhu</span></dd>
+            <dt>交互概念原型共同制作</dt><dd>朱汉天 &amp; 吴世杰<br><span lang="en">Hantian Zhu &amp; Shijie Wu</span></dd>
+            <dt>项目类型</dt><dd>数字商业模式课程小组项目</dd>
+          </dl>
+        </aside>
+      </div>
+    </section>
+    <section class="shell area" id="journey">
+      <h2>原型体验路径</h2>
+      <ol class="steps">
+        <li><h3>发布车况</h3><p>在模拟车机中调整电量与剩余充电时间，发布本地车况帖子。</p></li>
+        <li><h3>比较并协调</h3><p>在 Peer Net 比较候选站点，回到 Soft Queue 登记预计到达意向。</p></li>
+        <li><h3>完成充电与奖励体验</h3><p>走一遍模拟充电、结算和回执流程，再到奖励商城体验兑换。</p></li>
+      </ol>
+    </section>
+    <section class="shell area" id="credits">
+      <h2>贡献与联合署名</h2>
+      <div class="split">
+        <article><h3>我的贡献 · 朱汉天</h3><p>与吴世杰共同制作交互式概念原型，将小组课程项目的充电信息共享、到达意向和虚拟激励设计集中到可操作的演示中。</p><p>个人展示版补充项目背景、体验路径与联合署名。</p></article>
+        <article><h3>课程项目与共同制作</h3><p>项目源于悉尼大学 INFS6016 的六人小组研究。交互式概念原型由朱汉天与吴世杰共同制作。</p><p lang="en">Interactive concept co-creators<br>Hantian Zhu &amp; Shijie Wu</p></article>
+      </div>
+    </section>
+    <footer class="shell">独立学生概念项目。车况、排队、支付和积分兑换均为模拟演示。</footer>
+  </main>
+</body>
+</html>
