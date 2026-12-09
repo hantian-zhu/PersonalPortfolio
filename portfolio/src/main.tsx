@@ -87,7 +87,7 @@ function App() {
 
   useEffect(() => {
     document.documentElement.lang = chinese ? "zh-CN" : "en"
-    document.title = chinese ? "Alvin Zhu 朱汉天 · 个人作品集" : "Alvin Zhu · Business Analysis & Product Portfolio"
+    document.title = chinese ? "Hantian Zhu 朱汉天 · 个人作品集" : "Hantian Zhu · Business Analysis & Product Portfolio"
     try { localStorage.setItem("portfolio-language", chinese ? "zh" : "en") } catch { /* The current view works without storage. */ }
   }, [chinese])
 
@@ -95,7 +95,7 @@ function App() {
     <a className="skip" href="#main">{choose("Skip to content", "跳到正文")}</a>
     <header className="mast">
       <div className="shell mast-inner">
-        <a className="identity" href="#main">Alvin Zhu</a>
+        <a className="identity" href="#main">Hantian Zhu</a>
         <nav aria-label={choose("Portfolio navigation", "作品集导航")}>
           <a href="#work">{choose("Projects", "项目")}</a>
           <a href="#about">{choose("About", "关于")}</a>
@@ -107,7 +107,7 @@ function App() {
       <section className="intro" aria-labelledby="portfolio-title">
         <div>
           <p className="subject">{choose("Business analysis & product design", "商业分析与产品设计")}</p>
-          <h1 id="portfolio-title">{choose("Alvin Zhu", "朱汉天")} <span>{choose("朱汉天", "Alvin Zhu")}</span></h1>
+          <h1 id="portfolio-title">{choose("Hantian Zhu", "朱汉天")} <span>{choose("朱汉天", "Hantian Zhu")}</span></h1>
           <p className="lead">{choose("Selected work in product design, platform strategy and information systems.", "这里收录了我的产品设计、平台分析和信息系统原型。")}</p>
         </div>
         <a className="work-link" href="#work">{choose("Browse projects", "浏览项目")} <span aria-hidden="true">↓</span></a>
@@ -130,10 +130,10 @@ function App() {
       </section>
       <section id="about" className="about" aria-labelledby="about-heading">
         <h2 id="about-heading">{choose("About", "关于我")}</h2>
-        <div><p>{choose("I’m Alvin Zhu (Hantian Zhu). My Master of Commerce studies at the University of Sydney focus on Business Information Systems.", "我是朱汉天（Alvin Zhu），在悉尼大学 Master of Commerce 主修 Business Information Systems。")}</p><p>{choose("My work combines user research, business models and process design with interactive prototypes.", "我做的项目涉及用户研究、商业模式分析和流程设计，也会把方案做成交互原型，让人可以实际操作。")}</p></div>
+        <div><p>{choose("I’m Hantian Zhu. My Master of Commerce studies at the University of Sydney focus on Business Information Systems.", "我是朱汉天（Hantian Zhu），在悉尼大学 Master of Commerce 主修 Business Information Systems。")}</p><p>{choose("My work combines user research, business models and process design with interactive prototypes.", "我做的项目涉及用户研究、商业模式分析和流程设计，也会把方案做成交互原型，让人可以实际操作。")}</p></div>
       </section>
     </main>
-    <footer className="shell footer"><span>Alvin Zhu · 朱汉天</span><a href="https://github.com/z1838716443-jpg/PersonalPortfolio">GitHub <span aria-hidden="true">↗</span></a></footer>
+    <footer className="shell footer"><span>Hantian Zhu · 朱汉天</span><a href="https://github.com/z1838716443-jpg/PersonalPortfolio">GitHub <span aria-hidden="true">↗</span></a></footer>
   </>
 }
 
