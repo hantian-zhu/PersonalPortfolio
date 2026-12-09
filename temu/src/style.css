@@ -7,3 +7,29 @@ a{text-underline-offset:4px}nav a:hover,details a:hover{text-decoration:underlin
 .dark{background:#262f28;color:#f4f5ec}.dark .intro p{color:#d1dacd}.choices{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:16px}.choices button{cursor:pointer;border:1px solid currentColor;border-radius:999px;padding:8px 14px}.choices button[aria-pressed=true]{background:var(--ink);color:white}.dark .choices button[aria-pressed=true]{color:var(--ink);background:#dce8b2}
 .result{display:grid;grid-template-columns:1fr 1fr;gap:24px;border:1px solid #758270;padding:clamp(18px,4vw,34px);border-radius:10px;background:#323c32}.result p,.result h3{margin-top:6px}.result .overline{color:#dce8b2}.risk{background:#fcf4e8;border-color:#ded3c4}.conclusion .card{margin-top:25px;max-width:57ch}
 @media(max-width:640px){.shell{width:calc(100% - 32px)}.result{grid-template-columns:1fr}}
+
+:root { font-family:"Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif; }
+.case-nav { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; min-height:68px; padding-block:12px; font-size:.92rem; }
+.case-back { font-weight:700; }
+.hero { background:#f6f3eb; padding: clamp(37px, 5.5vw, 72px) 0 24px; }
+.study-overview > .overline { color:var(--orange); }
+.hero h1 { font-family:Georgia, "Noto Serif CJK SC", "Songti SC", SimSun, serif; font-size:clamp(2.35rem, 5.3vw, 4.5rem); font-weight:500; margin:10px 0 24px; max-width:none; line-height:1.18; letter-spacing:-.045em; }
+:lang(zh-CN) .hero h1 { letter-spacing:-.015em; }
+:lang(zh-CN) .hero h1 em { font-style:normal; }
+.study-abstract { display:flex; align-items:start; justify-content:space-between; flex-wrap:wrap; gap:12px 25px; padding-block:17px; border-top:1px solid var(--line); }
+.hero .lead { max-width:55ch; font-size:clamp(1rem, 1.75vw, 1.15rem); color:#474e44; }
+.hero .cta { margin:0; border-radius:0; }
+.study-questions { display:grid; grid-template-columns:repeat(3, 1fr); gap:0; margin-top:8px; border-block:1px solid #bcb9ad; }
+.study-questions > div { min-width:0; padding:15px 17px; }
+.study-questions > div:first-child { padding-inline-start:0; }
+.study-questions > div + div { border-inline-start:1px solid #bcb9ad; }
+.study-questions dt { font-size:.96rem; font-weight:700; }
+.study-questions dt a:hover { text-decoration:underline; }
+.study-questions dd { font-size:.85rem; color:#545e54; margin-top:4px; }
+#canvas h2 { font-size:clamp(1.6rem, 4vw, 2.8rem); }
+@media (max-width:540px) {
+  .hero h1 { font-size:clamp(1.8rem, 7.3vw, 2.45rem); }
+  .study-questions { grid-template-columns:1fr; }
+  .study-questions > div { padding:11px 0; }
+  .study-questions > div + div { border-inline-start:0; border-top:1px solid var(--line); }
+}

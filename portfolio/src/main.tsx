@@ -7,121 +7,233 @@ import "@fontsource-variable/noto-sans-sc"
 import "@fontsource-variable/noto-serif-sc"
 import "./style.css"
 
+type Language = "zh" | "en"
+type Copy = readonly [string, string]
+type Category = "all" | "product" | "systems" | "analysis"
+type Page = "home" | "projects" | "about" | "resume" | "contact"
+type Translate = (zh: string, en: string) => string
+
+const profile = "https://github.com/z1838716443-jpg"
+const repository = profile + "/PersonalPortfolio"
+const pages: Record<Page, Copy> = {
+  home: ["首页", "Home"], projects: ["项目", "Projects"], about: ["关于我", "About"],
+  resume: ["履历", "Résumé"], contact: ["联系我", "Contact"],
+}
+const categories: Record<Category, Copy> = {
+  all: ["全部项目", "All projects"], product: ["产品设计", "Product design"],
+  systems: ["信息系统", "Information systems"], analysis: ["商业分析", "Business analysis"],
+}
 const projects = [
   {
-    id: "zeekr-flow", title: "ZEEKR Flow",
-    label: ["EV charging coordination", "公共充电协同"],
-    description: [
-      "An interactive prototype for sharing charging status, coordinating arrivals and rewarding contributions.",
-      "通过车况共享、预计到达与积分激励，让车主更容易协调公共充电。",
-    ],
-    role: ["Co-created prototype", "共同制作 · 朱汉天 & 吴世杰"],
-    action: ["Explore prototype", "查看原型"],
+    id: "zeekr-flow", category: "product",
+    title: ["极氪 Flow · 公共充电协同", "ZEEKR Flow · EV charging coordination"],
+    description: ["共享充电状态和预计到达时间，帮助车主协调公共充电。", "Help EV drivers coordinate public charging with shared status and arrival estimates."],
+    action: ["体验充电原型", "Explore charging prototype"],
   },
   {
-    id: "social-unlock", title: "Social Unlock",
-    label: ["Prezzee course collaboration", "Prezzee 课程合作项目"],
-    description: [
-      "Group prices, gifted places and optional buddies make it easier to say yes to a social invitation.",
-      "用团购价、赠送名额和可选陪伴伙伴，降低第一次参与社交活动的门槛。",
-    ],
-    role: ["Group researcher and portfolio prototype", "小组研究员 · 交互原型"],
-    action: ["Explore prototype", "体验原型"],
+    id: "social-unlock", category: "product",
+    title: ["Prezzee · 社交解锁", "Prezzee · Social Unlock"],
+    description: ["用团购价、赠送名额与同行伙伴，降低第一次参加社交活动的门槛。", "Make a first social outing easier with group pricing, gifted places and an optional buddy."],
+    action: ["体验社交原型", "Explore social prototype"],
   },
   {
-    id: "allianz", title: "Allianz Loyalty",
-    label: ["Information systems design", "信息系统设计"],
-    description: [
-      "A policy-event simulator that lets you follow points, tier upgrades and voucher redemptions through to the member record.",
-      "从保单事件出发，追踪积分到账、等级变化与优惠券兑换。",
-    ],
-    role: ["Course prototype", "课程原型 · 规则与流程"],
-    action: ["Run simulation", "体验流程"],
+    id: "allianz", category: "systems",
+    title: ["安联 · 会员积分系统", "Allianz · Loyalty system"],
+    description: ["模拟一笔保单事件，追踪积分到账、会员等级与优惠券兑换。", "Process a policy event and follow the resulting points, tier and voucher transactions."],
+    action: ["运行积分模拟", "Run the simulation"],
   },
   {
-    id: "temu", title: "Temu Platform Strategy",
-    label: ["Digital business model", "数字商业模式分析"],
-    description: [
-      "An interactive Lean Canvas and marketplace analysis of growth, network effects and governance trade-offs.",
-      "结合 Lean Canvas 和多边市场模型，分析增长、留存与治理之间的取舍。",
-    ],
-    role: ["Individual analysis", "个人报告 · 交互案例"],
-    action: ["Explore case", "查看案例"],
+    id: "temu", category: "analysis",
+    title: ["Temu · 平台增长与治理", "Temu · Platform growth and governance"],
+    description: ["用精益画布与多边市场模型，分析低价获客、复购与平台治理之间的取舍。", "Use a Lean Canvas and marketplace model to explore the trade-offs between acquisition, repeat buying and governance."],
+    action: ["阅读交互案例", "Read the interactive case"],
   },
 ] as const
 
-const savedLanguage = () => {
-  try { return localStorage.getItem("portfolio-language") !== "en" } catch { return true }
+const education = [
+  { period: ["2025 年 8 月起", "From August 2025"], title: ["悉尼大学", "University of Sydney"], detail: ["商学硕士 · 商业信息系统", "Master of Commerce · Business Information Systems"] },
+  { period: ["本科", "Undergraduate"], title: ["纽卡斯尔大学", "University of Newcastle"], detail: ["经新加坡 PSB Academy 修读", "Studied through PSB Academy, Singapore"] },
+] as const
+const capability = [
+  { title: ["研究与分析", "Research and analysis"], detail: ["梳理用户需求、业务证据和商业模式，形成有依据的判断。", "Bring user needs, business evidence and models together to make a reasoned case."] },
+  { title: ["流程与系统", "Process and systems"], detail: ["把业务规则转化为流程、系统组件和可追踪的数据变化。", "Make rules explicit through workflows, system components and traceable data changes."] },
+  { title: ["原型与验证", "Prototyping and validation"], detail: ["用交互原型呈现关键步骤，检验产品构想和业务规则。", "Use interactive prototypes to walk through key steps and test product ideas and business rules."] },
+] as const
+
+function preference(key: string) {
+  try { return localStorage.getItem(key) } catch { return null }
 }
 
-const socialArtwork = new URL("social-unlock-preview.jpg", document.baseURI).href
+function readRoute() {
+  const [section, filter] = window.location.hash.slice(1).split("/")
+  const slug = section === "work" ? "projects" : section
+  const page: Page = Object.prototype.hasOwnProperty.call(pages, slug) ? slug as Page : "home"
+  const category: Category = page === "projects" && Object.prototype.hasOwnProperty.call(categories, filter) ? filter as Category : "all"
+  return { page, category }
+}
 
-function ProjectPreview({ id }: { id: typeof projects[number]["id"] }) {
-  if (id === "social-unlock") return <div className="preview preview-social" aria-hidden="true">
-    <img src={socialArtwork} alt="" width="1440" height="960" />
-    <div className="social-caption"><strong>Make room<br />for connection.</strong><span>Social Unlock · Prezzee concept</span></div>
-  </div>
+const arrow = <span aria-hidden="true">↗</span>
+const next = <span aria-hidden="true">→</span>
+const projectHref = (id: string, language: Language) => `./${id}/${language === "en" && (id === "allianz" || id === "temu") ? "?lang=en" : ""}`
 
-  return <div className="preview preview-screenshot" aria-hidden="true">
-    <img src={`./previews/${id}.jpg`} alt="" width="1280" height="720" decoding="async" />
-  </div>
+function ProjectCard({ project, language, compact = false }: { project: typeof projects[number], language: Language, compact?: boolean }) {
+  const index = language === "zh" ? 0 : 1
+  const t: Translate = (zh, en) => language === "zh" ? zh : en
+  return <article className={`project project-${project.id}${compact ? " project-compact" : ""}`}>
+    <a className="project-link" href={projectHref(project.id, language)}>
+      <div className="preview">
+        {project.id === "social-unlock" ?
+          <><img src="./social-unlock-preview.jpg" alt="" width="1440" height="960" decoding="async" /><div className="social-caption"><strong>{t("留一个位置，", "Make room")}<br />{t("一起见面。", "for connection.")}</strong><span>{t("社交解锁 · Prezzee 课程合作", "Social Unlock · Prezzee collaboration")}</span></div></> :
+          <img src={`./previews/${project.id}.jpg`} alt="" width="1280" height="720" decoding="async" />}
+      </div>
+      <div className="project-copy">
+        <p className="eyebrow">{categories[project.category][index]}</p>
+        <h3>{project.title[index]}</h3>
+        <p>{project.description[index]}</p>
+        <span className="project-action">{project.action[index]} {arrow}</span>
+      </div>
+    </a>
+  </article>
+}
+
+function PageHead({ title, summary }: { title: string, summary: string }) {
+  return <div className="page-head"><h1>{title}</h1><p>{summary}</p></div>
+}
+
+function Home({ language, t }: { language: Language, t: Translate }) {
+  return <>
+    <section className="home-hero" aria-labelledby="home-title">
+      <div className="hero-copy">
+        <p className="eyebrow">{t("商业信息系统 · 个人作品集", "Business information systems · Portfolio")}</p>
+        <h1 id="home-title">{t("商业分析与", "Business analysis")}<br />{t("数字产品设计", "& digital product design")}</h1>
+        <p>{t("我从用户需求和业务流程出发，用交互原型呈现方案，用商业模型分析增长与经营决策。", "I start with user needs and business processes, then build interactive prototypes and analyse decisions through business models.")}</p>
+        <div className="actions"><a className="button primary" href="#projects">{t("浏览项目", "Explore projects")} {next}</a><a className="text-link" href="#about">{t("关于我", "About me")} {next}</a></div>
+      </div>
+      <div className="intro-mark">
+        <span className="mark-axis" aria-hidden="true" />
+        <div className="mark-text"><span>{t("悉尼大学", "University of Sydney")}</span><strong>{t("商业信息系统", "Business Information Systems")}</strong><span>{t("商学硕士方向", "Master of Commerce")}</span></div>
+      </div>
+    </section>
+    <section className="selected" aria-labelledby="selected-title">
+      <div className="section-head"><h2 id="selected-title">{t("项目选集", "Selected projects")}</h2><a className="text-link" href="#projects">{t("按类别浏览", "Browse by category")} {next}</a></div>
+      <div className="work-grid">{projects.map(project => <ProjectCard key={project.id} project={project} language={language} />)}</div>
+    </section>
+  </>
+}
+
+function Projects({ category, language, t }: { category: Category, language: Language, t: Translate }) {
+  const index = language === "zh" ? 0 : 1
+  const items = category === "all" ? projects : projects.filter(project => project.category === category)
+  return <>
+    <PageHead title={t("项目", "Projects")} summary={t("从需求研究、交互原型到平台商业分析。", "Work across user research, interactive prototyping and platform analysis.")} />
+    <nav className="category-nav" aria-label={t("项目分类", "Project categories")}>
+      {(Object.keys(categories) as Category[]).map(key => <a key={key} href={key === "all" ? "#projects" : "#projects/" + key} aria-current={category === key ? "page" : undefined}>{categories[key][index]} <span>{key === "all" ? projects.length : projects.filter(project => project.category === key).length}</span></a>)}
+    </nav>
+    <div className={`work-grid projects-view${items.length === 1 ? " single-project" : ""}`}>
+      {items.map(project => <ProjectCard key={project.id} project={project} language={language} compact={items.length === 1} />)}
+    </div>
+  </>
+}
+
+function About({ language, t }: { language: Language, t: Translate }) {
+  const index = language === "zh" ? 0 : 1
+  return <>
+    <PageHead title={t("关于我", "About me")} summary={t("把业务问题拆清楚，再做出可以体验、可以讨论的方案。", "Break down a business problem, then make a solution people can try and discuss.")} />
+    <div className="about-layout">
+      <section className="about-identity" aria-labelledby="about-name">
+        <div className="monogram" aria-hidden="true">HZ</div>
+        <h2 id="about-name">{t("朱汉天", "Hantian Zhu")}</h2>
+        <p>{t("悉尼大学 · 商业信息系统", "University of Sydney · Business Information Systems")}</p>
+        <a className="text-link" href="#resume">{t("查看履历", "View résumé")} {next}</a>
+      </section>
+      <section className="about-context" aria-labelledby="approach">
+        <h2 id="approach">{t("我怎么做项目", "How I approach projects")}</h2>
+        <p>{t("我在悉尼大学学习商业信息系统，作品涉及用户研究、信息系统设计与数字商业模式。做项目时，我会先弄清参与者的需求与限制，再用流程、模型或交互原型检验方案。", "I study Business Information Systems at the University of Sydney. My work spans user research, systems design and digital business models. I start by understanding what people need and what constrains them, then use a workflow, model or prototype to test the approach.")}</p>
+        <dl className="capabilities">{capability.map(item => <div key={item.title[1]}><dt>{item.title[index]}</dt><dd>{item.detail[index]}</dd></div>)}</dl>
+      </section>
+    </div>
+  </>
+}
+
+function Resume({ language, t }: { language: Language, t: Translate }) {
+  const index = language === "zh" ? 0 : 1
+  return <>
+    <PageHead title={t("个人履历", "Résumé")} summary={t("朱汉天 · 商业分析与信息系统", "Hantian Zhu · Business analysis and information systems")} />
+    <div className="resume">
+      <section aria-labelledby="experience"><h2 id="experience">{t("实习经历", "Experience")}</h2>
+        <article className="resume-entry"><p>{t("2026 年 12 月起", "From December 2026")}</p><div><h3>{t("立信会计师事务所", "BDO China")}</h3><strong>{t("能源与可持续发展咨询实习", "Energy & Sustainability Consulting Intern")}</strong><p>{t("参与行业资料调研、渠道核查和进口数据分析，整理证据并归纳业务建议。", "Research industry information, verify market channels and analyse import data to support business recommendations.")}</p></div></article>
+      </section>
+      <section aria-labelledby="education"><h2 id="education">{t("教育背景", "Education")}</h2>
+        {education.map(item => <article className="resume-entry" key={item.title[1]}><p>{item.period[index]}</p><div><h3>{item.title[index]}</h3><p>{item.detail[index]}</p></div></article>)}
+      </section>
+      <section aria-labelledby="resume-projects"><h2 id="resume-projects">{t("相关项目", "Project work")}</h2>
+        <ul className="resume-projects">{projects.map(project => <li key={project.id}><a href={projectHref(project.id, language)}>{project.title[index]} {arrow}</a></li>)}</ul>
+      </section>
+    </div>
+  </>
+}
+
+function Contact({ t }: { t: Translate }) {
+  return <>
+    <PageHead title={t("联系我", "Contact")} summary={t("欢迎交流商业分析、产品设计与信息系统方面的岗位和项目。", "I’m open to discussing roles and projects in business analysis, product design and information systems.")} />
+    <div className="contact-links">
+      <a href={profile}><div><h2>{t("GitHub 个人主页", "GitHub profile")}</h2><p>{t("查看公开资料与项目动态", "View my public profile and project activity")}</p></div>{arrow}</a>
+      <a href={repository}><div><h2>{t("作品集源码", "Portfolio repository")}</h2><p>{t("查看原型源码，或在仓库提出项目反馈", "Browse the code or leave feedback in the repository")}</p></div>{arrow}</a>
+    </div>
+    <a className="text-link" href="#resume">{t("查看个人履历", "View résumé")} {next}</a>
+  </>
 }
 
 function App() {
-  const [chinese, setChinese] = useState(savedLanguage)
-  const language = chinese ? 1 : 0
-  const choose = (en: string, zh: string) => chinese ? zh : en
+  const [language, setLanguage] = useState<Language>(() => preference("portfolio-language") === "en" ? "en" : "zh")
+  const [theme, setTheme] = useState(() => preference("portfolio-theme") === "light" ? "light" : "dark")
+  const [{ page, category }, setRoute] = useState(readRoute)
+  const index = language === "zh" ? 0 : 1
+  const t: Translate = (zh, en) => language === "zh" ? zh : en
 
   useEffect(() => {
-    document.documentElement.lang = chinese ? "zh-CN" : "en"
-    document.title = chinese ? "Hantian Zhu 朱汉天 · 个人作品集" : "Hantian Zhu · Business Analysis & Product Portfolio"
-    try { localStorage.setItem("portfolio-language", chinese ? "zh" : "en") } catch { /* The current view works without storage. */ }
-  }, [chinese])
+    const onHashChange = () => {
+      setRoute(readRoute())
+      window.scrollTo(0, 0)
+      document.getElementById("content")?.focus({ preventScroll: true })
+    }
+    window.addEventListener("hashchange", onHashChange)
+    return () => window.removeEventListener("hashchange", onHashChange)
+  }, [])
+
+  useEffect(() => {
+    document.documentElement.lang = language === "zh" ? "zh-CN" : "en"
+    document.documentElement.dataset.theme = theme
+    document.title = pages[page][index] + (language === "zh" ? " · 朱汉天作品集" : " · Hantian Zhu Portfolio")
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "dark" ? "#141414" : "#f6f5f1")
+    try {
+      localStorage.setItem("portfolio-language", language)
+      localStorage.setItem("portfolio-theme", theme)
+    } catch { /* Preferences still work for the current visit. */ }
+  }, [language, theme, page, index])
 
   return <>
-    <a className="skip" href="#main">{choose("Skip to content", "跳到正文")}</a>
+    <a className="skip" href="#content" onClick={event => { event.preventDefault(); document.getElementById("content")?.focus() }}>{t("跳到正文", "Skip to content")}</a>
     <header className="mast">
       <div className="shell mast-inner">
-        <a className="identity" href="#main">Hantian Zhu</a>
-        <nav aria-label={choose("Portfolio navigation", "作品集导航")}>
-          <a href="#about">{choose("About", "关于我")}</a>
-          <a href="#work">{choose("Projects", "项目")}</a>
-          <button type="button" className="language" onClick={() => setChinese(current => !current)} aria-label={choose("Switch to Chinese", "切换至英文")}>{choose("中文", "EN")}</button>
+        <a className="identity" href="#home"><span className="brand-dot" aria-hidden="true" />{t("作品集", "Portfolio")}</a>
+        <nav aria-label={t("主导航", "Main navigation")}>
+          {(Object.keys(pages) as Page[]).map(item => <a key={item} href={"#" + item} aria-current={page === item ? "page" : undefined}>{pages[item][index]}</a>)}
         </nav>
+        <div className="preferences">
+          <button type="button" onClick={() => setLanguage(language === "zh" ? "en" : "zh")} aria-label={t("切换英文", "Switch to Chinese")}>{t("EN", "中文")}</button>
+          <button type="button" onClick={() => setTheme(theme === "dark" ? "light" : "dark")} aria-label={theme === "dark" ? t("切换浅色模式", "Switch to light mode") : t("切换深色模式", "Switch to dark mode")}><span aria-hidden="true">{theme === "dark" ? "☼" : "☾"}</span> {theme === "dark" ? t("浅色", "Light") : t("深色", "Dark")}</button>
+        </div>
       </div>
     </header>
-    <main id="main" className="shell">
-      <section id="about" className="intro" aria-labelledby="portfolio-title">
-        <div className="intro-identity">
-          <p className="name-secondary">{choose("朱汉天", "Hantian Zhu")}</p>
-          <h1 id="portfolio-title">{choose("Hantian Zhu", "朱汉天")}</h1>
-          <p className="subject">{choose("Business analysis & product design", "商业分析与产品设计")}</p>
-          <a className="work-link" href="#work">{choose("Browse projects", "浏览项目")} <span aria-hidden="true">↓</span></a>
-        </div>
-        <div className="intro-bio">
-          <h2>{choose("About me", "关于我")}</h2>
-          <p>{choose("Master of Commerce, Business Information Systems at the University of Sydney.", "悉尼大学商学硕士，商业信息系统方向。")}</p>
-          <p>{choose("I use research and process modelling to understand business problems, then build prototypes to test how a product might solve them.", "我用用户研究和流程建模分析业务问题，再做成交互原型，看看方案能否解决实际需求。")}</p>
-        </div>
-      </section>
-      <section id="work" className="work" aria-labelledby="work-heading">
-        <h2 id="work-heading">{choose("Selected projects", "项目选集")}</h2>
-        <div className="projects">
-          {projects.map(project => <article key={project.id} className="project">
-            <a href={`./${project.id}/`} className="project-link">
-              <ProjectPreview id={project.id} />
-              <div className="project-copy">
-                <p className="discipline">{project.label[language]}</p>
-                <h3>{project.title}</h3>
-                <p className="description">{project.description[language]}</p>
-                <div className="project-meta"><span>{project.role[language]}</span><span className="project-action">{project.action[language]} <span aria-hidden="true">↗</span></span></div>
-              </div>
-            </a>
-          </article>)}
-        </div>
-      </section>
+    <main className="shell" id="content" tabIndex={-1}>
+      {page === "home" && <Home language={language} t={t} />}
+      {page === "projects" && <Projects category={category} language={language} t={t} />}
+      {page === "about" && <About language={language} t={t} />}
+      {page === "resume" && <Resume language={language} t={t} />}
+      {page === "contact" && <Contact t={t} />}
     </main>
-    <footer className="shell footer"><span>Hantian Zhu · 朱汉天</span><a href="https://github.com/z1838716443-jpg/PersonalPortfolio">GitHub <span aria-hidden="true">↗</span></a></footer>
+    <footer className="shell footer"><a href="#home">{t("个人作品集", "Personal portfolio")}</a><div><a href="#contact">{t("联系我", "Contact")}</a><a href={repository}>GitHub {arrow}</a></div></footer>
   </>
 }
 
