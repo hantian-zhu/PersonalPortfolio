@@ -84,7 +84,7 @@ function ProjectCard({ project, language, compact = false }: { project: typeof p
       <div className="preview">
         {project.id === "social-unlock" ?
           <><img src="./social-unlock-preview.jpg" alt="" width="1440" height="960" decoding="async" /><div className="social-caption"><strong>{t("留一个位置，", "Make room")}<br />{t("一起见面。", "for connection.")}</strong><span>{t("社交解锁 · Prezzee 课程合作", "Social Unlock · Prezzee collaboration")}</span></div></> :
-          <img src={`./previews/${project.id}.jpg`} alt="" width="1280" height="720" decoding="async" />}
+          <img src={`./previews/${project.id}.jpg${project.id === "allianz" || project.id === "temu" ? "?v=zh" : ""}`} alt="" width="1280" height="720" decoding="async" />}
       </div>
       <div className="project-copy">
         <p className="eyebrow">{categories[project.category][index]}</p>
@@ -178,7 +178,7 @@ function Contact({ t }: { t: Translate }) {
     <PageHead title={t("联系我", "Contact")} summary={t("欢迎交流商业分析、产品设计与信息系统方面的岗位和项目。", "I’m open to discussing roles and projects in business analysis, product design and information systems.")} />
     <div className="contact-links">
       <a href={profile}><div><h2>{t("GitHub 个人主页", "GitHub profile")}</h2><p>{t("查看公开资料与项目动态", "View my public profile and project activity")}</p></div>{arrow}</a>
-      <a href={repository}><div><h2>{t("作品集源码", "Portfolio repository")}</h2><p>{t("查看原型源码，或在仓库提出项目反馈", "Browse the code or leave feedback in the repository")}</p></div>{arrow}</a>
+      <a href={repository + "/issues"}><div><h2>{t("项目反馈", "Project feedback")}</h2><p>{t("在 GitHub 公开讨论原型和案例", "Discuss prototypes and cases publicly on GitHub")}</p></div>{arrow}</a>
     </div>
     <a className="text-link" href="#resume">{t("查看个人履历", "View résumé")} {next}</a>
   </>
