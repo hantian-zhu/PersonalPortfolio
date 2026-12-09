@@ -8,6 +8,7 @@ on:
       - 'zeekr-flow/**'
       - 'temu/**'
       - 'allianz/**'
+      - 'portfolio/**'
   pull_request:
     paths:
       - '.github/workflows/pages.yml'
@@ -15,6 +16,7 @@ on:
       - 'zeekr-flow/**'
       - 'temu/**'
       - 'allianz/**'
+      - 'portfolio/**'
   workflow_dispatch:
 
 permissions:
@@ -39,7 +41,7 @@ jobs:
           set -euo pipefail
           mkdir -p _site
           cp -R zeekr-flow _site/zeekr-flow
-          for mapping in 'temu:temu' 'allianz:allianz' 'social-unlock/app:social-unlock'; do
+          for mapping in 'portfolio:.' 'temu:temu' 'allianz:allianz' 'social-unlock/app:social-unlock'; do
             app="${mapping%:*}"
             target="${mapping#*:}"
             if [[ ! -f "$app/package.json" ]]; then continue; fi
