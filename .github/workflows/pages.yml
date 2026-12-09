@@ -1,0 +1,76 @@
+name: Deploy portfolio projects
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/pages.yml'
+      - 'social-unlock/app/**'
+      - 'zeekr-flow/**'
+      - 'temu/**'
+      - 'allianz/**'
+  pull_request:
+    paths:
+      - '.github/workflows/pages.yml'
+      - 'social-unlock/app/**'
+      - 'zeekr-flow/**'
+      - 'temu/**'
+      - 'allianz/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.event_name == 'pull_request' && github.ref || 'main' }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Build portfolio projects
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p _site
+          cp -R zeekr-flow _site/zeekr-flow
+          for mapping in 'temu:temu' 'allianz:allianz' 'social-unlock/app:social-unlock'; do
+            app="${mapping%:*}"
+            target="${mapping#*:}"
+            if [[ ! -f "$app/package.json" ]]; then continue; fi
+            (
+              cd "$app"
+              if [[ -f package-lock.json ]]; then
+                npm ci
+              else
+                npm install --no-package-lock --no-audit --no-fund
+              fi
+              npm run build
+              test -s dist/index.html
+            )
+            mkdir -p "_site/$target"
+            cp -R "$app/dist/." "_site/$target/"
+          done
+      - uses: actions/upload-pages-artifact@v4
+        if: github.event_name != 'pull_request'
+        with:
+          path: _site
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deploy
+        uses: actions/deploy-pages@v4
