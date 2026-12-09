@@ -1,0 +1,6 @@
+{
+  "framework": null,
+  "installCommand": "true",
+  "buildCommand": "bash scripts/build-portfolio.sh",
+  "outputDirectory": "_site"
+}
