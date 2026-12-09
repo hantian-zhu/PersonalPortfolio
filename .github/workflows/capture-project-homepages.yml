@@ -1,0 +1,55 @@
+name: Capture actual project homepages
+on:
+  push:
+    branches: [portfolio-preview-assets]
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Capture public project pages in Chromium
+        shell: bash
+        working-directory: ${{ runner.temp }}
+        run: |
+          set -euo pipefail
+          npm install --no-save --no-package-lock --no-audit --no-fund playwright@1.55.0
+          mkdir -p project-previews
+          node <<'JS'
+          const { chromium } = require('playwright');
+          const projects = [
+            ['zeekr-flow', 'https://jasonwu5isme.github.io/Google-Ai-Studio-Zeekr/'],
+            ['allianz', 'https://z1838716443-jpg.github.io/PersonalPortfolio/allianz/'],
+            ['temu', 'https://z1838716443-jpg.github.io/PersonalPortfolio/temu/'],
+          ];
+          (async () => {
+            const browser = await chromium.launch({ channel: 'chrome', headless: true });
+            try {
+              for (const [project, url] of projects) {
+                const page = await browser.newPage({
+                  viewport: { width: 1280, height: 720 },
+                  deviceScaleFactor: 1,
+                  reducedMotion: 'reduce',
+                });
+                try {
+                  const response = await page.goto(url, { waitUntil: 'networkidle', timeout: 45000 });
+                  if (!response || !response.ok()) throw new Error('Could not open ' + project);
+                  await page.locator('h1').first().waitFor({ state: 'visible', timeout: 12000 });
+                  await page.evaluate(() => document.fonts.ready.then(() => null));
+                  await page.screenshot({ path: 'project-previews/' + project + '.jpg', type: 'jpeg', quality: 88, animations: 'disabled' });
+                  console.log(project + ': ' + await page.title());
+                } finally {
+                  await page.close();
+                }
+              }
+            } finally {
+              await browser.close();
+            }
+          })().catch(error => { console.error(error); process.exitCode = 1; });
+          JS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: project-homepage-captures
+          path: ${{ runner.temp }}/project-previews/
+          if-no-files-found: error
+          retention-days: 1
