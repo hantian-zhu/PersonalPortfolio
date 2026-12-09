@@ -1,5 +1,9 @@
 import { useEffect, useState } from "react"
 import { createRoot } from "react-dom/client"
+import "@fontsource/ibm-plex-sans/latin-400.css"
+import "@fontsource/ibm-plex-sans/latin-500.css"
+import "@fontsource/ibm-plex-sans/latin-600.css"
+import "@fontsource-variable/noto-sans-sc"
 import "./style.css"
 
 const projects = [
@@ -20,7 +24,7 @@ const projects = [
       "Group prices, gifted places and optional buddies make it easier to say yes to a social invitation.",
       "用团购价、赠送名额和可选陪伴伙伴，降低第一次参与社交活动的门槛。",
     ],
-    role: ["Group researcher and portfolio prototype", "小组研究员 · 交互原型展示"],
+    role: ["Group researcher and portfolio prototype", "小组研究员 · 交互原型"],
     action: ["Explore prototype", "体验原型"],
   },
   {
@@ -28,7 +32,7 @@ const projects = [
     label: ["Information systems design", "信息系统设计"],
     description: [
       "A policy-event simulator that lets you follow points, tier upgrades and voucher redemptions through to the member record.",
-      "用模拟保单事件追踪积分、等级和优惠券兑换，并查看会员记录如何更新。",
+      "从保单事件出发，追踪积分到账、等级变化与优惠券兑换。",
     ],
     role: ["Course prototype", "课程原型 · 规则与流程"],
     action: ["Run simulation", "体验流程"],
@@ -38,7 +42,7 @@ const projects = [
     label: ["Digital business model", "数字商业模式分析"],
     description: [
       "An interactive Lean Canvas and marketplace analysis of growth, network effects and governance trade-offs.",
-      "用 Lean Canvas、多边市场和策略情景，分析平台如何增长，以及规模扩大带来的治理取舍。",
+      "结合 Lean Canvas 和多边市场模型，分析增长、留存与治理之间的取舍。",
     ],
     role: ["Individual analysis", "个人报告 · 交互案例"],
     action: ["Explore case", "查看案例"],
@@ -97,20 +101,25 @@ function App() {
       <div className="shell mast-inner">
         <a className="identity" href="#main">Hantian Zhu</a>
         <nav aria-label={choose("Portfolio navigation", "作品集导航")}>
+          <a href="#about">{choose("About", "关于我")}</a>
           <a href="#work">{choose("Projects", "项目")}</a>
-          <a href="#about">{choose("About", "关于")}</a>
           <button type="button" className="language" onClick={() => setChinese(current => !current)} aria-label={choose("Switch to Chinese", "切换至英文")}>{choose("中文", "EN")}</button>
         </nav>
       </div>
     </header>
     <main id="main" className="shell">
-      <section className="intro" aria-labelledby="portfolio-title">
-        <div>
+      <section id="about" className="intro" aria-labelledby="portfolio-title">
+        <div className="intro-identity">
+          <p className="name-secondary">{choose("朱汉天", "Hantian Zhu")}</p>
+          <h1 id="portfolio-title">{choose("Hantian Zhu", "朱汉天")}</h1>
           <p className="subject">{choose("Business analysis & product design", "商业分析与产品设计")}</p>
-          <h1 id="portfolio-title">{choose("Hantian Zhu", "朱汉天")} <span>{choose("朱汉天", "Hantian Zhu")}</span></h1>
-          <p className="lead">{choose("Selected work in product design, platform strategy and information systems.", "这里收录了我的产品设计、平台分析和信息系统原型。")}</p>
+          <a className="work-link" href="#work">{choose("Browse projects", "浏览项目")} <span aria-hidden="true">↓</span></a>
         </div>
-        <a className="work-link" href="#work">{choose("Browse projects", "浏览项目")} <span aria-hidden="true">↓</span></a>
+        <div className="intro-bio">
+          <h2>{choose("About me", "关于我")}</h2>
+          <p>{choose("Master of Commerce, Business Information Systems at the University of Sydney.", "悉尼大学商学硕士，商业信息系统方向。")}</p>
+          <p>{choose("I use research and process modelling to understand business problems, then build prototypes to test how a product might solve them.", "我用用户研究和流程建模分析业务问题，再做成交互原型，看看方案能否解决实际需求。")}</p>
+        </div>
       </section>
       <section id="work" className="work" aria-labelledby="work-heading">
         <h2 id="work-heading">{choose("Selected projects", "项目选集")}</h2>
@@ -127,10 +136,6 @@ function App() {
             </a>
           </article>)}
         </div>
-      </section>
-      <section id="about" className="about" aria-labelledby="about-heading">
-        <h2 id="about-heading">{choose("About", "关于我")}</h2>
-        <div><p>{choose("I’m Hantian Zhu. My Master of Commerce studies at the University of Sydney focus on Business Information Systems.", "我是朱汉天（Hantian Zhu），在悉尼大学 Master of Commerce 主修 Business Information Systems。")}</p><p>{choose("My work combines user research, business models and process design with interactive prototypes.", "我做的项目涉及用户研究、商业模式分析和流程设计，也会把方案做成交互原型，让人可以实际操作。")}</p></div>
       </section>
     </main>
     <footer className="shell footer"><span>Hantian Zhu · 朱汉天</span><a href="https://github.com/z1838716443-jpg/PersonalPortfolio">GitHub <span aria-hidden="true">↗</span></a></footer>
