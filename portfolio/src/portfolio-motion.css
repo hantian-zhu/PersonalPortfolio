@@ -17,8 +17,7 @@ body {
 .page-progress { display: none; }
 
 .hero-stage { position: relative; isolation: isolate; }
-.hero-stage .hero { position: relative; min-height: 344px; align-items: center; }
-.hero-facts { align-self: end; }
+.hero-stage .hero { position: relative; min-height: 318px; align-items: center; }
 .flow-layer { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: -1; }
 .flow-light {
   position: absolute;
@@ -156,8 +155,7 @@ html[data-page-transition="return"]::view-transition-new(portfolio-page) { anima
   .flow-light { opacity: .8; }
   .flow-layer::before { inset-inline-start: 12%; }
   .flow-drawing { left: 29%; top: -6%; width: 92%; height: 70%; opacity: .52; }
-  .flow-control { top: auto; bottom: 30px; right: var(--gutter); }
-  .hero-facts { padding-right: 110px; }
+  .flow-control { top: 20px; right: var(--gutter); }
   .case-hero { display: block; }
   .case-hero .work-visual { display: none; }
 }

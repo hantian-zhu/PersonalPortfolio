@@ -8,10 +8,12 @@ import "@fontsource-variable/noto-sans-sc"
 import { cases } from "./case-studies"
 import { CaseContent } from "./case-content"
 import { FlowField } from "./flow-field"
+import { AboutPage, ContactPage, EducationList, education } from "./profile-pages"
 import "./recruiter.css"
 import "./portfolio-motion.css"
 
 type ProjectId = keyof typeof cases
+type Page = "home" | "about" | "resume" | "contact" | "case"
 type Language = 0 | 1
 type Translate = (zh: string, en: string) => string
 type Info = { t: Translate; lang: Language }
@@ -48,8 +50,6 @@ const work = [
 ] as const satisfies readonly { id: ProjectId; type: readonly [string, string]; headline: readonly [string, string]; contribution: readonly [string, string]; proof: readonly [string, string] }[]
 
 type Project = typeof work[number]
-const profile = "https://github.com/z1838716443-jpg"
-const repository = profile + "/PersonalPortfolio"
 const caseLink = (id: ProjectId) => "#projects/" + id
 const demoLink = (id: ProjectId, lang: Language) =>
   `./${id}/${lang === 1 && (id === "temu" || id === "space-reservation") ? "?lang=en" : ""}`
@@ -60,10 +60,11 @@ function route(hash: string) {
   const [section, slug, detail] = hash.slice(1).split("/")
   const project = section === "projects" || section === "work" ? work.find(item => item.id === slug) : undefined
   const anchor = ["projects", "projects-return", "work"].includes(section) || slug === "projects"
-    ? "projects" : section === "about" || section === "contact" ? section : "home"
+    ? "projects" : "home"
+  const page: Page = project ? "case" : section === "about" || section === "resume" || section === "contact" ? section : "home"
   const cardId = section === "projects-return" ? slug : section === "home" && slug === "projects" ? detail : undefined
   const card = work.find(item => item.id === cardId)
-  return { project, resume: section === "resume", anchor, card }
+  return { page, project, anchor, card }
 }
 
 const evidence = {
@@ -92,7 +93,7 @@ function WorkVisual({ id, lang, eager = false }: { id: ProjectId; lang: Language
 function ProjectList({ t, lang }: Info) {
   return <section className="shell project-section" id="projects" tabIndex={-1} aria-labelledby="work-title">
     <div className="section-heading">
-      <h2 id="work-title">{t("精选作品", "Selected work")}</h2>
+      <h2 id="work-title">{t("作品一览", "Portfolio work")}</h2>
       <p>{t("商业分析、用户研究与业务流程", "Business analysis, user research and workflows")}</p>
     </div>
     <div className="project-list">
@@ -125,21 +126,23 @@ function Home({ t, lang }: Info) {
       <FlowField t={t} />
       <div className="shell hero">
         <div className="hero-main">
-          <p className="identity">{t("朱汉天", "Hantian Zhu")}{lang === 0 && <span lang="en">Hantian Zhu</span>}<span className="identity-kind">{t("个人作品集", "Portfolio")}</span></p>
-          <h1>{t("商业分析与数字化咨询", "Business analysis & digital consulting")}</h1>
-          <p className="hero-summary">{t("这份作品集收录我在平台增长、社交参与与门店运营上的研究和原型。每个案例都附有分析报告或可操作的演示。", "This portfolio brings together my research and prototypes on platform growth, social participation and store operations. Each case includes an analysis or an interactive demo.")}</p>
+          <p className="identity">{t("个人作品集", "Portfolio")}</p>
+          <h1>{t("朱汉天", "Hantian Zhu")}</h1>
+          {lang === 0 && <p className="hero-english" lang="en">Hantian Zhu</p>}
           <div className="actions"><a className="button" href="#projects">{t("浏览作品", "Browse work")} <span aria-hidden="true">↓</span></a><a className="button secondary" href="#resume">{t("查看履历", "View résumé")} {forward}</a></div>
         </div>
-        <dl className="hero-facts">
-          <div><dt>{t("教育背景", "Education")}</dt><dd>{t("悉尼大学", "University of Sydney")}<small>{t("商学硕士 · 商业信息系统", "Master of Commerce · Business Information Systems")}</small></dd></div>
-        </dl>
+        <section className="hero-facts" aria-labelledby="hero-education">
+          <h2 id="hero-education">{t("教育背景", "Education")}</h2>
+          <ul className="hero-schools">
+            {education.map(item => <li key={item.school[1]}>
+              <strong>{item.school[lang]}</strong>
+              <span>{item.degree[lang]}</span>
+            </li>)}
+          </ul>
+        </section>
       </div>
     </section>
     <ProjectList t={t} lang={lang} />
-    <div className="shell profile-band">
-      <section id="about" tabIndex={-1}><h2>{t("关于我", "About")}</h2><p>{t("我习惯先厘清参与者、业务规则和需要做的决定，再选用模型或原型，让团队能够围绕同一个问题讨论。", "I start by identifying the people, the business rules and the decision at hand. Then I choose a model or prototype that gives the team something concrete to discuss.")}</p><a className="text-link" href="#resume">{t("教育与实习经历", "Education and experience")} {forward}</a></section>
-      <section id="contact" tabIndex={-1}><h2>{t("联系我", "Contact")}</h2><p>{t("欢迎交流商业分析、数字化咨询和信息系统方向的岗位与项目。", "I'm interested in discussing roles and projects in business analysis, digital consulting and information systems.")}</p><div className="work-links"><a className="text-link" href={profile}>{t("GitHub 个人主页", "GitHub profile")} {arrow}</a><a className="quiet-link" href={repository + "/issues"}>{t("作品反馈", "Project feedback")} {arrow}</a></div></section>
-    </div>
   </>
 }
 
@@ -182,8 +185,7 @@ function Resume({ t, lang }: Info) {
         <article className="resume-entry"><p>{t("2026 年 12 月起", "From December 2026")}</p><div><h3>{t("立信会计师事务所", "BDO China")}</h3><p>{t("能源与可持续发展咨询实习", "Energy & Sustainability Consulting Intern")}</p><p>{t("参与行业资料调研、渠道核查和进口数据分析，整理证据并归纳业务建议。", "Research industry information, verify market channels and analyse import data to support business recommendations.")}</p></div></article>
       </section>
       <section aria-labelledby="education"><h2 id="education">{t("教育背景", "Education")}</h2>
-        <article className="resume-entry"><p>{t("2025 年 8 月起", "From August 2025")}</p><div><h3>{t("悉尼大学", "University of Sydney")}</h3><p>{t("商学硕士 · 商业信息系统", "Master of Commerce · Business Information Systems")}</p></div></article>
-        <article className="resume-entry"><p>{t("本科", "Undergraduate")}</p><div><h3>{t("纽卡斯尔大学", "University of Newcastle")}</h3><p>{t("经新加坡 PSB Academy 修读", "Studied through PSB Academy, Singapore")}</p></div></article>
+        <EducationList lang={lang} />
       </section>
       <section aria-labelledby="resume-work"><h2 id="resume-work">{t("相关作品", "Project work")}</h2><ul className="resume-projects">
         {work.map(project => <li key={project.id}><a className="text-link" href={caseLink(project.id)}>{cases[project.id].name[lang]} {forward}</a><span>{project.type[lang]}</span></li>)}
@@ -221,15 +223,13 @@ function App() {
       active = undefined
       clear()
 
-      const pageChanged = from.project !== to.project || from.resume !== to.resume
+      const pageChanged = from.page !== to.page || from.project !== to.project
       if (!pageChanged || motion.matches || !document.startViewTransition) {
         setHash(nextHash)
         return
       }
-      root.dataset.pageTransition = to.project || to.resume ? "forward" : "return"
-      const sharedWork = !from.resume && !to.resume && (!from.project || !to.project)
-        ? from.project ?? to.project
-        : undefined
+      root.dataset.pageTransition = to.page === "home" ? "return" : "forward"
+      const sharedWork = from.page === "home" ? to.project : to.page === "home" ? from.project : undefined
       if (desktop.matches && sharedWork) root.dataset.matchedWork = sharedWork.id
 
       const transition = document.startViewTransition(() => {
@@ -268,15 +268,17 @@ function App() {
     if (lastHash.current === hash) return
     const previous = lastHash.current
     lastHash.current = hash
-    const previousProject = previous ? route(previous).project : undefined
-    const focusProject = current.card ?? (current.anchor === "projects" ? previousProject : undefined)
-    const target = document.getElementById(current.project || current.resume ? "page-start" : focusProject ? `project-${focusProject.id}` : current.anchor)
+    const previousRoute = previous === null ? undefined : route(previous)
+    const focusProject = current.page === "home" && current.anchor === "projects"
+      ? current.card ?? previousRoute?.project
+      : undefined
+    const target = document.getElementById(current.page !== "home" ? "page-start" : focusProject ? `project-${focusProject.id}` : current.anchor)
     if (!target) return
 
     // Keep the reading position on language changes and restore the card on returning.
-    const withinHome = previous !== null && !route(previous).project && !route(previous).resume && !current.project && !current.resume
+    const withinHome = previousRoute?.page === "home" && current.page === "home"
     const canAnimate = !window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    if (current.project || current.resume || current.anchor === "home" && !focusProject) {
+    if (current.page !== "home" || current.anchor === "home") {
       window.scrollTo({ top: 0, behavior: "instant" })
     } else {
       target.scrollIntoView({ block: "start", behavior: withinHome && canAnimate ? "smooth" : "instant" })
@@ -285,10 +287,11 @@ function App() {
       const focus = focusProject ? target.querySelector<HTMLAnchorElement>("h3 a") : target
       focus?.focus({ preventScroll: true })
     }
-  }, [hash, current.anchor, current.project, current.resume, current.card])
+  }, [hash, current.anchor, current.page, current.card])
 
   useEffect(() => {
-    const pageTitle = current.project ? cases[current.project.id].name[lang] : current.resume ? t("履历", "Résumé") : t("商业分析与数字化咨询作品集", "Business analysis & digital consulting portfolio")
+    const titles = { home: t("个人作品集", "Portfolio"), about: t("关于我", "About me"), resume: t("履历", "Résumé"), contact: t("联系我", "Contact"), case: "" }
+    const pageTitle = current.project ? cases[current.project.id].name[lang] : titles[current.page]
     document.title = `${pageTitle} · ${t("朱汉天", "Hantian Zhu")}`
   }, [hash, lang])
 
@@ -302,18 +305,22 @@ function App() {
         <a className="wordmark" href="#home">{t("朱汉天", "Hantian Zhu")}</a>
         <nav aria-label={t("主导航", "Main navigation")}>
           <a href="#projects" aria-current={current.project || current.anchor === "projects" ? "location" : undefined}>{t("作品", "Work")}</a>
-          <a href="#about" aria-current={current.anchor === "about" ? "location" : undefined}>{t("关于", "About")}</a>
-          <a href="#resume" aria-current={current.resume ? "page" : undefined}>{t("履历", "Résumé")}</a>
-          <a href="#contact" aria-current={current.anchor === "contact" ? "location" : undefined}>{t("联系", "Contact")}</a>
+          <a href="#about" aria-current={current.page === "about" ? "page" : undefined}>{t("关于", "About")}</a>
+          <a href="#resume" aria-current={current.page === "resume" ? "page" : undefined}>{t("履历", "Résumé")}</a>
+          <a href="#contact" aria-current={current.page === "contact" ? "page" : undefined}>{t("联系", "Contact")}</a>
         </nav>
         <button className="language" type="button" onClick={() => setLang(lang === 0 ? 1 : 0)} aria-label={t("Switch to English", "切换到中文")}>{t("EN", "中文")}</button>
       </div>
       <div className="page-progress" aria-hidden="true" />
     </header>
     <main id="main-content" tabIndex={-1}>
-      {current.project ? <CasePage project={current.project} t={t} lang={lang} /> : current.resume ? <Resume t={t} lang={lang} /> : <Home t={t} lang={lang} />}
+      {current.page === "home" && <Home t={t} lang={lang} />}
+      {current.project && <CasePage project={current.project} t={t} lang={lang} />}
+      {current.page === "about" && <AboutPage t={t} lang={lang} />}
+      {current.page === "resume" && <Resume t={t} lang={lang} />}
+      {current.page === "contact" && <ContactPage t={t} />}
     </main>
-    <footer className="shell site-footer"><span>{t("朱汉天", "Hantian Zhu")}</span><a className="quiet-link" href={profile}>GitHub {arrow}</a><a className="quiet-link" href="#home">{t("返回首页", "Back to home")} ↑</a></footer>
+    <footer className="shell site-footer"><span>{t("朱汉天", "Hantian Zhu")}</span><a className="quiet-link" href="#home">{t("返回首页", "Back to home")} ↑</a></footer>
   </>
 }
 
