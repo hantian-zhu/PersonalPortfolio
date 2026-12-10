@@ -169,7 +169,7 @@ function Home({ language, t, motionSync }: { language: Language, t: Translate, m
       </div>
       <aside className="exhibit-stage" aria-label={t("作品预览与导航", "Project previews and navigation")}>
         <div className="exhibit-window" aria-hidden="true">
-          {exhibitProjects.map((project, index) => <div key={project.id} className={`stage-layer tone-${exhibitTone[project.id]}`} data-plate={project.id}><ExhibitArt id={project.id} language={language} eager={index === 0} /></div>)}
+          {exhibitProjects.map(project => <div key={project.id} className={`stage-layer tone-${exhibitTone[project.id]}`} data-plate={project.id}><ExhibitArt id={project.id} language={language} eager /></div>)}
         </div>
         <nav className="stage-index" aria-label={t("定位到项目", "Jump to project")}>
           {exhibitProjects.map((project, index) => <a key={project.id} href={homeWork + "/" + project.id} aria-label={cases[project.id].name[languageIndex]}><span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>{cases[project.id].name[languageIndex]}</a>)}
