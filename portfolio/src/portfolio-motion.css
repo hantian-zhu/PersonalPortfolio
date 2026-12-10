@@ -24,14 +24,27 @@ body {
   inset: 0;
   overflow: hidden;
   pointer-events: none;
-  mask-image: linear-gradient(90deg, transparent 27%, #000 63%), linear-gradient(#000 62%, transparent);
-  mask-composite: intersect;
+  mask-image: linear-gradient(#000 68%, transparent);
 }
 .hero-art::before {
   content: "";
   position: absolute;
   inset: 0;
   background: radial-gradient(ellipse 53% 105% at 93% 31%, var(--hero-cool-light), transparent 85%);
+}
+.hero-wash {
+  position: absolute;
+  inset: -48% auto -39% -14%;
+  width: 40%;
+  background: linear-gradient(100deg,
+    transparent 4%, var(--hero-wash-edge) 28%, var(--hero-wash-core) 55%, var(--hero-wash-edge) 70%, transparent 96%);
+  mask-image: linear-gradient(transparent 9%, #000 36% 58%, transparent 86%);
+  transform: skewX(-26deg);
+  animation: hero-wash-slide 5.7s cubic-bezier(.36,.18,.53,.88) infinite alternate paused;
+}
+@keyframes hero-wash-slide {
+  from { translate: 0 0; opacity: .85; }
+  to { translate: 206% 0; opacity: .96; }
 }
 .hero-light {
   position: absolute;
@@ -44,8 +57,9 @@ body {
     radial-gradient(ellipse 53% 36% at 45% 62%, var(--hero-cool-light), transparent 90%);
   animation: hero-refraction 8s cubic-bezier(.36,.14,.52,.91) infinite alternate paused;
 }
-.hero-art[data-playing="true"] .hero-light,
-.hero-art[data-playing="true"] .hero-sheen::before { animation-play-state: running; }
+.hero-art[data-playing="true"] :is(.hero-wash, .hero-light, .hero-glass),
+.hero-art[data-playing="true"] .hero-sheen::before,
+.hero-art[data-playing="true"] .hero-glass::after { animation-play-state: running; }
 .hero-glass {
   position: absolute;
   inset-block: -41%;
@@ -155,6 +169,17 @@ body {
     animation: reading-progress auto linear both;
     animation-timeline: scroll(root block);
   }
+  .hero-stage { view-timeline: --hero-scroll block; }
+  .hero-glass {
+    animation: glass-scroll 1ms linear both paused;
+    animation-timeline: --hero-scroll;
+    animation-range: exit 0% exit 100%;
+  }
+  .hero-glass::after {
+    animation: glass-scroll-depth 1ms linear both paused;
+    animation-timeline: --hero-scroll;
+    animation-range: exit 0% exit 100%;
+  }
   @media (min-width: 761px) {
     .work-card { view-timeline: --cover-entry block; }
     .work-cover-link .work-visual:not(.visual-zeekr-flow) > img {
@@ -164,6 +189,8 @@ body {
     }
   }
 }
+@keyframes glass-scroll { from { translate: 0 0; } to { translate: 38px 70px; } }
+@keyframes glass-scroll-depth { from { translate: 0 0; } to { translate: -22px 18px; } }
 @keyframes reading-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @keyframes cover-enter { from { translate: 0 20px; } to { translate: 0 0; } }
 
@@ -187,10 +214,7 @@ html[data-page-transition="return"]::view-transition-new(portfolio-page) { anima
 
 @media (max-width: 760px) {
   .hero-stage .hero { min-height: 0; }
-  .hero-art {
-    mask-image: linear-gradient(90deg, transparent 31%, #000 87%), linear-gradient(#000 59%, transparent);
-    opacity: .8;
-  }
+  .hero-art { mask-image: linear-gradient(#000 61%, transparent); opacity: .8; }
   .hero-glass { left: 64%; width: 62%; }
   .hero-light { top: -53%; right: -27%; width: 105%; }
   .flow-control { top: 20px; right: var(--gutter); }
@@ -199,7 +223,8 @@ html[data-page-transition="return"]::view-transition-new(portfolio-page) { anima
 }
 @media (prefers-reduced-motion: reduce) {
   .page-progress { display: none; }
-  .hero-light, .hero-sheen::before, .work-cover-link img { animation: none; }
+  .hero-wash, .hero-light, .hero-glass, .hero-glass::after, .hero-sheen::before, .work-cover-link img { animation: none; }
+  .hero-wash { translate: 95% 0; opacity: .36; }
   .hero-sheen::before { opacity: .55; transform: translateX(-13%); }
   .flow-control, .work-card, .work-cover-link::after, .topbar nav a::after, .button, .language, .button span, .work-links span, .work-visual img { transition: none; }
   .button:hover span, .work-links a:hover span, .button:active, .language:active, .flow-control:active { transform: none; }

@@ -20,6 +20,8 @@
   --body-halo: #1b2722;
   --body-start: #161d1b;
   --body-end: #1a211e;
+  --hero-wash-edge: #63a29440;
+  --hero-wash-core: #d9b8796b;
   --hero-warm-light: #d6af7449;
   --hero-cool-light: #58847254;
   --hero-glass-surface: #8da19520;
@@ -64,6 +66,8 @@
   --body-halo: #e1ebe1;
   --body-start: #f7f7f0;
   --body-end: #e9efe7;
+  --hero-wash-edge: #84ac9a4c;
+  --hero-wash-core: #dcaf6594;
   --hero-warm-light: #f2d59f80;
   --hero-cool-light: #90b7a66f;
   --hero-glass-surface: #aec7b82c;
