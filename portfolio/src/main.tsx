@@ -6,7 +6,7 @@ import "@fontsource-variable/noto-serif-sc"
 import "@fontsource-variable/noto-sans-sc"
 import { cases } from "./case-studies"
 import { CaseContent } from "./case-content"
-import { FlowField } from "./flow-field"
+import { HeroBackground } from "./hero-background"
 import { AboutPage, ContactPage, EducationList, education } from "./profile-pages"
 import "./recruiter.css"
 import "./portfolio-motion.css"
@@ -126,7 +126,7 @@ function ProjectList({ t, lang }: Info) {
 function Home({ t, lang }: Info) {
   return <>
     <section className="hero-stage" id="home" tabIndex={-1}>
-      <FlowField t={t} />
+      <HeroBackground t={t} />
       <div className="shell hero">
         <div className="hero-main">
           <p className="identity">{t("个人作品集", "Portfolio")}</p>
