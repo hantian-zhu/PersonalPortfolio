@@ -55,11 +55,11 @@ const work = [
   },
   {
     id: "jobsmart-pathway",
-    type: ["悉尼大学 INFS6032 · 用户研究与服务设计", "University of Sydney INFS6032 · Service design"],
-    headline: ["职业支持有很多，学生怎样找到适合自己的下一步？", "How do students find the right next step in career support?"],
-    summary: ["从访谈、用户画像和 PO 反馈出发，将分散的职业支持串成探索方向、准备求职和过渡职场三个阶段。", "Interviews, personas and product-owner feedback helped the team organise existing career support into Discover, Prepare and Transition."],
-    contribution: ["我参与整理设计思维与用户旅程材料，发起并推进了早期 React 概念探索。", "I helped consolidate design thinking and journey evidence and initiated an early React concept exploration."],
-    proof: ["打开研究报告", "Open research report"],
+    type: ["职业服务研究", "Career service research"],
+    headline: ["JobSmart 如何帮学生选对下一步？", "How can JobSmart help students choose their next step?"],
+    summary: ["交互报告用用户画像和旅程分析职业服务的参与障碍，比较不同职业阶段需要什么支持，并展示从活动选择到反馈的流程。", "The interactive report uses personas and journey mapping to examine barriers, compare support needs by career stage, and trace the path from activity selection to feedback."],
+    contribution: ["我参与整理用户画像和旅程证据，推动早期概念探索，并将研究证据整理成此交互报告。", "I helped consolidate persona and journey evidence, initiated early concept exploration and organised the findings into this interactive report."],
+    proof: ["打开交互报告", "Open interactive report"],
   },
 ] as const satisfies readonly { id: ProjectId; type: readonly [string, string]; headline: readonly [string, string]; summary: readonly [string, string]; contribution: readonly [string, string]; proof: readonly [string, string] }[]
 
