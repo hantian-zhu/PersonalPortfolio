@@ -1,9 +1,8 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react"
 import { flushSync } from "react-dom"
 import { createRoot } from "react-dom/client"
-import "@fontsource/ibm-plex-sans/latin-400.css"
-import "@fontsource/ibm-plex-sans/latin-500.css"
-import "@fontsource/ibm-plex-sans/latin-600.css"
+import "@fontsource-variable/inter"
+import "@fontsource-variable/noto-serif-sc"
 import "@fontsource-variable/noto-sans-sc"
 import { cases } from "./case-studies"
 import { CaseContent } from "./case-content"
@@ -15,6 +14,7 @@ import "./portfolio-motion.css"
 type ProjectId = keyof typeof cases
 type Page = "home" | "about" | "resume" | "contact" | "case"
 type Language = 0 | 1
+type Theme = "dark" | "light"
 type Translate = (zh: string, en: string) => string
 type Info = { t: Translate; lang: Language }
 
@@ -73,8 +73,7 @@ function route(hash: string) {
 
 const evidence = {
   "zeekr-flow": [
-    { file: "evidence/zeekr-peer.jpg", width: 289, height: 352, alt: ["站点选择原型，比较预计耗时和充电桩状态", "The station selector compares estimated duration and charger status"] },
-    { file: "evidence/zeekr-eta.jpg", width: 288, height: 342, alt: ["到站意向原型，显示可选时间与模拟队列", "The arrival-intent prototype shows time options and the simulated queue"] },
+    { file: "previews/zeekr-flow.jpg", width: 1280, height: 720, alt: ["ZEEKR Flow 实际原型首页与充电协同入口", "ZEEKR Flow prototype landing screen and charging coordination entry"] },
   ],
   "social-unlock": [
     { file: "evidence/prezzee-activity.jpg", width: 543, height: 552, alt: ["活动详情原型和首次见面提示", "Activity details and what to expect on arrival"] },
@@ -206,6 +205,7 @@ function App() {
   const [lang, setLang] = useState<Language>(() => {
     try { return localStorage.getItem("portfolio-language") === "en" ? 1 : 0 } catch { return 0 }
   })
+  const [theme, setTheme] = useState<Theme>(() => document.documentElement.dataset.theme === "light" ? "light" : "dark")
   const current = route(hash)
   const lastHash = useRef<string | null>(null)
   const t = (zh: string, en: string) => lang === 0 ? zh : en
@@ -272,6 +272,12 @@ function App() {
   }, [lang])
 
   useLayoutEffect(() => {
+    document.documentElement.dataset.theme = theme
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "light" ? "#f5f6f0" : "#161818")
+    try { localStorage.setItem("portfolio-theme", theme) } catch { /* The toggle works without storage. */ }
+  }, [theme])
+
+  useLayoutEffect(() => {
     if (lastHash.current === hash) return
     const previous = lastHash.current
     lastHash.current = hash
@@ -316,7 +322,13 @@ function App() {
           <a href="#resume" aria-current={current.page === "resume" ? "page" : undefined}>{t("履历", "Résumé")}</a>
           <a href="#contact" aria-current={current.page === "contact" ? "page" : undefined}>{t("联系", "Contact")}</a>
         </nav>
-        <button className="language" type="button" onClick={() => setLang(lang === 0 ? 1 : 0)} aria-label={t("Switch to English", "切换到中文")}>{t("EN", "中文")}</button>
+        <div className="topbar-actions">
+          <button className="language theme-toggle" type="button" onClick={() => setTheme(theme === "dark" ? "light" : "dark")} aria-label={theme === "dark" ? t("切换到浅色", "Switch to light theme") : t("切换到深色", "Switch to dark theme")}>
+            <span className="theme-icon" aria-hidden="true">{theme === "dark" ? "☼" : "☾"}</span>
+            <span className="theme-label">{theme === "dark" ? t("浅色", "Light") : t("深色", "Dark")}</span>
+          </button>
+          <button className="language" type="button" onClick={() => setLang(lang === 0 ? 1 : 0)} aria-label={t("Switch to English", "切换到中文")}>{t("EN", "中文")}</button>
+        </div>
       </div>
       <div className="page-progress" aria-hidden="true" />
     </header>

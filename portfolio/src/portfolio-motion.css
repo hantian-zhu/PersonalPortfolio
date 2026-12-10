@@ -1,9 +1,9 @@
 body {
   background:
-    radial-gradient(ellipse 72% 34rem at 84% 24rem, #1b2722 0%, transparent 86%),
-    linear-gradient(165deg, #161d1b, #151818 42%, #1a211e 100%);
+    radial-gradient(ellipse 72% 34rem at 84% 24rem, var(--body-halo) 0%, transparent 86%),
+    linear-gradient(165deg, var(--body-start), var(--base) 42%, var(--body-end) 100%);
 }
-.site-header { background: #131a18ed; backdrop-filter: blur(12px); }
+.site-header { background: var(--header-bg); backdrop-filter: blur(12px); }
 .topbar nav a::after {
   content: "";
   position: absolute;
@@ -23,14 +23,14 @@ body {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse 52% 100% at 80% 48%, #35655755, transparent 75%),
-    radial-gradient(ellipse 35% 82% at 100% 16%, #35545e4a, transparent 79%);
+    radial-gradient(ellipse 52% 100% at 80% 48%, var(--flow-glow), transparent 75%),
+    radial-gradient(ellipse 35% 82% at 100% 16%, var(--flow-edge), transparent 79%);
 }
 .flow-layer::before {
   content: "";
   position: absolute;
   inset: 0 0 0 32%;
-  background-image: radial-gradient(circle, #a1c9b76a .7px, transparent 1px);
+  background-image: radial-gradient(circle, var(--flow-dots) .7px, transparent 1px);
   background-size: 17px 17px;
   mask-image: radial-gradient(ellipse 76% 72% at 68% 46%, #0009, transparent 90%);
 }
@@ -40,6 +40,7 @@ body {
   top: -10%;
   width: 71%;
   height: 112%;
+  filter: var(--flow-paint);
   mask-image: linear-gradient(90deg, transparent, #000 32%, #000 87%, transparent);
 }
 .flow-control {
@@ -52,15 +53,15 @@ body {
   gap: 7px;
   min-height: 32px;
   padding-inline: 9px;
-  border: 1px solid #a7cfbc45;
+  border: 1px solid var(--control-outline);
   border-radius: 4px;
-  background: #151d1ad9;
-  color: #c3d9cf;
+  background: var(--control-bg);
+  color: var(--control-ink);
   font-size: 12px;
   cursor: pointer;
   transition: background-color 140ms ease, border-color 140ms ease, transform 140ms ease;
 }
-.flow-control:hover { background: #2a3932; border-color: #91b1a0; }
+.flow-control:hover { background: var(--control-hover); border-color: var(--control-hover-outline); }
 .flow-icon { width: 8px; height: 9px; border-inline: 2px solid currentColor; }
 .flow-icon[data-paused="true"] { width: 0; height: 0; border: solid transparent; border-width: 5px 0 5px 7px; border-left-color: currentColor; }
 
@@ -107,7 +108,7 @@ body {
     bottom: -1px;
     height: 2px;
     pointer-events: none;
-    background: linear-gradient(90deg, #63877b, #a6d6b4);
+    background: linear-gradient(90deg, #63877b, var(--progress-end));
     transform-origin: left;
     animation: reading-progress auto linear both;
     animation-timeline: scroll(root block);
@@ -120,7 +121,7 @@ body {
   }
   @media (min-width: 761px) {
     .work-card { view-timeline: --cover-entry block; }
-    .work-cover-link img {
+    .work-cover-link .work-visual:not(.visual-zeekr-flow) > img {
       animation: cover-enter auto linear both;
       animation-timeline: --cover-entry;
       animation-range: entry 0% entry 76%;

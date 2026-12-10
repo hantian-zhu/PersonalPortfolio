@@ -7,6 +7,14 @@
     <meta property="og:title" content="朱汉天 · 个人作品集">
     <meta property="og:description" content="平台战略分析、用户研究与业务流程设计。">
     <meta name="theme-color" content="#161818">
+    <script>
+      try {
+        if (localStorage.getItem("portfolio-theme") === "light") {
+          document.documentElement.dataset.theme = "light"
+          document.querySelector('meta[name="theme-color"]').content = "#f5f6f0"
+        }
+      } catch {}
+    </script>
     <link rel="canonical" href="https://z1838716443-jpg.github.io/PersonalPortfolio/">
     <title>朱汉天 · 个人作品集</title>
   </head>
