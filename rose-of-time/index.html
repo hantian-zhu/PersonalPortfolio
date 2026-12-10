@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="时间的玫瑰咖啡馆原型。体验顾客预约、店员处理和同档冲突校验。">
+  <title>时间的玫瑰 · 包间预约协同</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="nav wrap">
+    <a id="back" href="../#projects/systems" data-copy="back">← 返回作品集</a>
+    <button id="language" class="quiet" type="button" lang="en">English</button>
+  </header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="title">
+      <div>
+        <p class="meta" data-copy="place">温州 · 永嘉上塘</p>
+        <h1 id="title" data-copy="title">时间的玫瑰</h1>
+        <p class="subtitle" data-copy="subtitle">给多人聚会一个明确的预约答复</p>
+      </div>
+      <div class="context">
+        <h2 data-copy="why">为什么做这个项目</h2>
+        <p data-copy="context">门店已有微信扫码点单，也有适合家庭和朋友聚会的包间。节假日客流较满，这个原型给顾客一个提前申请空间的入口，让店员处理同一份预约，顾客可以回看是否订到。</p>
+      </div>
+    </section>
+    <section class="demo" aria-labelledby="demo-title">
+      <div class="section-title">
+        <div><h2 id="demo-title" data-copy="demo">预约演示</h2><p data-copy="guide">先以顾客身份提交一笔，再切到店员端确认。想试撞档，先提交两笔同一时段的申请。</p></div>
+        <button id="reset" class="quiet" type="button" data-copy="reset">重置演示</button>
+      </div>
+      <div class="panels">
+        <section class="panel" aria-labelledby="guest-title">
+          <header><h3 id="guest-title" data-copy="guest">顾客端</h3><span class="tag" data-copy="sampleDay">示例日期 · 12 月 19 日</span></header>
+          <form id="request">
+            <div class="fields">
+              <label><span data-copy="room">空间</span><select id="room"></select></label>
+              <label><span data-copy="time">开始时间</span><select id="time"></select></label>
+            </div>
+            <button class="primary" type="submit" data-copy="submit">提交预约</button>
+          </form>
+          <h4 data-copy="history">我的预约</h4>
+          <div id="history"></div>
+        </section>
+        <section class="panel staff" aria-labelledby="staff-title">
+          <header><h3 id="staff-title" data-copy="staff">店员端</h3><span class="tag" data-copy="inbox">预约工作台</span></header>
+          <div id="queue"></div>
+        </section>
+      </div>
+      <p id="announcement" class="status" role="status" aria-live="polite"></p>
+    </section>
+    <section class="footer-note" aria-labelledby="rule-title">
+      <h2 id="rule-title" data-copy="rule">一次确认，一个名额</h2>
+      <p data-copy="ruleText">待确认的申请可以并存。同一个包间、同一天、同一开始时间只能确认一笔。店员拒绝申请时，顾客会在原预约里看到原因。</p>
+      <p data-copy="scope">此页面从小程序 R0.2 的预约流程提炼而来。两个面板使用同一份浏览器演示数据，房间、日期和时段均为示例。</p>
+    </section>
+  </main>
+</body>
+</html>
