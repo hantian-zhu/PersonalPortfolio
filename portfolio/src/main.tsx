@@ -10,6 +10,7 @@ import { cases } from "./case-studies"
 import { ProjectEvidence } from "./project-evidence"
 import { CaseContent } from "./case-content"
 import { bindHomeMotion } from "./home-motion"
+import { ExhibitArt } from "./exhibit-art"
 import "./style.css"
 import "./home-composition.css"
 
@@ -110,8 +111,26 @@ function PageHead({ title, summary, type }: { title: string, summary: string, ty
   return <header className={`page-head page-head-${type}`}><div className="shell page-head-inner"><h1>{title}</h1><p>{summary}</p></div></header>
 }
 
+const exhibitProjects = projects
+
+const exhibitTone: Record<ProjectId, string> = {
+  "zeekr-flow": "amber", "social-unlock": "fern", "temu": "copper", "space-reservation": "teal",
+}
+
+function homeAnchor(hash: string) {
+  if (hash === homeWork) return "home-projects"
+  if (!hash.startsWith(homeWork + "/")) return undefined
+  const id = hash.slice(homeWork.length + 1)
+  return projects.some(project => project.id === id) ? "home-case-" + id : undefined
+}
+
+function visibleCover(id: ProjectId) {
+  return Array.from(document.querySelectorAll<HTMLElement>(`main [data-cover="${id}"]`)).find(cover => cover.getClientRects().length > 0)
+}
+
 function Home({ language, t, motionSync }: { language: Language, t: Translate, motionSync: RefObject<(() => void) | null> }) {
   const scene = useRef<HTMLDivElement>(null)
+  const languageIndex = language === "zh" ? 0 : 1
   useLayoutEffect(() => {
     if (!scene.current) return
     const motion = bindHomeMotion(scene.current)
@@ -122,55 +141,51 @@ function Home({ language, t, motionSync }: { language: Language, t: Translate, m
     }
   }, [motionSync])
 
-  const method = [
-    [t("研究问题", "Frame the problem"), t("界定业务问题，整理证据", "Define the decision and gather evidence")],
-    [t("梳理流程", "Map the workflow"), t("识别参与者、规则与限制", "Identify people, rules and constraints")],
-    [t("验证方案", "Test the idea"), t("用可操作的原型检验方案", "Test the proposal with an interactive prototype")],
-  ]
-
-  return <div className="home-sequence" ref={scene}>
-    <section className="home-hero" aria-labelledby="home-title">
-      <div className="shell hero-layout">
-        <div className="hero-copy">
-          <p className="hero-name">{t("朱汉天", "Hantian Zhu")}</p>
-          <h1 id="home-title"><span>{t("商业分析", "Business analysis")}</span><span className="hero-title-accent">{t("与数字化实践", "& digital practice")}</span></h1>
-          <p className="hero-intro">{t("用研究厘清商业问题，用流程和交互原型把方案讲清楚。", "I use research to frame business problems, then make the proposed decisions tangible through workflows and interactive prototypes.")}</p>
-          <div className="actions">
-            <a className="button primary" href={homeWork}>{t("浏览项目", "Explore the work")} <span aria-hidden="true">↓</span></a>
-            <a className="inset-link" href="#about">{t("关于我", "About me")} {arrow}</a>
-          </div>
+  return <>
+    <div className="exhibition" ref={scene}>
+      <div className="reading-rail">
+        <section className="opening" aria-labelledby="home-title">
+          <p className="opening-name">{t("朱汉天", "Hantian Zhu")}</p>
+          <h1 id="home-title">{t("从商业问题", "From business questions")}<br /><span>{t("到可验证方案", "to decisions we can test.")}</span></h1>
+          <p className="opening-intro">{t("我用研究、业务流程和交互原型，把复杂的问题讲清楚。", "I use research, business workflows and interactive prototypes to make complex decisions easier to understand.")}</p>
+          <p className="opening-school">{t("悉尼大学 · 商学硕士 · 商业信息系统", "University of Sydney · Master of Commerce · Business Information Systems")}</p>
+          <a className="opening-link" href={homeWork}>{t("浏览四个项目", "Explore four projects")} <span aria-hidden="true">↓</span></a>
+        </section>
+        <div className="story" id="home-projects" role="region" aria-label={t("项目选集", "Selected work")} tabIndex={-1}>
+          <div className="story-heading"><h2>{t("项目选集", "Selected work")}</h2><a href="#projects" className="inset-link">{t("按类别查看", "Browse by category")} {arrow}</a></div>
+          {exhibitProjects.map((project, index) => {
+            const study = cases[project.id]
+            return <article className={`story-entry tone-${exhibitTone[project.id]}`} key={project.id} id={"home-case-" + project.id} data-story tabIndex={-1}>
+              <div className="story-copy">
+                <p className="story-meta"><span>{String(index + 1).padStart(2, "0")}</span>{study.role[languageIndex]}</p>
+                <h3>{project.id === "space-reservation" && language === "zh" ? <><span className="title-phrase">门店预约管理</span><span className="title-phrase">与运营协同</span></> : study.name[languageIndex]}</h3>
+                <p className="story-question">{study.question[languageIndex]}</p>
+                <a className="case-link" data-exhibit-open={project.id} href={caseHref(project.id)}>{t("阅读案例", "View case")} {arrow}</a>
+              </div>
+              <div className="inline-plate"><ExhibitArt id={project.id} language={language} eager={index === 0} /></div>
+            </article>
+          })}
         </div>
-        <aside className="hero-method" aria-label={t("我的工作方法", "How I work")}>
-          <h2>{t("从问题到方案", "From question to proposal")}</h2>
-          <ol className="method-diagram">
-            {method.map(([title, description], index) => <li key={title}>
-              <span className="method-step" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
-              <div><strong>{title}</strong><p>{description}</p></div>
-            </li>)}
-          </ol>
-          <p className="method-academic">{t("悉尼大学 · 商学硕士 · 商业信息系统", "University of Sydney · Master of Commerce · Business Information Systems")}</p>
-        </aside>
       </div>
-    </section>
-    <section className="work-stage">
-      <div className="shell selected" id="home-projects" tabIndex={-1} role="region" aria-labelledby="selected-title">
-        <div className="section-head">
-          <div><h2 id="selected-title">{t("项目选集", "Selected work")}</h2><p>{t("产品原型、平台研究与业务流程。", "Product prototypes, platform research and business workflows.")}</p></div>
-          <a className="inset-link" href="#projects">{t("按类别查看", "Browse by category")} {arrow}</a>
+      <aside className="exhibit-stage" aria-label={t("作品预览与导航", "Project previews and navigation")}>
+        <div className="exhibit-window" aria-hidden="true">
+          {exhibitProjects.map((project, index) => <div key={project.id} className={`stage-layer tone-${exhibitTone[project.id]}`} data-plate={project.id}><ExhibitArt id={project.id} language={language} eager={index === 0} /></div>)}
         </div>
-        <div className="work-grid">{projects.map(project => <ProjectCard key={project.id} project={project} language={language} />)}</div>
-      </div>
-    </section>
-    <section className="home-about" aria-labelledby="home-about-title">
-      <div className="shell home-about-inner">
-        <h2 id="home-about-title">{t("关于我", "About me")}</h2>
-        <div className="home-about-copy">
-          <p>{t("我的作品涉及平台增长、用户参与和业务流程。目前也在积累能源与可持续发展咨询的实习经验。", "My work spans platform growth, social participation and business workflows. I am also building experience through an energy and sustainability consulting internship.")}</p>
-          <div className="actions"><a className="inset-link" href="#about">{t("了解更多", "More about me")} {arrow}</a><a className="button secondary" href="#contact">{t("联系我", "Contact")} {arrow}</a></div>
+        <nav className="stage-index" aria-label={t("定位到项目", "Jump to project")}>
+          {exhibitProjects.map((project, index) => <a key={project.id} href={homeWork + "/" + project.id} aria-label={cases[project.id].name[languageIndex]}><span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>{cases[project.id].name[languageIndex]}</a>)}
+        </nav>
+      </aside>
+    </div>
+    <section className="closing-chapter" aria-labelledby="profile-summary">
+      <div className="shell closing-inner">
+        <h2 id="profile-summary">{t("关于我", "About me")}</h2>
+        <div className="closing-copy">
+          <p>{t("我在悉尼大学学习商业信息系统。作品涉及平台增长、用户参与和业务流程，目前也在积累能源与可持续发展咨询的实习经验。", "I study Business Information Systems at the University of Sydney. My work spans platform growth, social participation and business workflows, and I am building experience in energy and sustainability consulting.")}</p>
+          <div className="actions"><a className="case-link" href="#about">{t("了解更多", "More about me")} {arrow}</a><a className="case-link" href="#contact">{t("联系我", "Contact")} {arrow}</a></div>
         </div>
       </div>
     </section>
-  </div>
+  </>
 }
 
 function Projects({ category, language, t }: { category: Category, language: Language, t: Translate }) {
@@ -203,7 +218,7 @@ function CasePage({ project, language, t }: { project: Project, language: Langua
           <p className="case-subtitle">{study.subtitle[index]}</p>
           <a className="button primary" href={projectHref(project.id, language)}>{project.action[index]} {arrow}</a>
         </div>
-        <ProjectEvidence id={project.id} language={language} highlight eager />
+        <ExhibitArt id={project.id} language={language} eager />
       </div>
     </header>
     <CaseContent id={project.id} language={language} />
@@ -297,6 +312,7 @@ function App() {
     const target = readRoute(hash)
     const sameHome = readRoute(appliedHash.current).page === "home" && target.page === "home"
     appliedHash.current = hash
+    const anchor = homeAnchor(hash)
     const coverId = target.project?.id ?? entry.cover
     let incomingCover: HTMLElement | null = null
 
@@ -305,9 +321,9 @@ function App() {
       if (!sameHome) flushSync(() => setRoute(target))
       let focus = document.getElementById("content")
       if (coverId) {
-        incomingCover = document.querySelector<HTMLElement>(`main [data-cover="${coverId}"]`)
+        incomingCover = visibleCover(coverId) ?? null
         if (!target.project) {
-          const link = incomingCover?.closest<HTMLAnchorElement>(".project-link")
+          const link = document.querySelector<HTMLAnchorElement>(`[data-exhibit-open="${coverId}"]`) ?? incomingCover?.closest<HTMLAnchorElement>(".project-link")
           if (link) focus = link
         }
       }
@@ -318,11 +334,11 @@ function App() {
           if (top + bounds.height > entry.top && top < entry.top + window.innerHeight) card.dataset.restored = ""
         }
         window.scrollTo({ top: entry.top, behavior: "instant" })
-      } else if (hash === homeWork) {
-        const work = document.getElementById("home-projects")
+      } else if (anchor) {
+        const work = document.getElementById(anchor)
         if (work) {
           focus = work
-          work.scrollIntoView({ behavior: smooth && !reduceMotion() ? "smooth" : "instant" })
+          work.scrollIntoView({ behavior: smooth && hash === homeWork && !reduceMotion() ? "smooth" : "instant" })
         }
       } else {
         window.scrollTo({ top: 0, behavior: smooth && sameHome && !reduceMotion() ? "smooth" : "instant" })
@@ -352,7 +368,11 @@ function App() {
   useEffect(() => {
     const oldRestoration = history.scrollRestoration
     history.scrollRestoration = "manual"
-    if (window.location.hash === homeWork) document.getElementById("home-projects")?.scrollIntoView()
+    const anchor = homeAnchor(window.location.hash)
+    if (anchor) {
+      document.getElementById(anchor)?.scrollIntoView({ behavior: "instant" })
+      syncHomeMotion.current?.()
+    }
     const onHistory = () => {
       const hash = window.location.hash
       if (appliedHash.current === hash) return
@@ -413,7 +433,8 @@ function App() {
     }
 
     const target = readRoute(hash)
-    const card = target.project ? link?.querySelector<HTMLElement>("[data-cover]") : undefined
+    if (link?.hasAttribute("data-exhibit-open")) syncHomeMotion.current?.()
+    const card = target.project ? link?.querySelector<HTMLElement>("[data-cover]") ?? (link?.hasAttribute("data-exhibit-open") ? visibleCover(target.project.id) : undefined) : undefined
     const source = { ...previous, top: window.scrollY, cover: card ? target.project?.id : undefined }
     history.replaceState({ ...history.state, portfolio: source }, "")
     const from = card
