@@ -6,10 +6,12 @@ import "@fontsource-variable/noto-serif-sc"
 import "@fontsource-variable/noto-sans-sc"
 import { cases } from "./case-studies"
 import { CaseContent } from "./case-content"
+import { JobSmartCover } from "./jobsmart-case"
 import { HeroBackground } from "./hero-background"
 import { AboutPage, ContactPage, EducationList, education } from "./profile-pages"
 import "./recruiter.css"
 import "./portfolio-motion.css"
+import "./jobsmart.css"
 
 type ProjectId = keyof typeof cases
 type Page = "home" | "about" | "resume" | "contact" | "case"
@@ -51,12 +53,20 @@ const work = [
     contribution: ["我梳理顾客与店员流程，用同一预约编号连接两端，并在确认时校验时段冲突。", "I mapped the guest and staff workflows, linked them through one reservation ID and added a check for conflicts at confirmation."],
     proof: ["打开双端预约演示", "Open two-sided booking demo"],
   },
+  {
+    id: "jobsmart-pathway",
+    type: ["悉尼大学 INFS6032 · 用户研究与服务设计", "University of Sydney INFS6032 · Service design"],
+    headline: ["职业支持有很多，学生怎样找到适合自己的下一步？", "How do students find the right next step in career support?"],
+    summary: ["从访谈、用户画像和 PO 反馈出发，将分散的职业支持串成探索方向、准备求职和过渡职场三个阶段。", "Interviews, personas and product-owner feedback helped the team organise existing career support into Discover, Prepare and Transition."],
+    contribution: ["我参与整理设计思维与用户旅程材料，发起并推进了早期 React 概念探索。", "I helped consolidate design thinking and journey evidence and initiated an early React concept exploration."],
+    proof: ["打开研究报告", "Open research report"],
+  },
 ] as const satisfies readonly { id: ProjectId; type: readonly [string, string]; headline: readonly [string, string]; summary: readonly [string, string]; contribution: readonly [string, string]; proof: readonly [string, string] }[]
 
 type Project = typeof work[number]
 const caseLink = (id: ProjectId) => "#projects/" + id
 const demoLink = (id: ProjectId, lang: Language) =>
-  `./${id}/${lang === 1 && (id === "temu" || id === "space-reservation") ? "?lang=en" : ""}`
+  `./${id}/${lang === 1 && (id === "temu" || id === "space-reservation" || id === "jobsmart-pathway") ? "?lang=en" : ""}`
 const arrow = <span aria-hidden="true">↗</span>
 const forward = <span aria-hidden="true">→</span>
 
@@ -88,6 +98,7 @@ const evidence = {
 } as const
 
 function WorkVisual({ id, lang, eager = false }: { id: ProjectId; lang: Language; eager?: boolean }) {
+  if (id === "jobsmart-pathway") return <JobSmartCover language={lang === 0 ? "zh" : "en"} />
   return <div className={`work-visual visual-${id}`}>
     {evidence[id].map(proof => <img key={proof.file} src={`./${proof.file}`} alt={proof.alt[lang]} width={proof.width} height={proof.height} loading={eager ? "eager" : "lazy"} decoding="async" />)}
   </div>

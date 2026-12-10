@@ -54,4 +54,15 @@ export const cases = {
     ],
     validation: ["用通用场景和示例数据，可以现场演示两笔同档预约、确认拦截和拒绝反馈。", "A generic sample scenario demonstrates competing requests, conflict prevention and feedback after a decline."],
   },
+  "jobsmart-pathway": {
+    name: ["JobSmart Pathway", "JobSmart Pathway"],
+    subtitle: ["职业服务参与度研究与三阶段流程设计", "Career service engagement research and pathway design"],
+    role: ["悉尼大学 INFS6032 · 小组课题", "University of Sydney INFS6032 · Team coursework"],
+    question: ["学生知道有职业服务，却仍然不确定哪项活动和自己有关。怎样帮助他们找对入口，理解下一步的价值？", "Students may know support exists and still be unsure which activity is relevant. How can the service offer a clearer first step?"],
+    decisions: [
+      { title: ["按职业阶段给入口", "Offer a stage-based entry point"], body: ["从六类访谈画像整合出三类用户需求，将现有资源对应到 Discover、Prepare 和 Transition。", "Synthesize six interview-based personas into three groups and map existing resources to Discover, Prepare and Transition." ] },
+      { title: ["让活动对应真实目标", "Connect activities to real goals"], body: ["将清晰的下一步与反馈连起来，让学生理解每项活动如何帮助自己走向职场。", "Connect a clear next action with feedback so students can see how the activity supports their transition to work." ] },
+    ],
+    validation: ["小组交付研究报告、用户旅程、服务路径与演示分镜。此处为作品集整理版，实际参与率影响仍待验证。", "The team produced research, a user journey, a service pathway and a demonstration storyboard. This portfolio edition presents the work; participation impact remains unmeasured."],
+  },
 } as const satisfies Record<string, CaseStudy>

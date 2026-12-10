@@ -5,4 +5,5 @@ import tailwindcss from "@tailwindcss/vite"
 export default defineConfig({
   base: "./",
   plugins: [react(), tailwindcss()],
+  build: { rollupOptions: { input: ["index.html", "jobsmart-pathway/index.html"] } },
 })

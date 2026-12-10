@@ -1,6 +1,7 @@
 import type { ReactNode } from "react"
+import type { cases } from "./case-studies"
 
-export type ProjectId = "zeekr-flow" | "social-unlock" | "temu" | "space-reservation"
+export type ProjectId = keyof typeof cases
 type Language = "zh" | "en"
 
 const evidenceRoot = "./evidence/"

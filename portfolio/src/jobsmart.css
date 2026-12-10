@@ -1,0 +1,66 @@
+.theme-jobsmart-pathway { --accent: #b8c9ec; --jobsmart-stage: #1d2838; }
+:root[data-theme="light"] .theme-jobsmart-pathway { --accent: #40598c; --jobsmart-stage: #e7ecf5; }
+
+.visual-jobsmart-pathway {
+  background: radial-gradient(ellipse at 14% 0%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 65%), var(--jobsmart-stage);
+  padding: 6%;
+  align-items: center;
+}
+.jobsmart-cover { width: 100%; }
+.jobsmart-kicker { color: var(--accent); font-size: .78rem; font-weight: 650; letter-spacing: .045em; }
+.jobsmart-cover-title { font-size: clamp(1.25rem, 3.4vw, 2.3rem); margin-block: .28em .8em; font-weight: 600; line-height: 1.2; }
+.jobsmart-cover ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .45rem; }
+.jobsmart-cover li { padding: .5em .55em; border-top: 2px solid var(--accent); background: color-mix(in srgb, var(--ink) 6%, transparent); }
+.jobsmart-cover li strong, .jobsmart-cover li span { display: block; }
+.jobsmart-cover li strong { font-size: clamp(.65rem, 1.55vw, .94rem); }
+.jobsmart-cover li span { font-size: clamp(.63rem, 1.35vw, .83rem); color: var(--muted); }
+html[data-matched-work="jobsmart-pathway"] .visual-jobsmart-pathway { view-transition-name: matched-cover; }
+.jobsmart-case-section { padding-block: clamp(1.5rem, 4vw, 3rem); }
+.jobsmart-stages { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.jobsmart-stages li { padding: clamp(.95rem, 2.5vw, 1.4rem); background: var(--surface); border: 1px solid var(--line); border-top: 2px solid var(--accent); border-radius: 5px; }
+.jobsmart-stages h3 { margin-block: .55rem; }
+.jobsmart-stages li p + p { margin-top: .6rem; }
+.jobsmart-audience { font-weight: 600; }
+.jobsmart-iterations li { display: grid; grid-template-columns: minmax(8rem, 1fr) 3fr; gap: .7rem 1.8rem; padding-block: 1.1rem; border-top: 1px solid var(--line); }
+.jobsmart-iterations h3 { margin-bottom: .35rem; }
+
+.jobsmart-report { background: var(--base); min-height: 100vh; }
+.jobsmart-header { border-bottom: 1px solid var(--line); }
+.jobsmart-header > div { display: flex; min-height: 62px; align-items: center; justify-content: space-between; gap: .6rem; }
+.jobsmart-header a { text-decoration: none; font-size: .88rem; }
+.jobsmart-controls { display: flex; gap: .45rem; }
+.jobsmart-controls button { border: 1px solid var(--line); border-radius: 4px; padding: .35rem .65rem; background: var(--surface); color: var(--ink); font: inherit; font-size: .83rem; cursor: pointer; }
+.jobsmart-report-hero { padding-block: clamp(2.5rem, 7vw, 5.5rem) clamp(1.7rem, 4vw, 3rem); }
+.jobsmart-report-hero h1 { font-size: clamp(2.2rem, 7vw, 5.35rem); letter-spacing: -.055em; line-height: 1.05; margin-block: .5rem 1rem; }
+.jobsmart-deck { font-size: clamp(1.04rem, 2.5vw, 1.55rem); max-width: 37em; }
+.jobsmart-tagline { color: var(--muted); margin-top: .6rem; }
+.jobsmart-report-nav { display: flex; flex-wrap: wrap; gap: .4rem 1.6rem; margin-top: 1.55rem; }
+.jobsmart-report-nav a { color: var(--accent); text-underline-offset: .2em; }
+.jobsmart-report-section { padding-block: clamp(1.55rem, 4.5vw, 3rem); border-top: 1px solid var(--line); scroll-margin-top: 1rem; }
+.jobsmart-report-section h2 { font-size: clamp(1.45rem, 3.8vw, 2.4rem); margin-block: .45rem .85rem; }
+.jobsmart-report-section > p:not([class]), .jobsmart-stages li > p:not([class]), .jobsmart-iterations li div p { color: var(--muted); }
+.jobsmart-report-section > p:not([class]) { max-width: 65em; margin-bottom: 1rem; }
+.jobsmart-research { display: grid; gap: .6rem; margin-top: 1.3rem; max-width: 57rem; }
+.jobsmart-research details { border: 1px solid var(--line); border-radius: 5px; background: var(--surface); padding: .65rem .95rem; }
+.jobsmart-research summary { cursor: pointer; font-weight: 600; }
+.jobsmart-research p { color: var(--muted); padding-left: 1rem; margin-top: .38rem; }
+.jobsmart-flow-title { margin-block: 1.45rem .8rem; }
+.jobsmart-flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; counter-reset: steps; }
+.jobsmart-flow li { position: relative; border-top: 1px solid var(--line); padding-top: .65rem; counter-increment: steps; }
+.jobsmart-flow li::before { content: "0" counter(steps); display: block; font-size: .75rem; color: var(--accent); }
+.jobsmart-flow span { display: block; color: var(--muted); font-size: .9rem; margin-top: .3rem; }
+.jobsmart-note { color: var(--muted); font-size: .86rem; margin-top: 1rem; }
+.jobsmart-scope dl > div { display: grid; grid-template-columns: minmax(8rem, 1fr) 3fr; gap: .5rem 1.6rem; padding-block: .75rem; border-top: 1px solid var(--line); }
+.jobsmart-scope dt { color: var(--accent); }
+.jobsmart-scope dd { color: var(--muted); }
+.jobsmart-report-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .65rem 2rem; border-top: 1px solid var(--line); padding-block: 1.25rem 2.2rem; color: var(--muted); font-size: .88rem; }
+
+@media (min-width: 761px) {
+  .work-card.theme-jobsmart-pathway { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; }
+  .work-card.theme-jobsmart-pathway .work-visual { width: 100%; height: 100%; }
+}
+@media (max-width: 620px) {
+  .jobsmart-stages { grid-template-columns: 1fr; }
+  .jobsmart-flow { grid-template-columns: 1fr 1fr; }
+  .jobsmart-iterations li, .jobsmart-scope dl > div { grid-template-columns: 1fr; }
+}

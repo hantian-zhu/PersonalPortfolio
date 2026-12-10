@@ -1,8 +1,10 @@
 import { EvidencePhoto } from "./project-evidence"
 import type { ProjectId } from "./project-evidence"
 import { cases } from "./case-studies"
+import { JobSmartCase } from "./jobsmart-case"
 
 export function CaseContent({ id, language }: { id: ProjectId, language: "zh" | "en" }) {
+  if (id === "jobsmart-pathway") return <JobSmartCase language={language} />
   const i = language === "zh" ? 0 : 1
   const t = (zh: string, en: string) => language === "zh" ? zh : en
   const study = cases[id]
