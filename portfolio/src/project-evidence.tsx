@@ -44,12 +44,12 @@ export function ProjectEvidence({ id, language, eager = false, highlight }: { id
 
   if (id === "temu") return <div className="evidence evidence-temu" data-cover={highlight ? id : undefined}>
     <div className="evidence-eyebrow"><span>TEMU</span><span>{zh ? "个人研究 · 2026" : "INDIVIDUAL STUDY · 2026"}</span></div>
-    <p className="temu-cover-title">{zh ? "低价之后，" : "After the first order,"}<br /><strong>{zh ? "为什么再买？" : "what brings buyers back?"}</strong></p>
+    <div className="temu-summary"><p className="temu-cover-title">{zh ? "低价之后，" : "After the first order,"}<br /><strong>{zh ? "为什么再买？" : "what brings buyers back?"}</strong></p>
     <ol className="temu-path" aria-label={zh ? "平台增长分析链条" : "Marketplace growth analysis"}>
       <li><span>{zh ? "首购" : "Acquisition"}</span><small>{zh ? "低价与折扣" : "Price & promotions"}</small></li>
       <li><span>{zh ? "交易" : "Fulfilment"}</span><small>{zh ? "可靠性与信任" : "Reliability & trust"}</small></li>
       <li><span>{zh ? "复购" : "Repeat buying"}</span><small>{zh ? "用户是否回来" : "Whether buyers return"}</small></li>
-    </ol>
+    </ol></div>
     <EvidenceCaption><span>{zh ? "商业模式与交易治理" : "Business model & governance"}</span><span>{zh ? "定性分析" : "Qualitative analysis"}</span></EvidenceCaption>
   </div>
 

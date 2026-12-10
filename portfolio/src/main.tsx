@@ -6,9 +6,6 @@ import "@fontsource/ibm-plex-sans/latin-400.css"
 import "@fontsource/ibm-plex-sans/latin-500.css"
 import "@fontsource/ibm-plex-sans/latin-600.css"
 import "@fontsource-variable/noto-sans-sc"
-import "@fontsource-variable/noto-serif-sc"
-import "@fontsource/archivo-black/latin-400.css"
-import "@fontsource/barlow-condensed/latin-700.css"
 import { cases } from "./case-studies"
 import { ProjectEvidence } from "./project-evidence"
 import { CaseContent } from "./case-content"
@@ -84,23 +81,17 @@ function readRoute(hash = window.location.hash) {
 }
 
 const arrow = <span aria-hidden="true">↗</span>
+const homeWork = "#home/projects"
 const caseHref = (id: ProjectId) => "#projects/" + id
 const projectHref = (id: ProjectId, language: Language) => `./${id}/${language === "en" && (id === "temu" || id === "space-reservation") ? "?lang=en" : ""}`
-
-const evidenceLabels: Record<ProjectId, Copy> = {
-  "zeekr-flow": ["充电协同", "Charging coordination"],
-  "social-unlock": ["社交参与", "Social participation"],
-  "temu": ["平台增长", "Marketplace growth"],
-  "space-reservation": ["预约协同", "Reservation operations"],
-}
 
 function ProjectCard({ project, language }: { project: Project, language: Language }) {
   const index = language === "zh" ? 0 : 1
   const study = cases[project.id]
-  return <article className={`project project-${project.id}`}>
+  return <article className={`project project-${project.id}`} data-motion="project">
     <a className="project-link" href={caseHref(project.id)}>
-      <ProjectEvidence id={project.id} language={language} highlight />
-      <div className="project-copy" data-motion="rule">
+      <div className="project-visual"><ProjectEvidence id={project.id} language={language} highlight /></div>
+      <div className="project-copy">
         <p className="eyebrow">{study.role[index]}</p>
         <h3>{study.name[index]}</h3>
         <p>{study.subtitle[index]}</p>
@@ -115,36 +106,36 @@ function PageHead({ title, summary, type }: { title: string, summary: string, ty
 }
 
 function Home({ language, t }: { language: Language, t: Translate }) {
-  const index = language === "zh" ? 0 : 1
   return <>
     <section className="home-hero" aria-labelledby="home-title">
       <div className="shell hero-layout">
         <div className="hero-copy">
-          <p className="eyebrow">{t("商业信息系统 · 个人作品集", "BUSINESS INFORMATION SYSTEMS · PORTFOLIO")}</p>
-          <h1 id="home-title">{t("朱汉天", "Hantian Zhu")}</h1>
-          {language === "zh" && <p className="signature" lang="en">HANTIAN ZHU</p>}
-          <p className="hero-descriptor">{t("商业分析", "Business analysis")}<br /><em>{t("与数字化实践", "& digital practice")}</em></p>
-          <p className="hero-intro">{t("悉尼大学商学硕士 · 商业信息系统。用研究、业务流程与原型解释项目决策。", "Master of Commerce, University of Sydney. Research, business workflows and prototypes for better-informed decisions.")}</p>
-          <div className="actions"><a className="button primary" href="#projects">{t("浏览项目", "Explore the work")} {arrow}</a><a className="inset-link" href="#about">{t("关于我", "About me")}</a></div>
+          <p className="hero-name">{t("朱汉天", "Hantian Zhu")}</p>
+          <h1 id="home-title">{t("商业分析与数字化实践", "Business analysis & digital practice")}</h1>
+          <p className="hero-intro">{t("用研究厘清商业问题，用流程和交互原型把方案讲清楚。", "I use research to frame business problems, then make the proposed decisions tangible through workflows and interactive prototypes.")}</p>
+          <div className="actions">
+            <a className="button primary" href={homeWork}>{t("浏览项目", "Explore the work")} <span aria-hidden="true">↓</span></a>
+            <a className="inset-link" href="#about">{t("关于我", "About me")} {arrow}</a>
+          </div>
         </div>
-        <a className="hero-feature" href={caseHref("zeekr-flow")} aria-label={t("查看极氪 Flow 案例", "View the ZEEKR Flow case")}>
-          <ProjectEvidence id="zeekr-flow" language={language} highlight eager />
-          <span className="hero-feature-link">{t("公共充电信息共享与到站协同", "Public charging coordination")} {arrow}</span>
-        </a>
+        <aside className="hero-context" aria-label={t("专业背景", "Academic background")}>
+          <p className="eyebrow">{t("专业背景", "Academic background")}</p>
+          <p>{t("悉尼大学商学硕士", "Master of Commerce, University of Sydney")}</p>
+          <p>{t("商业信息系统", "Business Information Systems")}</p>
+        </aside>
       </div>
     </section>
-    <nav className="project-band" aria-label={t("快速进入案例", "Case shortcuts")}>
-      <div className="shell">{projects.map(project => <a key={project.id} href={caseHref(project.id)}>{evidenceLabels[project.id][index]} {arrow}</a>)}</div>
-    </nav>
-    <section className="shell selected" aria-labelledby="selected-title">
-      <div className="section-head" data-motion="rule"><h2 id="selected-title">{t("项目选集", "Selected work")}</h2><p>{t("从产品原型到商业研究，看每个项目的判断和实现。", "Product prototypes and business research, with the decisions and evidence behind each.")}</p></div>
+    <section className="shell selected" id="home-projects" tabIndex={-1} aria-labelledby="selected-title">
+      <div className="section-head">
+        <div><h2 id="selected-title">{t("项目选集", "Selected work")}</h2><p>{t("产品原型、平台研究与业务流程。", "Product prototypes, platform research and business workflows.")}</p></div>
+        <a className="inset-link" href="#projects">{t("按类别查看", "Browse by category")} {arrow}</a>
+      </div>
       <div className="work-grid">{projects.map(project => <ProjectCard key={project.id} project={project} language={language} />)}</div>
     </section>
     <section className="home-about">
       <div className="shell home-about-inner">
-        <h2>{t("研究问题，", "Study the problem,")}<br /><em>{t("把方案做出来。", "then make the idea tangible.")}</em></h2>
-        <div><p>{t("我的作品涉及平台增长、用户参与和业务流程。现在也在积累能源与可持续发展咨询的实习经验。", "My work spans platform growth, social participation and business workflows. I am also building experience through an energy and sustainability consulting internship.")}</p>
-          <a className="button primary" href="#resume">{t("查看履历", "View résumé")} {arrow}</a></div>
+        <div><h2>{t("关于我", "About me")}</h2><p>{t("我的作品涉及平台增长、用户参与和业务流程。目前也在积累能源与可持续发展咨询的实习经验。", "My work spans platform growth, social participation and business workflows. I am also building experience through an energy and sustainability consulting internship.")}</p></div>
+        <div className="actions"><a className="inset-link" href="#about">{t("了解更多", "More about me")} {arrow}</a><a className="button secondary" href="#contact">{t("联系我", "Contact")} {arrow}</a></div>
       </div>
     </section>
   </>
@@ -159,7 +150,7 @@ function Projects({ category, language, t }: { category: Category, language: Lan
       <nav className="category-nav" aria-label={t("项目分类", "Project categories")}>
         {(Object.keys(categories) as Category[]).map(key => <a key={key} href={key === "all" ? "#projects" : "#projects/" + key} aria-current={category === key ? "page" : undefined}>{categories[key][index]}</a>)}
       </nav>
-      <div className={`work-grid projects-view${items.length === 1 ? " single-project" : ""}`}>
+      <div className="work-grid">
         {items.map(project => <ProjectCard key={project.id} project={project} language={language} />)}
       </div>
     </div>
@@ -174,7 +165,7 @@ function CasePage({ project, language, t }: { project: Project, language: Langua
     <header className="case-hero">
       <div className="shell case-hero-inner">
         <div className="case-intro">
-          <a className="case-back" href="#projects">← {t("全部项目", "All projects")}</a>
+          <a className="case-back" href={homeWork} data-return>← {t("返回项目选集", "Back to selected work")}</a>
           <p className="eyebrow">{study.role[index]}</p>
           <h1>{project.id === "space-reservation" && language === "zh" ? <><span className="title-phrase">门店预约管理</span><span className="title-phrase">与运营协同</span></> : study.name[index]}</h1>
           <p className="case-subtitle">{study.subtitle[index]}</p>
@@ -196,7 +187,7 @@ function About({ language, t }: { language: Language, t: Translate }) {
   return <>
     <section className="about-intro">
       <div className="shell about-intro-inner">
-        <div><p className="eyebrow">{t("关于我", "ABOUT")}</p><h1>{t("朱汉天", "Hantian Zhu")}</h1><p className="about-english" lang="en">{language === "zh" && "HANTIAN ZHU"}</p></div>
+        <div><p className="eyebrow">{t("关于我", "ABOUT")}</p><h1>{t("朱汉天", "Hantian Zhu")}</h1>{language === "zh" && <p className="about-english" lang="en">Hantian Zhu</p>}</div>
         <div className="about-bio"><h2>{t("商业信息系统", "Business information systems")}</h2><p>{t("我在悉尼大学学习商业信息系统，做过平台研究、产品原型与业务流程设计。分析一个问题时，我先厘清参与者和限制，再用模型或原型把判断讲清楚。", "I study Business Information Systems at the University of Sydney. I start by understanding the people and constraints, then turn a decision into a model or prototype people can discuss.")}</p><a className="button primary" href="#resume">{t("查看履历", "View résumé")} {arrow}</a></div>
       </div>
     </section>
@@ -236,51 +227,138 @@ function Contact({ t }: { t: Translate }) {
   </div>
 }
 
+type PortfolioEntry = {
+  top?: number
+  cover?: ProjectId
+  from?: { steps: number }
+}
+
+function currentEntry(): PortfolioEntry {
+  return history.state?.portfolio ?? {}
+}
+
+function reduceMotion() {
+  return matchMedia("(prefers-reduced-motion: reduce)").matches
+}
+
 function App() {
   const [language, setLanguage] = useState<Language>(() => preference("portfolio-language") === "en" ? "en" : "zh")
-  const [theme, setTheme] = useState(() => preference("portfolio-editorial-theme") === "dark" ? "dark" : "light")
+  const [theme, setTheme] = useState(() => preference("portfolio-display-theme") === "light" ? "light" : "dark")
   const [route, setRoute] = useState(readRoute)
-  const activeTransition = useRef<ViewTransition | null>(null)
+  const appliedHash = useRef(window.location.hash)
+  const activeTransition = useRef<{ animation: ViewTransition; cover: HTMLElement } | null>(null)
   const { page, category, project } = route
   const index = language === "zh" ? 0 : 1
   const t: Translate = (zh, en) => language === "zh" ? zh : en
   const routeKey = page + (project?.id ?? category)
 
-  useEffect(() => {
-    const onHashChange = () => {
-      activeTransition.current?.skipTransition()
-      setRoute(readRoute())
-      window.scrollTo(0, 0)
-      document.getElementById("content")?.focus({ preventScroll: true })
+  function show(hash: string, entry: PortfolioEntry, outgoingCover?: HTMLElement, smooth = false) {
+    const running = activeTransition.current
+    if (running) {
+      running.animation.skipTransition()
+      running.cover.style.viewTransitionName = ""
+      document.querySelector<HTMLElement>(".shared-cover")?.classList.remove("shared-cover")
+      activeTransition.current = null
     }
-    window.addEventListener("hashchange", onHashChange)
-    return () => window.removeEventListener("hashchange", onHashChange)
+
+    const target = readRoute(hash)
+    const sameHome = readRoute(appliedHash.current).page === "home" && target.page === "home"
+    appliedHash.current = hash
+    const coverId = target.project?.id ?? entry.cover
+    let incomingCover: HTMLElement | null = null
+
+    function commit(shared: boolean) {
+      if (appliedHash.current !== hash) return
+      if (!sameHome) flushSync(() => setRoute(target))
+      let focus = document.getElementById("content")
+      if (coverId) {
+        incomingCover = document.querySelector<HTMLElement>(`main [data-cover="${coverId}"]`)
+        if (!target.project) {
+          const link = incomingCover?.closest<HTMLAnchorElement>(".project-link")
+          if (link) focus = link
+        }
+      }
+      if (entry.top !== undefined) {
+        for (const card of document.querySelectorAll<HTMLElement>(".project")) {
+          const bounds = card.getBoundingClientRect()
+          const top = bounds.top + window.scrollY
+          if (top + bounds.height > entry.top && top < entry.top + window.innerHeight) card.dataset.restored = ""
+        }
+        window.scrollTo({ top: entry.top, behavior: "instant" })
+      } else if (hash === homeWork) {
+        const work = document.getElementById("home-projects")
+        if (work) {
+          focus = work
+          work.scrollIntoView({ behavior: smooth && !reduceMotion() ? "smooth" : "instant" })
+        }
+      } else {
+        window.scrollTo({ top: 0, behavior: smooth && sameHome && !reduceMotion() ? "smooth" : "instant" })
+      }
+      focus?.focus({ preventScroll: true })
+      if (shared && incomingCover) incomingCover.classList.add("shared-cover")
+    }
+
+    if (!coverId || !outgoingCover || !document.startViewTransition || reduceMotion()) {
+      commit(false)
+      return
+    }
+
+    outgoingCover.style.viewTransitionName = "case-cover"
+    const animation = document.startViewTransition(() => commit(true))
+    activeTransition.current = { animation, cover: outgoingCover }
+    const reset = () => {
+      if (activeTransition.current?.animation !== animation) return
+      outgoingCover.style.viewTransitionName = ""
+      incomingCover?.classList.remove("shared-cover")
+      activeTransition.current = null
+    }
+    void animation.finished.then(reset, reset)
+  }
+
+  useEffect(() => {
+    const oldRestoration = history.scrollRestoration
+    history.scrollRestoration = "manual"
+    if (window.location.hash === homeWork) document.getElementById("home-projects")?.scrollIntoView()
+    const onHistory = () => {
+      const hash = window.location.hash
+      if (appliedHash.current === hash) return
+      const entry = currentEntry()
+      const leaving = readRoute(appliedHash.current).project
+      const cover = leaving?.id === entry.cover ? document.querySelector<HTMLElement>(".case-hero [data-cover]") : null
+      show(hash, entry, cover ?? undefined)
+    }
+    window.addEventListener("popstate", onHistory)
+    window.addEventListener("hashchange", onHistory)
+    return () => {
+      history.scrollRestoration = oldRestoration
+      window.removeEventListener("popstate", onHistory)
+      window.removeEventListener("hashchange", onHistory)
+    }
   }, [])
 
   useEffect(() => {
     document.documentElement.lang = language === "zh" ? "zh-CN" : "en"
     document.documentElement.dataset.theme = theme
     document.title = (project ? cases[project.id].name[index] : pages[page][index]) + (language === "zh" ? " · 朱汉天作品集" : " · Hantian Zhu Portfolio")
-    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "dark" ? "#211a16" : "#f5e8d5")
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "dark" ? "#101214" : "#f2f3f4")
     try {
       localStorage.setItem("portfolio-language", language)
-      localStorage.setItem("portfolio-editorial-theme", theme)
-    } catch { /* Preferences still work for the current visit. */ }
+      localStorage.setItem("portfolio-display-theme", theme)
+    } catch { /* Preferences still apply during this visit. */ }
   }, [language, theme, page, project, index])
 
   useEffect(() => {
-    if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    if (!("IntersectionObserver" in window) || reduceMotion()) return
     const observer = new IntersectionObserver(entries => {
       for (const entry of entries) {
         if (!entry.isIntersecting) continue
         entry.target.classList.add("in-view")
         observer.unobserve(entry.target)
       }
-    }, { threshold: .3 })
+    }, { threshold: .18 })
     document.querySelectorAll("[data-motion]").forEach(element => observer.observe(element))
     return () => observer.disconnect()
   }, [routeKey])
-
 
   function navigate(event: MouseEvent<HTMLDivElement>) {
     if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return
@@ -289,41 +367,28 @@ function App() {
     const hash = link?.getAttribute("href")
     if (!hash || hash === "#content") return
     event.preventDefault()
-    if (window.location.hash === hash) {
-      window.scrollTo(0, 0)
+    const previous = currentEntry()
+    if (project && previous.from && (link?.hasAttribute("data-return") || hash === "#home" || hash === homeWork)) {
+      history.go(-previous.from.steps)
+      return
+    }
+    const oldHash = window.location.hash
+    if (hash === oldHash) {
+      if (!project) show(hash, {}, undefined, true)
       return
     }
 
     const target = readRoute(hash)
-    activeTransition.current?.skipTransition()
-    const selector = target.project ? `[data-cover="${target.project.id}"]` : undefined
-    const oldCover = selector ? link?.querySelector<HTMLElement>(selector) : undefined
-    history.pushState(null, "", hash)
-
-    function update(sharedImage: boolean) {
-      if (window.location.hash !== hash) return
-      flushSync(() => setRoute(target))
-      window.scrollTo(0, 0)
-      document.getElementById("content")?.focus({ preventScroll: true })
-      if (sharedImage && selector) {
-        const newCover = document.querySelector<HTMLElement>(".case-hero " + selector)
-        if (newCover) newCover.style.viewTransitionName = "case-cover"
-      }
-    }
-
-    if (!oldCover || !document.startViewTransition || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      update(false)
-      return
-    }
-    oldCover.style.viewTransitionName = "case-cover"
-    const transition = document.startViewTransition(() => update(true))
-    activeTransition.current = transition
-    const reset = () => {
-      if (activeTransition.current !== transition) return
-      document.querySelectorAll<HTMLElement>('[data-cover]').forEach(cover => { cover.style.viewTransitionName = "" })
-      activeTransition.current = null
-    }
-    void transition.finished.then(reset, reset)
+    const card = target.project ? link?.querySelector<HTMLElement>("[data-cover]") : undefined
+    const source = { ...previous, top: window.scrollY, cover: card ? target.project?.id : undefined }
+    history.replaceState({ ...history.state, portfolio: source }, "")
+    const from = card
+      ? { steps: 1 }
+      : project && target.project && previous.from
+        ? { steps: previous.from.steps + 1 }
+        : undefined
+    history.pushState({ portfolio: { from } satisfies PortfolioEntry }, "", hash)
+    show(hash, {}, card ?? undefined, true)
   }
 
   return <div className="site" onClick={navigate}>
@@ -332,7 +397,7 @@ function App() {
       <div className="shell mast-inner">
         <a className="identity" href="#home"><span aria-hidden="true" className="brand">HZ<span>.</span></span><span>{t("朱汉天", "Hantian Zhu")}</span></a>
         <nav aria-label={t("主导航", "Main navigation")}>
-          {(Object.keys(pages) as Page[]).map(item => <a key={item} href={"#" + item} aria-current={page === item ? "page" : undefined}>{pages[item][index]}</a>)}
+          {(Object.keys(pages) as Page[]).map(item => <a key={item} href={item === "projects" ? homeWork : "#" + item} aria-current={page === item ? "page" : undefined}>{pages[item][index]}</a>)}
         </nav>
         <div className="preferences">
           <button type="button" onClick={() => setLanguage(language === "zh" ? "en" : "zh")} aria-label={t("切换英文", "Switch to Chinese")}>{t("EN", "中文")}</button>
@@ -350,7 +415,7 @@ function App() {
     <footer className="footer">
       <div className="shell footer-inner">
         <div><a className="footer-name" href="#home">{t("朱汉天", "Hantian Zhu")}</a><p>{t("商业分析与数字化实践", "Business analysis & digital practice")}</p></div>
-        <nav aria-label={t("页脚导航", "Footer navigation")}><a href="#projects">{t("项目", "Projects")}</a><a href="#about">{t("关于我", "About")}</a><a href="#resume">{t("履历", "Résumé")}</a><a href="#contact">{t("联系我", "Contact")}</a><a href={repository}>GitHub {arrow}</a></nav>
+        <nav aria-label={t("页脚导航", "Footer navigation")}><a href={homeWork}>{t("项目", "Projects")}</a><a href="#about">{t("关于我", "About")}</a><a href="#resume">{t("履历", "Résumé")}</a><a href="#contact">{t("联系我", "Contact")}</a><a href={repository}>GitHub {arrow}</a></nav>
       </div>
     </footer>
   </div>
