@@ -112,8 +112,14 @@ function ProjectList({ t, lang }: Info) {
             <p className="work-question">{project.headline[lang]}</p>
             <p className="work-summary">{project.summary[lang]}</p>
             <div className="work-links">
-              <a className="text-link" href={caseLink(project.id)} aria-label={t(`阅读 ${study.name[lang]} 案例`, `Read the ${study.name[lang]} case study`)}>{t("阅读案例", "Read case study")} {forward}</a>
-              <a className="quiet-link" href={demoLink(project.id, lang)}>{project.proof[lang]} {arrow}</a>
+              <a className="work-action work-action--case" href={caseLink(project.id)} aria-label={t(`阅读 ${study.name[lang]} 案例`, `Read the ${study.name[lang]} case study`)}>
+                <span className="work-action-label">{t("阅读案例", "Read case study")}</span>
+                <span className="work-action-icon" aria-hidden="true"><span className="work-action-glyph">→</span></span>
+              </a>
+              <a className="work-action work-action--demo" href={demoLink(project.id, lang)}>
+                <span className="work-action-label">{project.proof[lang]}</span>
+                <span className="work-action-icon" aria-hidden="true"><span className="work-action-glyph">↗</span></span>
+              </a>
             </div>
           </div>
         </article>
