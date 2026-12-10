@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react"
+import { flushSync } from "react-dom"
 import { createRoot } from "react-dom/client"
 import "@fontsource/ibm-plex-sans/latin-400.css"
 import "@fontsource/ibm-plex-sans/latin-500.css"
@@ -6,7 +7,9 @@ import "@fontsource/ibm-plex-sans/latin-600.css"
 import "@fontsource-variable/noto-sans-sc"
 import { cases } from "./case-studies"
 import { CaseContent } from "./case-content"
+import { FlowField } from "./flow-field"
 import "./recruiter.css"
+import "./portfolio-motion.css"
 
 type ProjectId = keyof typeof cases
 type Language = 0 | 1
@@ -80,9 +83,9 @@ const evidence = {
   ],
 } as const
 
-function WorkVisual({ id, lang }: { id: ProjectId; lang: Language }) {
+function WorkVisual({ id, lang, eager = false }: { id: ProjectId; lang: Language; eager?: boolean }) {
   return <div className={`work-visual visual-${id}`}>
-    {evidence[id].map(proof => <img key={proof.file} src={`./${proof.file}`} alt={proof.alt[lang]} width={proof.width} height={proof.height} loading="lazy" decoding="async" />)}
+    {evidence[id].map(proof => <img key={proof.file} src={`./${proof.file}`} alt={proof.alt[lang]} width={proof.width} height={proof.height} loading={eager ? "eager" : "lazy"} decoding="async" />)}
   </div>
 }
 
@@ -96,7 +99,9 @@ function ProjectList({ t, lang }: Info) {
       {work.map(project => {
         const study = cases[project.id]
         return <article id={`project-${project.id}`} key={project.id} className={`work-card theme-${project.id}`} aria-labelledby={`title-${project.id}`}>
-          <WorkVisual id={project.id} lang={lang} />
+          <a className="work-cover-link" href={caseLink(project.id)} tabIndex={-1} aria-label={t(`打开 ${study.name[lang]} 作品封面`, `Open ${study.name[lang]} from the cover`)}>
+            <WorkVisual id={project.id} lang={lang} />
+          </a>
           <div className="work-copy">
             <p className="work-type">{project.type[lang]}</p>
             <h3 id={`title-${project.id}`}><a href={caseLink(project.id)}>{study.name[lang]}</a></h3>
@@ -116,16 +121,19 @@ function ProjectList({ t, lang }: Info) {
 
 function Home({ t, lang }: Info) {
   return <>
-    <section className="shell hero" id="home" tabIndex={-1}>
-      <div className="hero-main">
-        <p className="identity">{t("朱汉天", "Hantian Zhu")}{lang === 0 && <span lang="en">Hantian Zhu</span>}<span className="identity-kind">{t("个人作品集", "Portfolio")}</span></p>
-        <h1>{t("商业分析与数字化咨询", "Business analysis & digital consulting")}</h1>
-        <p className="hero-summary">{t("这份作品集收录我在平台增长、社交参与与门店运营上的研究和原型。每个案例都附有分析报告或可操作的演示。", "This portfolio brings together my research and prototypes on platform growth, social participation and store operations. Each case includes an analysis or an interactive demo.")}</p>
-        <div className="actions"><a className="button" href="#projects">{t("浏览作品", "Browse work")} <span aria-hidden="true">↓</span></a><a className="button secondary" href="#resume">{t("查看履历", "View résumé")} {forward}</a></div>
+    <section className="hero-stage" id="home" tabIndex={-1}>
+      <FlowField t={t} />
+      <div className="shell hero">
+        <div className="hero-main">
+          <p className="identity">{t("朱汉天", "Hantian Zhu")}{lang === 0 && <span lang="en">Hantian Zhu</span>}<span className="identity-kind">{t("个人作品集", "Portfolio")}</span></p>
+          <h1>{t("商业分析与数字化咨询", "Business analysis & digital consulting")}</h1>
+          <p className="hero-summary">{t("这份作品集收录我在平台增长、社交参与与门店运营上的研究和原型。每个案例都附有分析报告或可操作的演示。", "This portfolio brings together my research and prototypes on platform growth, social participation and store operations. Each case includes an analysis or an interactive demo.")}</p>
+          <div className="actions"><a className="button" href="#projects">{t("浏览作品", "Browse work")} <span aria-hidden="true">↓</span></a><a className="button secondary" href="#resume">{t("查看履历", "View résumé")} {forward}</a></div>
+        </div>
+        <dl className="hero-facts">
+          <div><dt>{t("教育背景", "Education")}</dt><dd>{t("悉尼大学", "University of Sydney")}<small>{t("商学硕士 · 商业信息系统", "Master of Commerce · Business Information Systems")}</small></dd></div>
+        </dl>
       </div>
-      <dl className="hero-facts">
-        <div><dt>{t("教育背景", "Education")}</dt><dd>{t("悉尼大学", "University of Sydney")}<small>{t("商学硕士 · 商业信息系统", "Master of Commerce · Business Information Systems")}</small></dd></div>
-      </dl>
     </section>
     <ProjectList t={t} lang={lang} />
     <div className="shell profile-band">
@@ -139,12 +147,15 @@ function CasePage({ project, t, lang }: Info & { project: Project }) {
   const study = cases[project.id]
   const next = work[work.indexOf(project) + 1]
   return <div className={`case-page theme-${project.id}`}>
-    <header className="shell page-head" id="page-start" tabIndex={-1}>
-      <a className="quiet-link back" href={`#home/projects/${project.id}`}><span aria-hidden="true">←</span> {t("返回作品集", "Back to selected work")}</a>
-      <p className="work-type">{project.type[lang]}</p>
-      <h1>{study.name[lang]}</h1>
-      <p className="page-subtitle">{study.subtitle[lang]}</p>
-      <div className="actions"><a className="button" href={demoLink(project.id, lang)}>{project.proof[lang]} {arrow}</a></div>
+    <header className="shell page-head case-hero" id="page-start" tabIndex={-1}>
+      <div>
+        <a className="quiet-link back" href={`#home/projects/${project.id}`}><span aria-hidden="true">←</span> {t("返回作品集", "Back to selected work")}</a>
+        <p className="work-type">{project.type[lang]}</p>
+        <h1>{study.name[lang]}</h1>
+        <p className="page-subtitle">{study.subtitle[lang]}</p>
+        <div className="actions"><a className="button" href={demoLink(project.id, lang)}>{project.proof[lang]} {arrow}</a></div>
+      </div>
+      <WorkVisual id={project.id} lang={lang} eager />
     </header>
     <dl className="shell case-summary">
       <div><dt>{t("业务问题", "Business question")}</dt><dd>{study.question[lang]}</dd></div>
@@ -191,9 +202,61 @@ function App() {
   const t = (zh: string, en: string) => lang === 0 ? zh : en
 
   useEffect(() => {
-    const handleHash = () => setHash(window.location.hash)
+    const root = document.documentElement
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)")
+    const desktop = window.matchMedia("(min-width: 761px)")
+    let previousHash = window.location.hash
+    let active: ViewTransition | undefined
+
+    const clear = () => {
+      delete root.dataset.pageTransition
+      delete root.dataset.matchedWork
+    }
+    const handleHash = () => {
+      const nextHash = window.location.hash
+      const from = route(previousHash)
+      const to = route(nextHash)
+      previousHash = nextHash
+      active?.skipTransition()
+      active = undefined
+      clear()
+
+      const pageChanged = from.project !== to.project || from.resume !== to.resume
+      if (!pageChanged || motion.matches || !document.startViewTransition) {
+        setHash(nextHash)
+        return
+      }
+      root.dataset.pageTransition = to.project || to.resume ? "forward" : "return"
+      const sharedWork = !from.resume && !to.resume && (!from.project || !to.project)
+        ? from.project ?? to.project
+        : undefined
+      if (desktop.matches && sharedWork) root.dataset.matchedWork = sharedWork.id
+
+      const transition = document.startViewTransition(() => {
+        if (window.location.hash === nextHash) flushSync(() => setHash(nextHash))
+      })
+      active = transition
+      void transition.ready.catch(() => {})
+      const finish = () => {
+        if (active !== transition) return
+        active = undefined
+        clear()
+      }
+      void transition.finished.then(finish, finish)
+    }
+
+    const handleMotion = () => {
+      if (motion.matches) active?.skipTransition()
+    }
     window.addEventListener("hashchange", handleHash)
-    return () => window.removeEventListener("hashchange", handleHash)
+    motion.addEventListener("change", handleMotion)
+    return () => {
+      active?.skipTransition()
+      active = undefined
+      clear()
+      window.removeEventListener("hashchange", handleHash)
+      motion.removeEventListener("change", handleMotion)
+    }
   }, [])
 
   useEffect(() => {
@@ -245,6 +308,7 @@ function App() {
         </nav>
         <button className="language" type="button" onClick={() => setLang(lang === 0 ? 1 : 0)} aria-label={t("Switch to English", "切换到中文")}>{t("EN", "中文")}</button>
       </div>
+      <div className="page-progress" aria-hidden="true" />
     </header>
     <main id="main-content" tabIndex={-1}>
       {current.project ? <CasePage project={current.project} t={t} lang={lang} /> : current.resume ? <Resume t={t} lang={lang} /> : <Home t={t} lang={lang} />}
