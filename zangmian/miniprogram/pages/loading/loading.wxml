@@ -1,0 +1,56 @@
+<view class="container loading-page">
+  <view class="scan-hero">
+    <view class="scan-person">
+      <view class="scan-hair"></view>
+      <view class="scan-face">
+        <view class="scan-eye left"></view>
+        <view class="scan-eye right"></view>
+        <view class="scan-mouth"></view>
+      </view>
+      <view class="scan-body"></view>
+    </view>
+    <view class="float-face f1">☺</view>
+    <view class="float-face f2">⌁</view>
+  </view>
+
+  <view class="loading-title">正在生成你的反差身份卡</view>
+  <view class="loading-text">{{currentText}}</view>
+
+  <view class="scan-card">
+    <view class="stage-row active">
+      <view class="stage-icon">👀</view>
+      <view class="stage-main">
+        <view class="stage-title">扫描表层身份</view>
+        <view class="stage-bar"><view class="stage-fill full"></view></view>
+      </view>
+    </view>
+
+    <view class="stage-row {{stepIndex >= 1 ? 'active' : ''}}">
+      <view class="stage-icon">🎭</view>
+      <view class="stage-main">
+        <view class="stage-title">解构隐藏身份</view>
+        <view class="stage-bar"><view class="stage-fill {{stepIndex >= 1 ? 'full' : ''}}"></view></view>
+      </view>
+    </view>
+
+    <view class="stage-row {{stepIndex >= 2 ? 'active' : ''}}">
+      <view class="stage-icon">⚡</view>
+      <view class="stage-main">
+        <view class="stage-title">校验反差指数</view>
+        <view class="stage-bar"><view class="stage-fill {{stepIndex >= 2 ? 'full' : ''}}"></view></view>
+      </view>
+    </view>
+
+    <view class="stage-row {{stepIndex >= 3 ? 'active' : ''}}">
+      <view class="stage-icon">🧭</view>
+      <view class="stage-main">
+        <view class="stage-title">生成平行人生线</view>
+        <view class="stage-bar"><view class="stage-fill {{stepIndex >= 3 ? 'full' : ''}}"></view></view>
+      </view>
+    </view>
+  </view>
+
+  <view class="tips">
+    结果仅供娱乐和自我探索参考，不代表确定未来。
+  </view>
+</view>

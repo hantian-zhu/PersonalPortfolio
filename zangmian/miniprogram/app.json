@@ -1,0 +1,16 @@
+{
+  "pages": [
+    "pages/home/home",
+    "pages/quiz/quiz",
+    "pages/loading/loading",
+    "pages/result/result"
+  ],
+  "window": {
+    "navigationBarTitleText": "藏面图鉴",
+    "navigationBarBackgroundColor": "#F7EFE4",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#F7EFE4"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

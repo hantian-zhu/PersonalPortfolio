@@ -1,0 +1,50 @@
+<view class="container quiz-page">
+  <view class="progress-card">
+    <view class="progress-top">
+      <text>正在捕捉你的反差信号</text>
+      <text>{{progressText}}</text>
+    </view>
+
+    <view class="progress-bar">
+      <view class="progress-inner" style="width: {{progressPercent}}%;"></view>
+    </view>
+  </view>
+
+  <view class="quiz-visual">
+    <view class="visual-face">
+      <view class="visual-eye eye-left"></view>
+      <view class="visual-eye eye-right"></view>
+      <view class="visual-mouth"></view>
+    </view>
+    <view class="visual-icon">{{currentQuestion.icon}}</view>
+    <view class="visual-chip">点选项后自动下一幕</view>
+  </view>
+
+  <view class="card question-card">
+    <view class="scene-label">{{currentQuestion.scene}}</view>
+    <view class="question-title">{{currentQuestion.title}}</view>
+    <view class="hint">选你最像的第一反应，不用装得很正确。</view>
+
+    <view class="options">
+      <view
+        wx:for="{{currentQuestion.options}}"
+        wx:key="value"
+        class="option {{selectedValue === item.value ? 'active' : ''}} {{isAdvancing && selectedValue === item.value ? 'picked' : ''}}"
+        data-value="{{item.value}}"
+        bindtap="selectOption"
+      >
+        <view class="option-label">{{item.value}}</view>
+        <view class="option-text">{{item.text}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="btn-row">
+    <button class="back-btn" bindtap="prevQuestion" disabled="{{currentIndex === 0}}">
+      上一幕
+    </button>
+    <view class="auto-next-tip">
+      {{isAdvancing ? '正在进入下一幕…' : '选中后自动下一题'}}
+    </view>
+  </view>
+</view>

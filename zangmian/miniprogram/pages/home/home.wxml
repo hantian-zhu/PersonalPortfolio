@@ -1,0 +1,16 @@
+<view class="container home-page">
+  <view class="zangmian-intro">
+    <view class="zangmian-kicker">藏面图鉴 · 情境测评</view>
+    <view class="zangmian-heading">你的一面，</view>
+    <view class="zangmian-heading">还有另一面。</view>
+    <view class="zangmian-description">通过 20 个生活情境，看看你习惯怎样回应，以及哪些内在偏好可能影响了这些选择。</view>
+    <view class="zangmian-pair">
+      <view class="zangmian-face zangmian-outer"><text>表层反应</text><text class="zangmian-glyph">表</text></view>
+      <view class="zangmian-face zangmian-inner"><text>内在偏好</text><text class="zangmian-glyph">里</text></view>
+    </view>
+  </view>
+  <button class="primary-btn" bindtap="startTest">开始测评</button>
+  <button wx:if="{{hasHistory}}" class="secondary-btn history-btn" bindtap="viewHistory">打开我的报告</button>
+  <view class="mini-note">选情境 · 看依据 · 试一个动作</view>
+  <view class="disclaimer">用于自我探索。答案和行动记录保存在当前设备。</view>
+</view>

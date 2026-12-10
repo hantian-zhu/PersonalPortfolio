@@ -1,0 +1,13 @@
+
+.home-page { padding-top: 50rpx; }
+.zangmian-intro { padding: 0 0 24rpx; }
+.zangmian-kicker { color: #8c3c2f; font-weight: 750; font-size: 25rpx; margin-bottom: 19rpx; }
+.zangmian-heading { color: #292820; font-weight: 800; font-size: 75rpx; line-height: 1.13; }
+.zangmian-description { color: #625748; line-height: 1.7; font-size: 29rpx; padding: 22rpx 0 27rpx; }
+.zangmian-pair { display: flex; background: #25322a; gap: 4rpx; padding: 9rpx; }
+.zangmian-face { flex: 1; min-width: 0; display: flex; flex-direction: column; padding: 20rpx; min-height: 202rpx; justify-content: space-between; font-size: 24rpx; }
+.zangmian-outer { color: #fffaf0; background: #303d32; }
+.zangmian-inner { color: #682b23; background: #e6b89f; }
+.zangmian-glyph { text-align: center; font-family: "Songti SC", SimSun, serif; font-size: 101rpx; line-height: 1.1; }
+.history-btn { margin-top: 14rpx; }
+.mini-note { text-align: center; color: #685a4a; margin-block: 18rpx; font-size: 26rpx; }

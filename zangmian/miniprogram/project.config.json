@@ -1,0 +1,10 @@
+{
+  "description": "《藏面图鉴》本机演示",
+  "miniprogramRoot": "./",
+  "setting": {
+    "es6": true
+  },
+  "compileType": "miniprogram",
+  "appid": "touristappid",
+  "projectname": "zangmian-portfolio"
+}

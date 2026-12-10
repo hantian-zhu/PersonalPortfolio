@@ -7,6 +7,7 @@ on:
       - 'social-unlock/app/**'
       - 'zeekr-flow/**'
       - 'temu/**'
+      - 'zangmian/**'
       - 'allianz/**'
       - 'portfolio/**'
       - 'scripts/build-portfolio.sh'
@@ -16,6 +17,7 @@ on:
       - 'social-unlock/app/**'
       - 'zeekr-flow/**'
       - 'temu/**'
+      - 'zangmian/**'
       - 'allianz/**'
       - 'portfolio/**'
       - 'scripts/build-portfolio.sh'
@@ -40,6 +42,11 @@ jobs:
       - name: Build portfolio projects
         shell: bash
         run: bash scripts/build-portfolio.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: zangmian-wechat-miniprogram
+          path: zangmian/miniprogram
+          if-no-files-found: error
       - uses: actions/upload-pages-artifact@v4
         if: github.event_name != 'pull_request'
         with:

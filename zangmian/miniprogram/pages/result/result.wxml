@@ -1,0 +1,240 @@
+<view class="container result-page">
+  <view wx:if="{{!hasResult}}" class="empty-card">
+    <view class="empty-title">还没有测试结果</view>
+    <view class="empty-text">先完成 20 个生活场景，就能生成你的反差身份卡。</view>
+    <button class="primary-btn" bindtap="restartTest">开始测试</button>
+  </view>
+
+  <block wx:if="{{hasResult}}">
+    <view class="result-hero">
+      <view class="hero-label">20 个生活情境 · 本机报告</view>
+
+      <view class="identity-duo">
+        <view class="identity-spot outer-spot">
+          <view class="spot-kicker">选择里的表层反应</view>
+          <view class="spot-label">表层身份</view>
+          <view class="spot-name">{{result.outerShortName}}</view>
+        </view>
+
+        <view class="identity-vs">反差</view>
+
+        <view class="identity-spot inner-spot">
+          <view class="spot-kicker">可能的内在偏好</view>
+          <view class="spot-label">隐藏身份</view>
+          <view class="spot-name">{{result.innerShortName}}</view>
+        </view>
+      </view>
+
+      <view class="combo-box">
+        <view class="combo-small-label">你的反差身份</view>
+        <view class="combo-name">{{result.comboName}}</view>
+        <view class="variant-pill">{{result.variantName}}</view>
+        <view class="tagline">{{result.tagline}}</view>
+        <view class="fingerprint">{{result.identityFingerprint}}</view>
+      </view>
+
+      <view class="index-card">
+        <view class="index-label">情境反差分</view>
+        <view class="index-value">{{result.contrastIndex}} / 100</view>
+      </view>
+    </view>
+
+    <view class="report-tabs">
+      <view class="tab-item {{activeTab === 'contrast' ? 'active' : ''}}" data-tab="contrast" bindtap="switchTab">身份</view>
+      <view class="tab-item {{activeTab === 'parallel' ? 'active' : ''}}" data-tab="parallel" bindtap="switchTab">人生</view>
+      <view class="tab-item {{activeTab === 'plan' ? 'active' : ''}}" data-tab="plan" bindtap="switchTab">行动</view>
+      <view class="tab-item {{activeTab === 'poster' ? 'active' : ''}}" data-tab="poster" bindtap="switchTab">海报</view>
+    </view>
+
+    <view wx:if="{{activeTab === 'contrast'}}" class="tab-panel">
+      <view class="card">
+        <view class="section-title">反差身份</view>
+
+        <view class="contrast-highlight">
+          <view class="highlight-title">你的最大反差</view>
+          <view class="paragraph">{{result.contrastPoint}}</view>
+        </view>
+
+        <view class="level-card">
+          <view class="level-top">
+            <text>{{result.contrastLevelName}}</text>
+            <text>{{result.contrastIndex}} / 100</text>
+          </view>
+          <view class="level-bar">
+            <view class="level-inner" style="width: {{result.contrastIndex}}%;"></view>
+          </view>
+          <view class="level-desc">{{result.contrastLevelDesc}}</view>
+        </view>
+
+      </view>
+
+      <view class="card trace-card" wx:if="{{guide.answered}}">
+        <view class="section-title">结果从哪来</view>
+        <view class="trace-note">命中数是与当前身份标签对应的选项数，仅供自我探索。</view>
+        <view wx:for="{{guide.evidence}}" wx:key="axis" class="trace-group" wx:for-item="signal">
+          <view class="trace-title"><text>{{signal.label}} · {{signal.title}}</text><text>{{signal.count}} / {{guide.answered}}</text></view>
+          <view wx:for="{{signal.examples}}" wx:key="question" class="trace-choice" wx:for-item="example">
+            <view>{{example.question}}</view><text>{{example.answer}}</text>
+          </view>
+        </view>
+      </view>
+      <view class="card friend-card">
+        <view class="section-title">{{result.friendMisread.title}}</view>
+        <view class="friend-text">{{result.friendMisread.text}}</view>
+        <view class="friend-hint">{{result.friendMisread.shareHint}}</view>
+      </view>
+
+      <view class="card compact-card">
+        <view class="section-title">表层身份</view>
+        <view class="type-block outer-type-block">
+          <view class="type-name">{{result.outerName}}</view>
+          <view class="paragraph">{{result.outerShortText}}</view>
+        </view>
+      </view>
+
+      <view class="card compact-card">
+        <view class="section-title">隐藏身份</view>
+        <view class="type-block inner-type-block">
+          <view class="type-name">{{result.innerName}}</view>
+          <view class="paragraph">{{result.innerShortText}}</view>
+        </view>
+      </view>
+
+      <view class="card">
+        <view class="section-title">完整解读</view>
+
+        <view
+          wx:for="{{result.analysisCards}}"
+          wx:key="title"
+          class="fold-card"
+        >
+          <view class="fold-title">{{item.title}}</view>
+          <view class="fold-text">{{item.expanded ? item.fullText : item.shortText}}</view>
+          <button class="fold-btn" data-index="{{index}}" bindtap="toggleCard">
+            {{item.expanded ? '收起' : '展开'}}
+          </button>
+        </view>
+      </view>
+
+    </view>
+
+    <view wx:if="{{activeTab === 'parallel'}}" class="tab-panel">
+      <view class="card parallel-card">
+        <view class="section-title">你的隐藏平行人生</view>
+        <view class="parallel-title">{{result.parallelLife.title}}</view>
+        <view class="parallel-line">{{result.parallelLife.oneLine}}</view>
+
+        <view class="parallel-preview">
+          <view class="mini-title">如果你释放隐藏身份</view>
+          <view class="paragraph">{{parallelExpanded ? result.parallelLife.lifeText : result.parallelLife.oneLine}}</view>
+          <button class="fold-btn" bindtap="toggleParallel">
+            {{parallelExpanded ? '收起详细人生线' : '展开详细人生线'}}
+          </button>
+        </view>
+
+        <view class="mini-grid">
+          <view class="mini-box">
+            <view class="mini-title">机会入口</view>
+            <view class="mini-text">{{result.parallelLife.opportunity}}</view>
+          </view>
+
+          <view class="mini-box">
+            <view class="mini-title">容易卡住</view>
+            <view class="mini-text">{{result.parallelLife.block}}</view>
+          </view>
+        </view>
+
+        <view class="first-step">
+          <view class="mini-title">第一步建议</view>
+          <view class="paragraph">{{result.parallelLife.firstStep}}</view>
+        </view>
+      </view>
+
+      <view class="card">
+        <view class="section-title">现在的你 vs 平行人生</view>
+
+        <view class="compare-item">{{result.comparison.current}}</view>
+        <view class="compare-item">{{result.comparison.parallel}}</view>
+
+        <block wx:if="{{compareExpanded}}">
+          <view class="compare-item">{{result.comparison.turningPoint}}</view>
+          <view class="compare-item">{{result.comparison.keep}}</view>
+          <view class="compare-item">{{result.comparison.letGo}}</view>
+        </block>
+
+        <button class="fold-btn" bindtap="toggleCompare">
+          {{compareExpanded ? '收起对比' : '展开完整对比'}}
+        </button>
+      </view>
+    </view>
+
+    <view wx:if="{{activeTab === 'plan'}}" class="tab-panel">
+      <view class="card field-card">
+        <view class="field-kicker">行动实验 · {{practiceDone}} / 3 步</view>
+        <view class="section-title">{{guide.experiment.title}}</view>
+        <view class="trace-note">{{guide.experiment.hypothesis}}</view>
+        <button wx:for="{{practiceSteps}}" wx:key="id" class="field-step {{item.checked ? 'done' : ''}}" data-id="{{item.id}}" bindtap="togglePractice" aria-label="{{item.title}}，{{item.checked ? '已完成' : '未完成'}}">
+          <text class="field-mark">{{item.checked ? '✓' : '○'}}</text>
+          <view class="field-body"><text class="field-title">{{item.title}}</text><text class="field-detail">{{item.detail}}</text></view>
+        </button>
+        <view class="trace-note">行动进度保存在当前设备。</view>
+      </view>
+      <view class="card">
+        <button class="fold-btn" bindtap="toggleSevenDay">{{sevenDayExpanded ? '收起原版建议' : '查看原版 7 天建议'}}</button>
+        <view wx:if="{{sevenDayExpanded}}" wx:for="{{result.sevenDayPlan}}" wx:key="*this" class="day-item">{{item}}</view>
+      </view>
+    </view>
+
+    <view class="card history-card">
+      <view class="section-title">历史身份卡</view>
+      <view class="history-empty" wx:if="{{historyCards.length === 0}}">完成测试后会保存最近 3 次身份卡。</view>
+      <view wx:for="{{historyCards}}" wx:key="id" class="history-item">
+        <view>
+          <view class="history-combo">{{item.comboName}}</view>
+          <view class="history-sub">{{item.outerShortName}} × {{item.innerShortName}}</view>
+        </view>
+        <view class="history-right">
+          <view class="history-index">{{item.contrastIndex}} / 100</view>
+          <view class="history-date">{{item.createdText}}</view>
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{activeTab === 'poster'}}" id="poster-section" class="tab-panel">
+      <view class="card poster-section">
+        <view class="section-title">生成分享海报</view>
+        <view class="poster-desc">
+          选择一种海报：自己晒身份卡，或者发给朋友猜你的隐藏身份。
+        </view>
+
+        <view class="poster-mode-row">
+          <view class="poster-mode {{posterMode === 'identity' ? 'active' : ''}}" data-mode="identity" bindtap="choosePosterMode">
+            身份卡海报
+          </view>
+          <view class="poster-mode {{posterMode === 'challenge' ? 'active' : ''}}" data-mode="challenge" bindtap="choosePosterMode">
+            朋友挑战海报
+          </view>
+        </view>
+
+        <button class="primary-btn" bindtap="generatePoster">
+          {{posterVisible ? '重新生成海报' : '生成当前海报'}}
+        </button>
+
+        <view wx:if="{{posterVisible}}" class="poster-wrap">
+          <view class="poster-ready">你的海报已生成</view>
+          <canvas canvas-id="sharePoster" class="poster-canvas"></canvas>
+          <button class="secondary-btn save-btn" bindtap="savePoster">保存海报到相册</button>
+        </view>
+      </view>
+    </view>
+
+    <view class="bottom-actions">
+      <button class="secondary-btn" open-type="share">分享给朋友测测</button>
+      <button class="link-btn" bindtap="restartTest">重新测试</button>
+    </view>
+
+    <view class="disclaimer">
+      本测试仅供娱乐和自我探索参考，不代表确定未来，不构成职业、财务或人生决策建议。
+    </view>
+  </block>
+</view>

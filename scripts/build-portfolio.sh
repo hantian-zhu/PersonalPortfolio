@@ -19,3 +19,7 @@ for mapping in 'portfolio:.' 'temu:temu' 'allianz:allianz' 'social-unlock/app:so
   mkdir -p "_site/$target"
   cp -R "$app/dist/." "_site/$target/"
 done
+
+node --test zangmian/tests/assessment.test.cjs
+node zangmian/build.cjs _site/zangmian
+test -s _site/zangmian/index.html
