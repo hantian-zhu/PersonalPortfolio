@@ -10,9 +10,9 @@
       const projectIds = ["zeekr-flow", "social-unlock", "temu", "space-reservation"];
       const id = projectIds.find(project => hash.includes(project));
       const section = ["#resume", "#contact", "#about", "#projects"].includes(hash) ? hash : "#home";
-      location.replace("../" + (id ? "#projects/" + id : section));
+      location.replace("../?from=threeui" + (id ? "#projects/" + id : section));
     </script>
-    <noscript><meta http-equiv="refresh" content="0;url=../"></noscript>
+    <noscript><meta http-equiv="refresh" content="0;url=../?from=threeui"></noscript>
   </head>
-  <body><a href="../">打开朱汉天的作品集 · Open Hantian Zhu's portfolio</a></body>
+  <body><a href="../?from=threeui">打开朱汉天的作品集 · Open Hantian Zhu's portfolio</a></body>
 </html>
