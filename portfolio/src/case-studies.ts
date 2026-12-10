@@ -13,7 +13,7 @@ export const cases = {
   "zeekr-flow": {
     name: ["极氪 Flow", "ZEEKR Flow"],
     subtitle: ["公共充电信息共享与到站协同", "Public charging coordination"],
-    role: ["课程合作项目 · 共同制作", "Course collaboration · Co-creator"],
+    role: ["六人课程课题 · 原型共同制作", "Six-person coursework · Prototype co-creator"],
     question: ["车主出发前需要判断，等到达充电站时是否还有可用桩。哪些信息能帮助车主提前做决定？", "Drivers need to decide whether a charger is likely to be available when they arrive. Which information helps them make that call?"],
     decisions: [
       { title: ["看见站点状态", "Check station status"], body: ["把可用状态放到站点选择环节，让车主可以先比较不同站点。", "Surface availability in the station selector so drivers can compare options before leaving."] },
