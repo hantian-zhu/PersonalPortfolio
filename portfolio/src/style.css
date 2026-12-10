@@ -88,9 +88,6 @@ h3 { font-size: clamp(1.15rem, 2vw, 1.73rem); }
 .hero-name { font-size: clamp(1.02rem, 1.5vw, 1.23rem); font-weight: 500; color: var(--muted); margin-bottom: 12px; }
 .hero-copy h1 { max-width: 900px; text-wrap: pretty; }
 .hero-intro { max-width: 56ch; color: var(--muted); font-size: clamp(.98rem, 1.4vw, 1.12rem); margin: 16px 0 22px; }
-.hero-context { border-left: 1px solid var(--line); padding: 4px 0 4px 18px; margin-bottom: 2px; font-size: .96rem; }
-.hero-context .eyebrow { margin-bottom: 8px; }
-.hero-context p:last-child { color: var(--muted); }
 
 .selected, .projects-body { padding-block: clamp(38px, 5.7vw, 78px); }
 .selected { scroll-margin-top: calc(var(--mast-height) - 8px); }
@@ -263,7 +260,6 @@ h3 { font-size: clamp(1.15rem, 2vw, 1.73rem); }
   .hero-layout { padding-block: 38px 29px; gap: 22px; }
   .hero-copy h1 { max-width: 15ch; font-size: clamp(2.1rem, 8.4vw, 3.25rem); text-wrap: balance; }
   .hero-intro { margin-block: 12px 16px; }
-  .hero-context { padding-left: 11px; }
   .hero-context .eyebrow { margin-bottom: 4px; }
   .selected, .projects-body { padding-block: 29px 39px; }
   .selected { scroll-margin-top: calc(var(--mast-height) + 2px); }
@@ -300,9 +296,7 @@ h3 { font-size: clamp(1.15rem, 2vw, 1.73rem); }
 @media (prefers-reduced-motion: no-preference) {
   .button, .project-link, .open-mark { transition: background-color 160ms var(--ease), border-color 160ms var(--ease), color 160ms var(--ease); }
   .project.in-view:not([data-restored]) .project-visual { animation: cover-reveal 410ms var(--ease) both; }
-  .project.in-view:not([data-restored]) .project-copy > :not(.open-mark) { animation: copy-arrive 280ms var(--ease) 108ms both; }
-  .project.in-view:not([data-restored]) .project-copy h3 { animation-delay: 148ms; }
-  .project.in-view:not([data-restored]) .project-copy > p:last-of-type { animation-delay: 182ms; }
+  .project.in-view:not([data-restored]) .project-text { animation: copy-arrive 280ms var(--ease) 108ms both; }
   .project:nth-child(even) { --stagger: 55ms; }
   .project.in-view:not([data-restored]) .project-visual { animation-delay: var(--stagger, 0ms); }
   .case-intro > :not(.case-back) { animation: copy-arrive 350ms var(--ease) 80ms both; }

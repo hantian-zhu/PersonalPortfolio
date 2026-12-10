@@ -27,8 +27,8 @@ export function ProjectEvidence({ id, language, eager = false, highlight }: { id
   if (id === "zeekr-flow") return <div className="evidence evidence-zeekr" data-cover={highlight ? id : undefined}>
     <div className="evidence-eyebrow"><span>ZEEKR FLOW</span><span>{zh ? "模拟原型截面" : "PROTOTYPE DETAIL"}</span></div>
     <div className="zeekr-panels">
-      <figure><EvidencePhoto id={id} language={language} subject="peer" eager={eager} /><figcaption>{zh ? "比较站点耗时" : "Compare station times"}</figcaption></figure>
-      <figure><EvidencePhoto id={id} language={language} subject="eta" eager={eager} /><figcaption>{zh ? "登记预计到站" : "Share arrival intent"}</figcaption></figure>
+      <figure><div className="photo-window"><EvidencePhoto id={id} language={language} subject="peer" eager={eager} /></div><figcaption>{zh ? "比较站点耗时" : "Compare station times"}</figcaption></figure>
+      <figure><div className="photo-window"><EvidencePhoto id={id} language={language} subject="eta" eager={eager} /></div><figcaption>{zh ? "登记预计到站" : "Share arrival intent"}</figcaption></figure>
     </div>
     <EvidenceCaption><span>PEER NET</span><span aria-hidden="true">→</span><span>SOFT QUEUE</span></EvidenceCaption>
   </div>
@@ -36,8 +36,8 @@ export function ProjectEvidence({ id, language, eager = false, highlight }: { id
   if (id === "social-unlock") return <div className="evidence evidence-prezzee" data-cover={highlight ? id : undefined}>
     <div className="evidence-eyebrow"><span>SOCIAL UNLOCK</span><span>{zh ? "原型界面" : "CONCEPT SCREENS"}</span></div>
     <div className="prezzee-panels">
-      <figure><EvidencePhoto id={id} language={language} subject="event" eager={eager} /></figure>
-      <figure><EvidencePhoto id={id} language={language} subject="gift" eager={eager} /></figure>
+      <figure><div className="photo-window"><EvidencePhoto id={id} language={language} subject="event" eager={eager} /></div></figure>
+      <figure><div className="photo-window"><EvidencePhoto id={id} language={language} subject="gift" eager={eager} /></div></figure>
     </div>
     <EvidenceCaption><span>{zh ? "参加活动" : "Join an activity"}</span><span>{zh ? "赠送名额" : "Gift a place"}</span><span>{zh ? "选择同行" : "Choose a buddy"}</span></EvidenceCaption>
   </div>
@@ -57,8 +57,8 @@ export function ProjectEvidence({ id, language, eager = false, highlight }: { id
     <div className="evidence-eyebrow"><span>{zh ? "一条预约，两端可查" : "ONE REQUEST, TWO VIEWS"}</span><span>{zh ? "示例数据" : "SAMPLE DATA"}</span></div>
     <div className="booking-interface"><EvidencePhoto id={id} language={language} subject="conflict" eager={eager} /></div>
     <div className="booking-result" aria-label={zh ? "演示中的预约状态" : "Reservation states from the demo"}>
-      <span><strong>RSV-001</strong> {zh ? "已确认" : "Confirmed"}</span>
-      <span><strong>RSV-002</strong> {zh ? "待确认 · 同档冲突" : "Pending · Slot conflict"}</span>
+      <span className="booking-confirmed"><strong>RSV-001</strong> {zh ? "已确认" : "Confirmed"}</span>
+      <span className="booking-pending"><strong>RSV-002</strong> {zh ? "待确认 · 同档冲突" : "Pending · Slot conflict"}</span>
     </div>
   </div>
 }

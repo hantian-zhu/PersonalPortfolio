@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from "react"
-import type { MouseEvent } from "react"
+import { useEffect, useLayoutEffect, useRef, useState } from "react"
+import type { MouseEvent, RefObject } from "react"
 import { flushSync } from "react-dom"
 import { createRoot } from "react-dom/client"
 import "@fontsource/ibm-plex-sans/latin-400.css"
@@ -9,7 +9,9 @@ import "@fontsource-variable/noto-sans-sc"
 import { cases } from "./case-studies"
 import { ProjectEvidence } from "./project-evidence"
 import { CaseContent } from "./case-content"
+import { bindHomeMotion } from "./home-motion"
 import "./style.css"
+import "./home-composition.css"
 
 type Language = "zh" | "en"
 type Copy = readonly [string, string]
@@ -92,9 +94,12 @@ function ProjectCard({ project, language }: { project: Project, language: Langua
     <a className="project-link" href={caseHref(project.id)}>
       <div className="project-visual"><ProjectEvidence id={project.id} language={language} highlight /></div>
       <div className="project-copy">
-        <p className="eyebrow">{study.role[index]}</p>
-        <h3>{study.name[index]}</h3>
-        <p>{study.subtitle[index]}</p>
+        <span className="project-number" aria-hidden="true">{String(projects.indexOf(project) + 1).padStart(2, "0")}</span>
+        <div className="project-text">
+          <p className="eyebrow">{study.role[index]}</p>
+          <h3>{study.name[index]}</h3>
+          <p>{study.subtitle[index]}</p>
+        </div>
         <span className="open-mark" aria-hidden="true">↗</span>
       </div>
     </a>
@@ -105,40 +110,67 @@ function PageHead({ title, summary, type }: { title: string, summary: string, ty
   return <header className={`page-head page-head-${type}`}><div className="shell page-head-inner"><h1>{title}</h1><p>{summary}</p></div></header>
 }
 
-function Home({ language, t }: { language: Language, t: Translate }) {
-  return <>
+function Home({ language, t, motionSync }: { language: Language, t: Translate, motionSync: RefObject<(() => void) | null> }) {
+  const scene = useRef<HTMLDivElement>(null)
+  useLayoutEffect(() => {
+    if (!scene.current) return
+    const motion = bindHomeMotion(scene.current)
+    motionSync.current = motion.sync
+    return () => {
+      motionSync.current = null
+      motion.dispose()
+    }
+  }, [motionSync])
+
+  const method = [
+    [t("研究问题", "Frame the problem"), t("界定业务问题，整理证据", "Define the decision and gather evidence")],
+    [t("梳理流程", "Map the workflow"), t("识别参与者、规则与限制", "Identify people, rules and constraints")],
+    [t("验证方案", "Test the idea"), t("用可操作的原型检验方案", "Test the proposal with an interactive prototype")],
+  ]
+
+  return <div className="home-sequence" ref={scene}>
     <section className="home-hero" aria-labelledby="home-title">
       <div className="shell hero-layout">
         <div className="hero-copy">
           <p className="hero-name">{t("朱汉天", "Hantian Zhu")}</p>
-          <h1 id="home-title">{t("商业分析与数字化实践", "Business analysis & digital practice")}</h1>
+          <h1 id="home-title"><span>{t("商业分析", "Business analysis")}</span><span className="hero-title-accent">{t("与数字化实践", "& digital practice")}</span></h1>
           <p className="hero-intro">{t("用研究厘清商业问题，用流程和交互原型把方案讲清楚。", "I use research to frame business problems, then make the proposed decisions tangible through workflows and interactive prototypes.")}</p>
           <div className="actions">
             <a className="button primary" href={homeWork}>{t("浏览项目", "Explore the work")} <span aria-hidden="true">↓</span></a>
             <a className="inset-link" href="#about">{t("关于我", "About me")} {arrow}</a>
           </div>
         </div>
-        <aside className="hero-context" aria-label={t("专业背景", "Academic background")}>
-          <p className="eyebrow">{t("专业背景", "Academic background")}</p>
-          <p>{t("悉尼大学商学硕士", "Master of Commerce, University of Sydney")}</p>
-          <p>{t("商业信息系统", "Business Information Systems")}</p>
+        <aside className="hero-method" aria-label={t("我的工作方法", "How I work")}>
+          <h2>{t("从问题到方案", "From question to proposal")}</h2>
+          <ol className="method-diagram">
+            {method.map(([title, description], index) => <li key={title}>
+              <span className="method-step" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+              <div><strong>{title}</strong><p>{description}</p></div>
+            </li>)}
+          </ol>
+          <p className="method-academic">{t("悉尼大学 · 商学硕士 · 商业信息系统", "University of Sydney · Master of Commerce · Business Information Systems")}</p>
         </aside>
       </div>
     </section>
-    <section className="shell selected" id="home-projects" tabIndex={-1} aria-labelledby="selected-title">
-      <div className="section-head">
-        <div><h2 id="selected-title">{t("项目选集", "Selected work")}</h2><p>{t("产品原型、平台研究与业务流程。", "Product prototypes, platform research and business workflows.")}</p></div>
-        <a className="inset-link" href="#projects">{t("按类别查看", "Browse by category")} {arrow}</a>
+    <section className="work-stage">
+      <div className="shell selected" id="home-projects" tabIndex={-1} role="region" aria-labelledby="selected-title">
+        <div className="section-head">
+          <div><h2 id="selected-title">{t("项目选集", "Selected work")}</h2><p>{t("产品原型、平台研究与业务流程。", "Product prototypes, platform research and business workflows.")}</p></div>
+          <a className="inset-link" href="#projects">{t("按类别查看", "Browse by category")} {arrow}</a>
+        </div>
+        <div className="work-grid">{projects.map(project => <ProjectCard key={project.id} project={project} language={language} />)}</div>
       </div>
-      <div className="work-grid">{projects.map(project => <ProjectCard key={project.id} project={project} language={language} />)}</div>
     </section>
-    <section className="home-about">
+    <section className="home-about" aria-labelledby="home-about-title">
       <div className="shell home-about-inner">
-        <div><h2>{t("关于我", "About me")}</h2><p>{t("我的作品涉及平台增长、用户参与和业务流程。目前也在积累能源与可持续发展咨询的实习经验。", "My work spans platform growth, social participation and business workflows. I am also building experience through an energy and sustainability consulting internship.")}</p></div>
-        <div className="actions"><a className="inset-link" href="#about">{t("了解更多", "More about me")} {arrow}</a><a className="button secondary" href="#contact">{t("联系我", "Contact")} {arrow}</a></div>
+        <h2 id="home-about-title">{t("关于我", "About me")}</h2>
+        <div className="home-about-copy">
+          <p>{t("我的作品涉及平台增长、用户参与和业务流程。目前也在积累能源与可持续发展咨询的实习经验。", "My work spans platform growth, social participation and business workflows. I am also building experience through an energy and sustainability consulting internship.")}</p>
+          <div className="actions"><a className="inset-link" href="#about">{t("了解更多", "More about me")} {arrow}</a><a className="button secondary" href="#contact">{t("联系我", "Contact")} {arrow}</a></div>
+        </div>
       </div>
     </section>
-  </>
+  </div>
 }
 
 function Projects({ category, language, t }: { category: Category, language: Language, t: Translate }) {
@@ -246,6 +278,7 @@ function App() {
   const [theme, setTheme] = useState(() => preference("portfolio-display-theme") === "light" ? "light" : "dark")
   const [route, setRoute] = useState(readRoute)
   const appliedHash = useRef(window.location.hash)
+  const syncHomeMotion = useRef<(() => void) | null>(null)
   const activeTransition = useRef<{ animation: ViewTransition; cover: HTMLElement } | null>(null)
   const { page, category, project } = route
   const index = language === "zh" ? 0 : 1
@@ -294,6 +327,7 @@ function App() {
       } else {
         window.scrollTo({ top: 0, behavior: smooth && sameHome && !reduceMotion() ? "smooth" : "instant" })
       }
+      syncHomeMotion.current?.()
       focus?.focus({ preventScroll: true })
       if (shared && incomingCover) incomingCover.classList.add("shared-cover")
     }
@@ -356,7 +390,7 @@ function App() {
         observer.unobserve(entry.target)
       }
     }, { threshold: .18 })
-    document.querySelectorAll("[data-motion]").forEach(element => observer.observe(element))
+    document.querySelectorAll("[data-motion]:not(.home-sequence [data-motion])").forEach(element => observer.observe(element))
     return () => observer.disconnect()
   }, [routeKey])
 
@@ -406,7 +440,7 @@ function App() {
       </div>
     </header>
     <main className={`route route-${page}${project ? " route-case" : ""}`} id="content" tabIndex={-1} key={routeKey}>
-      {page === "home" && <Home language={language} t={t} />}
+      {page === "home" && <Home language={language} t={t} motionSync={syncHomeMotion} />}
       {page === "projects" && (project ? <CasePage project={project} language={language} t={t} /> : <Projects category={category} language={language} t={t} />)}
       {page === "about" && <About language={language} t={t} />}
       {page === "resume" && <Resume language={language} t={t} />}
