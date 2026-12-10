@@ -21,33 +21,37 @@ type Info = { t: Translate; lang: Language }
 const work = [
   {
     id: "zeekr-flow",
-    type: ["课程小组课题 · 原型共同制作", "Team coursework · Prototype co-creator"],
-    headline: ["出发前，车主如何判断到站后要等多久？", "How can drivers anticipate the wait before they leave?"],
+    type: ["校企合作", "Industry collaboration"],
+    headline: ["公共充电信息共享与到站协调","Public charging and arrival coordination"],
+    summary: ["原型把站点的可用状态、预计耗时和其他车主的到站意向放在同一流程里，方便车主在出发前比较充电站。","The prototype brings together charger availability, estimated journey and charging time, and other drivers’ arrival intentions so drivers can compare stations before leaving."],
     contribution: ["我与吴世杰共同制作概念原型，将充电状态、预计耗时与到站意向做成可操作流程。", "Shijie Wu and I co-created a prototype that lets drivers check charging status, compare estimated duration and share arrival intent."],
     proof: ["打开充电协同原型", "Open charging prototype"],
   },
   {
     id: "social-unlock",
-    type: ["校企合作 · 小组研究员", "Industry capstone · Team researcher"],
-    headline: ["怎样降低第一次参加社交活动的门槛？", "How could we make joining a first social activity easier?"],
+    type: ["校企合作", "Industry capstone"],
+    headline: ["用团购、活动赠礼和陪伴降低参与门槛","Making social activities easier to join"],
+    summary: ["原型通过团购价、赠送活动名额和可选的陪伴安排，让第一次参加的人可以从发现活动一路走到参加。","The prototype combines group pricing, gifted activity passes and optional buddy support to help first-time participants discover and attend an activity."],
     contribution: ["我参与梳理经济压力与社交参与的研究证据，帮助团队把问题聚焦到首次参与。", "I helped review research on financial pressure and social participation and narrow the team's focus to joining for the first time."],
     proof: ["打开活动原型", "Open activity prototype"],
   },
   {
     id: "temu",
-    type: ["个人研究 · 平台战略", "Individual research · Platform strategy"],
-    headline: ["低价带来的首单，怎样变成复购？", "Can a discounted first order lead to repeat buying?"],
+    type: ["平台战略研究", "Platform strategy research"],
+    headline: ["Temu 如何把低价获客转化为复购","How Temu can turn low-cost acquisition into repeat purchases"],
+    summary: ["交互报告用精益画布和多边市场模型分析折扣、商品品类和交易治理，讨论它们怎样影响用户复购和对平台的信任。","The interactive report uses a Lean Canvas and a multi-sided market model to examine how discounts, assortment and marketplace governance could shape repeat purchases and trust."],
     contribution: ["我独立完成分析，用精益画布和多边市场模型比较补贴、品类扩张和交易治理。", "I independently used a Lean Canvas and a multi-sided market model to compare discounts, assortment and marketplace governance."],
     proof: ["打开交互报告", "Open interactive report"],
   },
   {
     id: "space-reservation",
-    type: ["个人项目 · 业务流程设计", "Personal project · Business process design"],
-    headline: ["同一时段收到两笔申请，怎样避免重复确认？", "How should staff handle two requests for the same slot?"],
+    type: ["业务流程与系统设计", "Process and system design"],
+    headline: ["顾客预约、店员审核与时段冲突校验","Booking requests, staff review and conflict checks"],
+    summary: ["双端演示让顾客提交预约、店员审核。当店员尝试确认重复时段时，系统会提示冲突，顾客可以查看最新处理状态。","The two-sided demo lets guests submit bookings and staff review them. The system flags a conflict when staff attempt to confirm a duplicate slot, and guests can check the latest status."],
     contribution: ["我梳理顾客与店员流程，用同一预约编号连接两端，并在确认时校验时段冲突。", "I mapped the guest and staff workflows, linked them through one reservation ID and added a check for conflicts at confirmation."],
     proof: ["打开双端预约演示", "Open two-sided booking demo"],
   },
-] as const satisfies readonly { id: ProjectId; type: readonly [string, string]; headline: readonly [string, string]; contribution: readonly [string, string]; proof: readonly [string, string] }[]
+] as const satisfies readonly { id: ProjectId; type: readonly [string, string]; headline: readonly [string, string]; summary: readonly [string, string]; contribution: readonly [string, string]; proof: readonly [string, string] }[]
 
 type Project = typeof work[number]
 const caseLink = (id: ProjectId) => "#projects/" + id
@@ -107,7 +111,7 @@ function ProjectList({ t, lang }: Info) {
             <p className="work-type">{project.type[lang]}</p>
             <h3 id={`title-${project.id}`}><a href={caseLink(project.id)}>{study.name[lang]}</a></h3>
             <p className="work-question">{project.headline[lang]}</p>
-            <p className="work-contribution">{project.contribution[lang]}</p>
+            <p className="work-summary">{project.summary[lang]}</p>
             <div className="work-links">
               <a className="text-link" href={caseLink(project.id)} aria-label={t(`阅读 ${study.name[lang]} 案例`, `Read the ${study.name[lang]} case study`)}>{t("阅读案例", "Read case study")} {forward}</a>
               <a className="quiet-link" href={demoLink(project.id, lang)}>{project.proof[lang]} {arrow}</a>
@@ -129,7 +133,6 @@ function Home({ t, lang }: Info) {
           <p className="identity">{t("个人作品集", "Portfolio")}</p>
           <h1>{t("朱汉天", "Hantian Zhu")}</h1>
           {lang === 0 && <p className="hero-english" lang="en">Hantian Zhu</p>}
-          <div className="actions"><a className="button" href="#projects">{t("浏览作品", "Browse work")} <span aria-hidden="true">↓</span></a><a className="button secondary" href="#resume">{t("查看履历", "View résumé")} {forward}</a></div>
         </div>
         <section className="hero-facts" aria-labelledby="hero-education">
           <h2 id="hero-education">{t("教育背景", "Education")}</h2>

@@ -17,7 +17,7 @@ body {
 .page-progress { display: none; }
 
 .hero-stage { position: relative; isolation: isolate; }
-.hero-stage .hero { position: relative; min-height: 318px; align-items: center; }
+.hero-stage .hero { position: relative; min-height: 278px; align-items: center; }
 .flow-layer { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: -1; }
 .flow-light {
   position: absolute;
@@ -67,7 +67,6 @@ body {
 .button, .language { transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, transform 160ms ease, box-shadow 160ms ease; }
 .button span, .work-links span { transition: transform 160ms ease; }
 .button:hover span, .work-links a:hover span { transform: translateX(3px); }
-.hero .button:first-child:hover span { transform: translateY(3px); }
 .button:active, .language:active, .flow-control:active { transform: translateY(2px) scale(.98); box-shadow: inset 0 0 0 2px #a9c8b375; }
 
 .work-card { transition: border-color 180ms ease; }
@@ -163,6 +162,6 @@ html[data-page-transition="return"]::view-transition-new(portfolio-page) { anima
   .page-progress { display: none; }
   .flow-layer, .work-cover-link img { animation: none; }
   .flow-control, .work-card, .work-cover-link::after, .topbar nav a::after, .button, .language, .button span, .work-links span, .work-visual img { transition: none; }
-  .button:hover span, .work-links a:hover span, .hero .button:first-child:hover span, .button:active, .language:active, .flow-control:active { transform: none; }
+  .button:hover span, .work-links a:hover span, .button:active, .language:active, .flow-control:active { transform: none; }
   .work-cover-link:active .work-visual img, .work-cover-link:hover .work-visual img { scale: 1; }
 }

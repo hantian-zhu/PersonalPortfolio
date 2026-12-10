@@ -1,6 +1,7 @@
 type Copy = { t: (zh: string, en: string) => string; lang: 0 | 1 }
 
 const contactEmail = "z1838716443@163.com"
+const githubHandle = "z1838716443-jpg"
 
 export const education = [
   {
@@ -11,41 +12,52 @@ export const education = [
   {
     school: ["纽卡斯尔大学", "University of Newcastle"],
     degree: ["本科", "Undergraduate"],
+    start: ["2022 年", "2022"],
   },
 ] as const
 
-const skills = [
+const skillTracks = [
   {
-    title: ["业务问题界定", "Business problem framing"],
-    description: ["从模糊的需求里厘清要做的决定、业务现状和限制，再拆成可以研究的问题，明确每个判断需要哪些证据。", "Clarify the decision, operating context and constraints. Break an open-ended brief into questions and identify the evidence needed to answer them."],
+    title: ["研究与诊断","Research and diagnosis"],
+    skills: [
+      {
+        title: ["业务问题界定", "Business problem framing"],
+        description: ["从模糊的需求里厘清要做的决定、业务现状和限制，再拆成可以研究的问题，明确每个判断需要哪些证据。", "Clarify the decision, operating context and constraints. Break an open-ended brief into questions and identify the evidence needed to answer them."],
+      },
+      {
+        title: ["行业与市场研究", "Industry and market research"],
+        description: ["梳理市场变化、客户需求、主要参与者和销售渠道。交叉核查公开资料，比较不同企业的做法，说明变化对业务判断有什么影响。", "Map market shifts, customer needs, key players and sales channels. Cross-check public sources, compare how companies operate and explain what those differences mean for the business."],
+      },
+      {
+        title: ["数据分析与口径核查", "Data analysis and quality checks"],
+        description: ["整理数据并核对统计口径，按时间、市场和渠道做比较。区分真实趋势和样本变化，标明数据缺口会影响哪些结论。", "Organise data, check definitions and compare periods, markets and channels. Separate underlying trends from changes in coverage and flag conclusions affected by gaps."],
+      },
+    ],
   },
   {
-    title: ["行业与市场研究", "Industry and market research"],
-    description: ["梳理市场变化、客户需求、主要参与者和销售渠道。交叉核查公开资料，比较不同企业的做法，说明变化对业务判断有什么影响。", "Map market shifts, customer needs, key players and sales channels. Cross-check public sources, compare how companies operate and explain what those differences mean for the business."],
-  },
-  {
-    title: ["数据分析与口径核查", "Data analysis and quality checks"],
-    description: ["整理数据并核对统计口径，按时间、市场和渠道做比较。区分真实趋势和样本变化，标明数据缺口会影响哪些结论。", "Organise data, check definitions and compare periods, markets and channels. Separate underlying trends from changes in coverage and flag conclusions affected by gaps."],
-  },
-  {
-    title: ["商业模式与方案评估", "Business models and option assessment"],
-    description: ["借助精益画布和多边市场模型拆解价值主张与收入来源。比较不同方案的收益、投入和执行条件，说明推荐理由以及哪些假设需要验证。", "Use Lean Canvas and multi-sided market models to examine value propositions and revenue streams. Compare benefits, effort and delivery conditions, and identify assumptions to test before acting."],
-  },
-  {
-    title: ["用户研究与流程设计", "User research and process design"],
-    description: ["梳理用户需求、流程堵点和各方职责，把关键规则、状态变化和例外情况转成流程图或交互原型，演示方案如何运转。", "Map user needs, process bottlenecks and responsibilities. Turn key rules, status changes and exceptions into workflow diagrams or interactive prototypes that show how a solution would work."],
-  },
-  {
-    title: ["咨询报告与汇报", "Consulting reports and presentations"],
-    description: ["根据读者要做的决定组织报告，先讲结论，再说明关键证据和建议。把资料来源、假设与待验证的事项标清楚，便于团队讨论和跟进。", "Structure a report around the reader's decision. Lead with the finding, then explain the evidence and recommendation. Make sources, assumptions and open questions easy for a team to discuss and follow up."],
+    title: ["方案与交付","Design and delivery"],
+    skills: [
+      {
+        title: ["商业模式与方案评估", "Business models and option assessment"],
+        description: ["借助精益画布和多边市场模型拆解价值主张与收入来源。比较不同方案的收益、投入和执行条件，说明推荐理由以及哪些假设需要验证。", "Use Lean Canvas and multi-sided market models to examine value propositions and revenue streams. Compare benefits, effort and delivery conditions, and identify assumptions to test before acting."],
+      },
+      {
+        title: ["用户研究与流程设计", "User research and process design"],
+        description: ["梳理用户需求、流程堵点和各方职责，把关键规则、状态变化和例外情况转成流程图或交互原型，演示方案如何运转。", "Map user needs, process bottlenecks and responsibilities. Turn key rules, status changes and exceptions into workflow diagrams or interactive prototypes that show how a solution would work."],
+      },
+      {
+        title: ["咨询报告与汇报", "Consulting reports and presentations"],
+        description: ["根据读者要做的决定组织报告，先讲结论，再说明关键证据和建议。把资料来源、假设与待验证的事项标清楚，便于团队讨论和跟进。", "Structure a report around the reader's decision. Lead with the finding, then explain the evidence and recommendation. Make sources, assumptions and open questions easy for a team to discuss and follow up."],
+      },
+    ],
   },
 ] as const
 
 export function EducationList({ lang }: { lang: 0 | 1 }) {
   return <ul className="education-list">
     {education.map(item => <li className="resume-entry" key={item.school[1]}>
-      <p>{("start" in item ? item.start : item.degree)[lang]}</p>
-      <div><h3>{item.school[lang]}</h3>{"start" in item && <p>{item.degree[lang]}</p>}</div>
+      <p>{item.start[lang]}</p>
+      <div><h3>{item.school[lang]}</h3><p>{item.degree[lang]}</p></div>
     </li>)}
   </ul>
 }
@@ -67,12 +79,17 @@ export function AboutPage({ t, lang }: Copy) {
     <div className="shell profile-detail">
       <section aria-labelledby="skills-title">
         <h2 id="skills-title">{t("专业技能", "Skills")}</h2>
-        <ul className="skill-grid">
-          {skills.map(skill => <li key={skill.title[1]}>
-            <h3>{skill.title[lang]}</h3>
-            <p>{skill.description[lang]}</p>
-          </li>)}
-        </ul>
+        <div className="skill-tracks">
+          {skillTracks.map(track => <section className="skill-track" key={track.title[1]}>
+            <h3>{track.title[lang]}</h3>
+            <ul>
+              {track.skills.map(skill => <li key={skill.title[1]}>
+                <h4>{skill.title[lang]}</h4>
+                <p>{skill.description[lang]}</p>
+              </li>)}
+            </ul>
+          </section>)}
+        </div>
       </section>
       <section aria-labelledby="about-education">
         <h2 id="about-education">{t("教育经历", "Education")}</h2>
@@ -95,6 +112,10 @@ export function ContactPage({ t }: Pick<Copy, "t">) {
         <a href={`mailto:${contactEmail}`}>
           <span className="contact-title">{t("电子邮箱", "Email")} <span aria-hidden="true">↗</span></span>
           <span>{contactEmail}</span>
+        </a>
+        <a href={`https://github.com/${githubHandle}`}>
+          <span className="contact-title">GitHub <span aria-hidden="true">↗</span></span>
+          <span>@{githubHandle}</span>
         </a>
       </div>
     </section>
