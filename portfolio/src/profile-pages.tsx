@@ -1,6 +1,6 @@
 type Copy = { t: (zh: string, en: string) => string; lang: 0 | 1 }
 
-const githubProfile = "https://github.com/z1838716443-jpg"
+const contactEmail = "z1838716443@163.com"
 
 export const education = [
   {
@@ -16,22 +16,28 @@ export const education = [
 
 const skills = [
   {
-    title: ["平台与商业分析", "Marketplace and business analysis"],
-    description: ["用精益画布和多边市场模型拆解平台业务，比较获客、留存和交易治理的取舍。", "Use a Lean Canvas and multi-sided market models to explain trade-offs in acquisition, retention and marketplace governance."],
-    link: "#projects/temu",
-    example: ["Temu 平台分析", "Temu marketplace analysis"],
+    title: ["业务问题界定", "Business problem framing"],
+    description: ["从模糊的需求里厘清要做的决定、业务现状和限制，再拆成可以研究的问题，明确每个判断需要哪些证据。", "Clarify the decision, operating context and constraints. Break an open-ended brief into questions and identify the evidence needed to answer them."],
   },
   {
-    title: ["用户研究与产品原型", "User research and product prototyping"],
-    description: ["梳理用户参与的障碍，结合活动与礼赠场景，把研究发现转化为可讨论的体验方案。", "Identify barriers to participating and turn research findings into experience concepts that teams can review and test."],
-    link: "#projects/social-unlock",
-    example: ["Prezzee Social Unlock", "Prezzee Social Unlock"],
+    title: ["行业与市场研究", "Industry and market research"],
+    description: ["梳理市场变化、客户需求、主要参与者和销售渠道。交叉核查公开资料，比较不同企业的做法，说明变化对业务判断有什么影响。", "Map market shifts, customer needs, key players and sales channels. Cross-check public sources, compare how companies operate and explain what those differences mean for the business."],
   },
   {
-    title: ["业务流程与系统设计", "Business processes and systems design"],
-    description: ["梳理顾客端和店员端的职责、状态变化与冲突规则，并用交互演示验证流程。", "Map responsibilities, status changes and booking conflicts across customer and staff workflows, then demonstrate how the rules work."],
-    link: "#projects/space-reservation",
-    example: ["门店预约管理", "Venue reservation"],
+    title: ["数据分析与口径核查", "Data analysis and quality checks"],
+    description: ["整理数据并核对统计口径，按时间、市场和渠道做比较。区分真实趋势和样本变化，标明数据缺口会影响哪些结论。", "Organise data, check definitions and compare periods, markets and channels. Separate underlying trends from changes in coverage and flag conclusions affected by gaps."],
+  },
+  {
+    title: ["商业模式与方案评估", "Business models and option assessment"],
+    description: ["借助精益画布和多边市场模型拆解价值主张与收入来源。比较不同方案的收益、投入和执行条件，说明推荐理由以及哪些假设需要验证。", "Use Lean Canvas and multi-sided market models to examine value propositions and revenue streams. Compare benefits, effort and delivery conditions, and identify assumptions to test before acting."],
+  },
+  {
+    title: ["用户研究与流程设计", "User research and process design"],
+    description: ["梳理用户需求、流程堵点和各方职责，把关键规则、状态变化和例外情况转成流程图或交互原型，演示方案如何运转。", "Map user needs, process bottlenecks and responsibilities. Turn key rules, status changes and exceptions into workflow diagrams or interactive prototypes that show how a solution would work."],
+  },
+  {
+    title: ["咨询报告与汇报", "Consulting reports and presentations"],
+    description: ["根据读者要做的决定组织报告，先讲结论，再说明关键证据和建议。把资料来源、假设与待验证的事项标清楚，便于团队讨论和跟进。", "Structure a report around the reader's decision. Lead with the finding, then explain the evidence and recommendation. Make sources, assumptions and open questions easy for a team to discuss and follow up."],
   },
 ] as const
 
@@ -50,18 +56,21 @@ export function AboutPage({ t, lang }: Copy) {
       <a className="quiet-link back" href="#home"><span aria-hidden="true">←</span> {t("返回首页", "Back to home")}</a>
       <h1>{t("关于我", "About me")}</h1>
       <p className="profile-intro">{t(
-        "我是朱汉天，在悉尼大学修读商学硕士，方向是商业信息系统。我关注平台怎样留住用户、产品怎样降低参与门槛，以及业务规则怎样落到系统里。做分析时，我会先梳理证据和业务限制，再用模型、流程或交互原型说明方案为什么可行、还有哪些地方需要验证。",
-        "I'm Hantian Zhu. My Master of Commerce at the University of Sydney focuses on business information systems. I'm interested in how platforms retain customers, products make participation easier and systems turn business rules into things people can use. I start with the evidence and constraints, then use models, workflows or prototypes to explain the proposed approach and what still needs testing.",
+        "我是朱汉天，方向是商业咨询与业务分析，在悉尼大学修读商业信息系统方向的商学硕士。我擅长从复杂的业务资料里找出真正影响决策的问题。做分析时，我会先厘清企业要做什么决定，再用行业资料、用户反馈和业务数据找出原因，比较方案的收益、投入和落地条件。",
+        "I'm Hantian Zhu. My focus is business consulting and analysis, and my Master of Commerce at the University of Sydney specialises in business information systems. My strength is finding the questions that matter to a decision. I clarify what the business needs to decide, investigate the underlying issues with market, user and operational evidence, and compare the benefits, costs and practical requirements of each option.",
+      )}</p>
+      <p className="profile-intro">{t(
+        "我能把分析整理成报告和汇报材料，讲清楚推荐什么、依据是什么，以及什么变化会影响判断。遇到涉及流程和系统的业务问题，我也能把方案做成流程图或可操作的原型，让团队在实施前看清规则、验证关键环节。",
+        "I turn analysis into reports and presentations that explain what I recommend, why, and what would change my judgement. For process or system questions, I can map the workflow or build an interactive prototype so teams can see the rules and test key steps before implementation.",
       )}</p>
     </header>
     <div className="shell profile-detail">
       <section aria-labelledby="skills-title">
         <h2 id="skills-title">{t("专业技能", "Skills")}</h2>
         <ul className="skill-grid">
-          {skills.map(skill => <li key={skill.link}>
+          {skills.map(skill => <li key={skill.title[1]}>
             <h3>{skill.title[lang]}</h3>
             <p>{skill.description[lang]}</p>
-            <a className="text-link" href={skill.link}>{skill.example[lang]} <span aria-hidden="true">→</span></a>
           </li>)}
         </ul>
       </section>
@@ -83,8 +92,10 @@ export function ContactPage({ t }: Pick<Copy, "t">) {
     <section className="shell profile-detail" aria-labelledby="contact-methods">
       <h2 id="contact-methods">{t("联系方式", "Get in touch")}</h2>
       <div className="contact-grid">
-        <a href={githubProfile}><span className="contact-title">GitHub <span aria-hidden="true">↗</span></span><span>@z1838716443-jpg</span></a>
-        <a href={githubProfile + "/PersonalPortfolio/issues"}><span className="contact-title">{t("作品反馈", "Portfolio feedback")} <span aria-hidden="true">↗</span></span><span>{t("在公开仓库提交问题或建议", "Share questions or suggestions in the public repository")}</span></a>
+        <a href={`mailto:${contactEmail}`}>
+          <span className="contact-title">{t("电子邮箱", "Email")} <span aria-hidden="true">↗</span></span>
+          <span>{contactEmail}</span>
+        </a>
       </div>
     </section>
   </>

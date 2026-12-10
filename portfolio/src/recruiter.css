@@ -178,11 +178,10 @@ h1, h2, h3 { line-height: 1.22; font-weight: 600; overflow-wrap: break-word; }
 .skill-grid li { gap: 10px; }
 .skill-grid h3 { font-size: 18px; }
 .skill-grid p, .contact-grid > a > span + span { color: var(--muted); font-size: 14px; }
-.skill-grid a { align-self: flex-start; margin-top: auto; padding-top: 8px; font-size: 14px; }
 .education-list .resume-entry + .resume-entry { border-top: 1px solid var(--line); }
 .education-list .resume-entry h3 { margin: 0; }
-.contact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 825px; }
-.contact-grid > a { gap: 6px; text-decoration: none; }
+.contact-grid { grid-template-columns: minmax(0, 1fr); max-width: 455px; }
+.contact-grid > a { gap: 6px; text-decoration: none; overflow-wrap: anywhere; }
 .contact-grid > a:hover { border-color: var(--signal); }
 .contact-title { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; color: var(--signal); font-size: 18px; font-weight: 600; }
 

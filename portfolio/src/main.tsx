@@ -178,7 +178,11 @@ function Resume({ t, lang }: Info) {
     <header className="shell page-head" id="page-start" tabIndex={-1}>
       <a className="quiet-link back" href="#home">← {t("返回首页", "Back to home")}</a>
       <h1>{t("个人履历", "Résumé")}</h1>
-      <p className="page-subtitle">{t("朱汉天 · 商业分析与信息系统", "Hantian Zhu · Business analysis and information systems")}</p>
+      <p className="page-subtitle">{t("朱汉天 · 商业咨询与业务分析", "Hantian Zhu · Business consulting and analysis")}</p>
+      <p className="profile-intro">{t(
+        "擅长拆解业务问题、核查行业与经营数据，并比较不同方案的收益、投入和可行性。能把分析转成有依据的建议，用报告、流程图或交互原型讲清楚下一步怎么做。",
+        "I frame business problems, check market and operating data, and compare options on benefits, effort and feasibility. I translate findings into evidence-based recommendations and use reports, workflows or prototypes to make the next steps clear.",
+      )}</p>
     </header>
     <div className="shell resume">
       <section aria-labelledby="experience"><h2 id="experience">{t("实习经历", "Experience")}</h2>
