@@ -42,9 +42,10 @@ body {
   background:
     radial-gradient(ellipse 42% 35% at 58% 61%, var(--hero-warm-light), transparent 92%),
     radial-gradient(ellipse 53% 36% at 45% 62%, var(--hero-cool-light), transparent 90%);
-  animation: hero-refraction 17s ease-in-out infinite alternate paused;
+  animation: hero-refraction 8s cubic-bezier(.36,.14,.52,.91) infinite alternate paused;
 }
-.hero-art[data-playing="true"] .hero-light { animation-play-state: running; }
+.hero-art[data-playing="true"] .hero-light,
+.hero-art[data-playing="true"] .hero-sheen::before { animation-play-state: running; }
 .hero-glass {
   position: absolute;
   inset-block: -41%;
@@ -62,6 +63,23 @@ body {
   border-left: 1px solid var(--hero-glass-rim);
   background: linear-gradient(96deg, var(--hero-glass-surface), transparent 60%);
   box-shadow: -16px 0 44px var(--hero-glass-shadow);
+}
+.hero-sheen {
+  position: absolute;
+  z-index: 1;
+  inset: 0 -18% 0 0;
+  overflow: hidden;
+}
+.hero-sheen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(98deg, transparent 21%, var(--hero-sheen-edge) 36%, var(--hero-sheen) 50%, transparent 69%);
+  animation: glass-sweep 6s cubic-bezier(.31,.15,.57,.92) infinite alternate paused;
+}
+@keyframes glass-sweep {
+  from { transform: translate3d(-39%, 0, 0); opacity: .67; }
+  to { transform: translate3d(28%, 0, 0); opacity: .9; }
 }
 @keyframes hero-refraction {
   from { transform: translate3d(-13%, 3%, 0) rotate(-11deg); opacity: .68; }
@@ -173,7 +191,7 @@ html[data-page-transition="return"]::view-transition-new(portfolio-page) { anima
     mask-image: linear-gradient(90deg, transparent 31%, #000 87%), linear-gradient(#000 59%, transparent);
     opacity: .8;
   }
-  .hero-glass { left: 71%; width: 58%; }
+  .hero-glass { left: 64%; width: 62%; }
   .hero-light { top: -53%; right: -27%; width: 105%; }
   .flow-control { top: 20px; right: var(--gutter); }
   .case-hero { display: block; }
@@ -181,7 +199,8 @@ html[data-page-transition="return"]::view-transition-new(portfolio-page) { anima
 }
 @media (prefers-reduced-motion: reduce) {
   .page-progress { display: none; }
-  .hero-light, .work-cover-link img { animation: none; }
+  .hero-light, .hero-sheen::before, .work-cover-link img { animation: none; }
+  .hero-sheen::before { opacity: .55; transform: translateX(-13%); }
   .flow-control, .work-card, .work-cover-link::after, .topbar nav a::after, .button, .language, .button span, .work-links span, .work-visual img { transition: none; }
   .button:hover span, .work-links a:hover span, .button:active, .language:active, .flow-control:active { transform: none; }
   .work-cover-link:active .work-visual img, .work-cover-link:hover .work-visual img { scale: 1; }

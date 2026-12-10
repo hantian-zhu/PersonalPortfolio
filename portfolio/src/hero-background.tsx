@@ -34,7 +34,7 @@ export function HeroBackground({ t }: { t: (zh: string, en: string) => string })
   return <>
     <div ref={artwork} className="hero-art" aria-hidden="true" data-playing={inView && !paused && !reducedMotion}>
       <div className="hero-light" />
-      <div className="hero-glass" />
+      <div className="hero-glass"><div className="hero-sheen" /></div>
     </div>
     {!reducedMotion && <button className="flow-control" type="button" onClick={toggle}>
       <span className="flow-icon" data-paused={paused} aria-hidden="true" />
