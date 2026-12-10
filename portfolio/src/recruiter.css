@@ -166,6 +166,7 @@ h1, h2, h3 { line-height: 1.22; font-weight: 600; overflow-wrap: break-word; }
 .work-summary { color: var(--muted); font-size: 14px; margin-top: 8px; }
 .work-links { display: flex; flex-wrap: wrap; gap: 9px; align-items: stretch; margin-top: auto; padding-top: 19px; }
 .work-action {
+  --accent: var(--zeekr-accent);
   display: inline-flex;
   min-height: 44px;
   max-width: 100%;
