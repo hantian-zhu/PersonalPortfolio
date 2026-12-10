@@ -54,11 +54,13 @@ const arrow = <span aria-hidden="true">↗</span>
 const forward = <span aria-hidden="true">→</span>
 
 function route(hash: string) {
-  const [section, slug] = hash.slice(1).split("/")
+  const [section, slug, detail] = hash.slice(1).split("/")
   const project = section === "projects" || section === "work" ? work.find(item => item.id === slug) : undefined
   const anchor = ["projects", "projects-return", "work"].includes(section) || slug === "projects"
     ? "projects" : section === "about" || section === "contact" ? section : "home"
-  return { project, resume: section === "resume", anchor }
+  const cardId = section === "projects-return" ? slug : section === "home" && slug === "projects" ? detail : undefined
+  const card = work.find(item => item.id === cardId)
+  return { project, resume: section === "resume", anchor, card }
 }
 
 const evidence = {
@@ -145,7 +147,7 @@ function CasePage({ project, t, lang }: Info & { project: Project }) {
   const next = work[work.indexOf(project) + 1]
   return <div className={`case-page theme-${project.id}`}>
     <header className="shell page-head" id="page-start" tabIndex={-1}>
-      <a className="quiet-link back" href={`#projects-return/${project.id}`}><span aria-hidden="true">←</span> {t("返回项目选集", "Back to selected work")}</a>
+      <a className="quiet-link back" href={`#home/projects/${project.id}`}><span aria-hidden="true">←</span> {t("返回项目选集", "Back to selected work")}</a>
       <p className="work-type">{project.type[lang]}</p>
       <h1>{study.name[lang]}</h1>
       <p className="page-subtitle">{study.subtitle[lang]}</p>
@@ -158,7 +160,7 @@ function CasePage({ project, t, lang }: Info & { project: Project }) {
     </dl>
     <CaseContent id={project.id} language={lang === 0 ? "zh" : "en"} />
     <div className="shell case-end">
-      <a className="quiet-link" href={`#projects-return/${project.id}`}>← {t("返回项目选集", "Back to selected work")}</a>
+      <a className="quiet-link" href={`#home/projects/${project.id}`}>← {t("返回项目选集", "Back to selected work")}</a>
       {next && <a className="text-link" href={caseLink(next.id)}>{t("下一个案例", "Next case")} · {cases[next.id].name[lang]} {forward}</a>}
     </div>
   </div>
@@ -194,7 +196,6 @@ function App() {
   const current = route(hash)
   const lastHash = useRef<string | null>(null)
   const t = (zh: string, en: string) => lang === 0 ? zh : en
-  const returned = hash.startsWith("#projects-return/") ? work.find(project => hash === `#projects-return/${project.id}`) : undefined
 
   useEffect(() => {
     const handleHash = () => setHash(window.location.hash)
@@ -212,7 +213,7 @@ function App() {
     const previous = lastHash.current
     lastHash.current = hash
     const previousProject = previous ? route(previous).project : undefined
-    const focusProject = returned ?? (current.anchor === "projects" ? previousProject : undefined)
+    const focusProject = current.card ?? (current.anchor === "projects" ? previousProject : undefined)
     const target = document.getElementById(current.project || current.resume ? "page-start" : focusProject ? `project-${focusProject.id}` : current.anchor)
     if (!target) return
 
@@ -228,7 +229,7 @@ function App() {
       const focus = focusProject ? target.querySelector<HTMLAnchorElement>("h3 a") : target
       focus?.focus({ preventScroll: true })
     }
-  }, [hash, current.anchor, current.project, current.resume, returned])
+  }, [hash, current.anchor, current.project, current.resume, current.card])
 
   useEffect(() => {
     const pageTitle = current.project ? cases[current.project.id].name[lang] : current.resume ? t("履历", "Résumé") : t("商业分析与数字化咨询", "Business analysis & digital consulting")
@@ -244,7 +245,7 @@ function App() {
       <div className="shell topbar">
         <a className="wordmark" href="#home">{t("朱汉天", "Hantian Zhu")}</a>
         <nav aria-label={t("主导航", "Main navigation")}>
-          <a href="#projects" aria-current={current.project || current.anchor === "projects" || returned ? "location" : undefined}>{t("项目", "Work")}</a>
+          <a href="#projects" aria-current={current.project || current.anchor === "projects" ? "location" : undefined}>{t("项目", "Work")}</a>
           <a href="#about" aria-current={current.anchor === "about" ? "location" : undefined}>{t("关于", "About")}</a>
           <a href="#resume" aria-current={current.resume ? "page" : undefined}>{t("履历", "Résumé")}</a>
           <a href="#contact" aria-current={current.anchor === "contact" ? "location" : undefined}>{t("联系", "Contact")}</a>
