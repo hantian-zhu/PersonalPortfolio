@@ -24,6 +24,6 @@ node --test zangmian/tests/assessment.test.cjs
 node zangmian/build.cjs _site/zangmian
 test -s _site/zangmian/index.html
 
-mkdir -p _site/rose-of-time
-cp rose-of-time/{index.html,style.css,app.js,reservation.js} _site/rose-of-time/
-test -s _site/rose-of-time/index.html
+mkdir -p _site/space-reservation
+cp space-reservation/{index.html,style.css,app.js,reservation.js} _site/space-reservation/
+test -s _site/space-reservation/index.html

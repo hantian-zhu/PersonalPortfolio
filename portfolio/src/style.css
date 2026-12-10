@@ -74,7 +74,7 @@ h3 { font-size: clamp(1.07rem, 1.8vw, 1.4rem); }
 
 .work-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: start; gap: 34px clamp(14px, 2.2vw, 28px); }
 .project { grid-column: span 5; min-width: 0; border-bottom: 1px solid var(--line); }
-.project-zeekr-flow, .project-rose-of-time { grid-column: span 7; }
+.project-zeekr-flow, .project-space-reservation { grid-column: span 7; }
 .single-project .project { grid-column: 1 / -1; }
 .project-compact .project-link { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: clamp(18px, 4vw, 45px); align-items: center; padding-bottom: 16px; }
 .preview { display: grid; place-items: center; position: relative; aspect-ratio: 16 / 9; overflow: hidden; isolation: isolate; background: var(--panel); }

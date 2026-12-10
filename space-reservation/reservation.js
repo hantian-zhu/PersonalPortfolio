@@ -1,4 +1,4 @@
-// Same-slot conflict rule from the R0.2 reservation domain.
+// Same-slot conflict rule used by the prototype.
 export function hasReservationConflict(candidate, reservations) {
   return reservations.some((reservation) =>
     reservation.status === 'CONFIRMED' && reservation.id !== candidate.id &&

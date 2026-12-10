@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="门店预约管理与运营协同案例，展示预约状态流转、跨角色处理和时段冲突校验。">
+  <title>门店预约管理与运营协同</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="nav wrap">
+    <a id="back" href="../#projects/systems" data-copy="back">← 返回作品集</a>
+    <button id="language" class="quiet" type="button" lang="en">English</button>
+  </header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="title">
+      <p class="meta" data-copy="type">个人项目 · 业务流程设计</p>
+      <h1 id="title" data-copy="title">门店预约管理与运营协同</h1>
+      <p class="subtitle" data-copy="subtitle">用同一个预约编号连接顾客申请、店员处理和结果反馈。</p>
+    </section>
+    <section class="case-brief" aria-label="案例说明" data-label="briefLabel">
+      <div>
+        <h2 data-copy="why">业务问题</h2>
+        <p data-copy="context">多人聚会需要提前确认空间。顾客需要一个明确答复，店员需要知道同一时段有哪些申请，并避免重复确认。</p>
+      </div>
+      <div>
+        <h2 data-copy="design">设计方案</h2>
+        <p data-copy="approach">将预约申请和门店确认分成两个步骤。用同一条记录同步预约状态，并在确认前检查空间与时段是否冲突。</p>
+      </div>
+      <div class="flow">
+        <h2 data-copy="flow">预约状态</h2>
+        <ol aria-label="预约状态流转" data-label="flowLabel">
+          <li data-copy="apply">提交申请</li>
+          <li data-copy="pending">待确认</li>
+          <li data-copy="result">已确认 / 已拒绝</li>
+        </ol>
+      </div>
+    </section>
+    <section class="demo" aria-labelledby="demo-title">
+      <div class="section-title">
+        <div><h2 id="demo-title" data-copy="demo">预约流程演示</h2><p data-copy="guide">提交一笔预约后，在店员工作台处理。也可以载入两笔同档申请，验证系统如何处理冲突。</p></div>
+        <div class="demo-controls">
+          <button id="scenario" class="quiet" type="button" data-copy="loadScenario">载入冲突案例</button>
+          <button id="reset" class="quiet" type="button" data-copy="reset">重置</button>
+        </div>
+      </div>
+      <div class="panels">
+        <section class="panel" aria-labelledby="guest-title">
+          <header><h3 id="guest-title" data-copy="guest">顾客端</h3><span class="tag" data-copy="sampleDay">示例日期 · 12 月 19 日</span></header>
+          <form id="request">
+            <div class="fields">
+              <label><span data-copy="room">空间</span><select id="room"></select></label>
+              <label><span data-copy="time">开始时间</span><select id="time"></select></label>
+            </div>
+            <button class="primary" type="submit" data-copy="submit">提交预约</button>
+          </form>
+          <h4 data-copy="history">我的预约</h4>
+          <div id="history"></div>
+        </section>
+        <section class="panel staff" aria-labelledby="staff-title">
+          <header><h3 id="staff-title" data-copy="staff">店员工作台</h3><span id="queue-count" class="tag"></span></header>
+          <div id="queue"></div>
+        </section>
+      </div>
+      <p id="announcement" class="status" role="status" aria-live="polite"></p>
+    </section>
+    <section class="footer-note" aria-labelledby="rule-title">
+      <h2 id="rule-title" data-copy="rule">确认规则与原型范围</h2>
+      <p data-copy="ruleText">同一空间的同一日期、同一时段可以有多笔待确认申请，但只能确认一笔。拒绝后，顾客可以在原申请中查看原因。</p>
+      <p data-copy="scope">本页使用通用场景和示例数据，用于演示预约规则与双端流程。状态保留在当前页面。</p>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,53 @@
+:root { color-scheme: light; font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; color: #192a2d; background: #f4f7f6; --ink: #19484b; --muted: #516569; --line: #cddad8; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+.wrap { width: min(1120px, calc(100% - 64px)); margin-inline: auto; }
+.nav { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-block: 24px 36px; }
+a { color: var(--ink); text-underline-offset: 4px; }
+button, select { font: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid #338386; outline-offset: 3px; }
+.quiet { background: transparent; color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 8px 14px; }
+.quiet:hover { background: #e6f0ee; }
+.hero { padding: clamp(28px, 6vw, 66px); background: #173b3f; color: #f5faf8; border-radius: 12px; }
+h1, h2, h3, h4, p { margin: 0; }
+.meta, .tag { font-size: .8rem; }
+.meta { color: #a6ccc7; }
+h1 { font-size: clamp(2rem, 4.8vw, 4rem); line-height: 1.16; margin-block: 16px; font-weight: 700; letter-spacing: -.035em; }
+.subtitle { color: #d3e4e1; font-size: clamp(1rem, 1.8vw, 1.3rem); line-height: 1.55; }
+.case-brief { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)) 1.15fr; gap: 22px; margin-top: 20px; padding: 22px 0; border-bottom: 1px solid var(--line); }
+.case-brief h2 { font-size: .94rem; margin-bottom: 8px; }
+.case-brief p { color: var(--muted); font-size: .92rem; line-height: 1.65; }
+.flow ol { display: flex; align-items: center; flex-wrap: wrap; list-style: none; padding: 0; margin: 0; gap: 6px; font-size: .79rem; }
+.flow li { display: inline-flex; align-items: center; gap: 6px; color: var(--ink); }
+.flow li + li::before { content: "→"; color: var(--muted); }
+.demo-controls { display: flex; flex-wrap: wrap; align-items: start; gap: 8px; flex: none; }
+.demo { margin-top: 40px; }
+.section-title { display: flex; align-items: start; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+.section-title p { margin-top: 5px; color: var(--muted); line-height: 1.55; }
+.section-title button { flex: none; }
+.panels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; }
+.panel { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: clamp(18px, 3vw, 28px); }
+.panel header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.tag { color: var(--muted); }
+form { padding-block: 18px; }
+.fields { display: grid; grid-template-columns: 1.25fr 1fr; gap: 12px; }
+label { display: grid; min-width: 0; gap: 6px; font-size: .88rem; }
+select { border: 1px solid #a6bbb7; border-radius: 5px; background: #f9fcfb; color: inherit; min-width: 0; min-height: 40px; padding-inline: 9px; }
+.primary { background: var(--ink); color: #fff; border: 1px solid var(--ink); border-radius: 5px; padding: 8px 13px; min-height: 40px; }
+.primary:hover { background: #10383c; }
+form .primary { margin-top: 12px; }
+.record, .empty { border-top: 1px solid var(--line); margin-top: 12px; padding-top: 12px; }
+.staff .record:first-child, .staff .empty { border-top: 0; }
+.empty, .details { color: var(--muted); font-size: .9rem; line-height: 1.6; }
+.record-head, .record-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.record-head { justify-content: space-between; }
+.record-actions { margin-top: 10px; }
+.badge { padding: 3px 8px; background: #edf1e6; border-radius: 4px; font-size: .8rem; }
+.badge.CONFIRMED { background: #dfebdc; color: #244d2f; }
+.badge.REJECTED { background: #f1dde2; color: #791937; }
+.status { min-height: 1.8rem; margin-top: 8px; color: var(--ink); font-size: .9rem; }
+.footer-note { border-top: 1px solid var(--line); margin-block: 22px 44px; padding-top: 20px; }
+.footer-note p { margin-top: 8px; max-width: 72ch; line-height: 1.65; color: var(--muted); }
+@media (max-width: 760px) { .case-brief { grid-template-columns: repeat(2,minmax(0,1fr)); } .flow { grid-column: 1 / -1; } .section-title { flex-direction: column; } }
+@media (max-width: 620px) { .wrap { width: calc(100% - 32px); } .panels, .case-brief { grid-template-columns: 1fr; } .nav { padding-block: 16px 22px; } .demo { margin-top: 27px; } }

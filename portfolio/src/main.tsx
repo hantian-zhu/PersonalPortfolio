@@ -9,7 +9,7 @@ import "./style.css"
 
 type Language = "zh" | "en"
 type Copy = readonly [string, string]
-type Category = "all" | "product" | "systems"
+type Category = "all" | "product" | "analysis" | "systems"
 type Page = "home" | "projects" | "about" | "resume" | "contact"
 type Translate = (zh: string, en: string) => string
 
@@ -21,32 +21,32 @@ const pages: Record<Page, Copy> = {
 }
 const categories: Record<Category, Copy> = {
   all: ["全部项目", "All projects"], product: ["产品设计", "Product design"],
-  systems: ["信息系统", "Information systems"],
+  analysis: ["商业分析", "Business analysis"], systems: ["信息系统", "Information systems"],
 }
 const projects = [
   {
     id: "zeekr-flow", category: "product",
-    title: ["极氪 Flow · 公共充电协同", "ZEEKR Flow · EV charging coordination"],
-    description: ["极氪课程项目。车主出发前需要判断到了有没有桩，用共享充电状态和预计到达时间辅助决策。", "A ZEEKR course project about deciding whether a charger will be available on arrival, using shared status and arrival estimates."],
-    action: ["体验充电原型", "Explore charging prototype"],
+    title: ["极氪 Flow · 公共充电信息共享与到站协同", "ZEEKR Flow · Public charging coordination"],
+    description: ["课程合作原型。共享充电状态和预计到站时间，帮助车主在出发前选择站点。", "A collaborative course prototype that shares charger status and arrival estimates to help drivers choose a station."],
+    action: ["查看充电协同原型", "Explore charging prototype"],
   },
   {
     id: "social-unlock", category: "product",
-    title: ["Prezzee · 社交解锁", "Prezzee · Social Unlock"],
-    description: ["Prezzee 毕业合作项目。应对经济压力带来的社交门槛，让第一次参加活动更容易。", "A capstone with Prezzee that explores ways to make a first social outing more accessible for people under financial pressure."],
-    action: ["体验社交原型", "Explore social prototype"],
+    title: ["Prezzee Social Unlock · 社交参与与礼赠机制设计", "Prezzee Social Unlock · Gifting for social participation"],
+    description: ["毕业合作项目。从经济压力限制社交参与的问题出发，设计团购、礼赠名额与同行机制。", "A capstone with Prezzee exploring group pricing, gifted places and an optional buddy to reduce barriers to social participation."],
+    action: ["查看服务设计原型", "Explore service prototype"],
   },
   {
-    id: "allianz", category: "systems",
-    title: ["安联 · 会员积分系统", "Allianz · Loyalty system"],
-    description: ["安联校企课程案例。把会员忠诚方案变成可核对的积分、升等级和兑换规则。", "An Allianz industry course case that turns a loyalty proposal into testable points, tier and redemption rules."],
-    action: ["运行积分模拟", "Run the simulation"],
+    id: "temu", category: "analysis",
+    title: ["Temu · 平台增长与交易治理分析", "Temu · Platform growth and marketplace governance"],
+    description: ["独立课程研究。分析低价获客如何转化为复购，以及平台扩大规模后如何维持交易质量。", "Independent coursework on converting price-led acquisition into repeat purchases and maintaining transaction quality at scale."],
+    action: ["阅读分析案例", "Read the analysis"],
   },
   {
-    id: "rose-of-time", category: "systems",
-    title: ["时间的玫瑰 · 包间预约协同", "Rose of Time · Room reservations"],
-    description: ["温州永嘉咖啡馆的微信原型。为多人聚会增加包间预约，让顾客和店员看到同一条确认结果。", "A WeChat prototype for a café in Yongjia, Wenzhou, giving groups and staff a shared record of room reservations."],
-    action: ["体验包间预约", "Try room reservations"],
+    id: "space-reservation", category: "systems",
+    title: ["门店预约管理与运营协同", "Venue Reservation and Operations"],
+    description: ["个人流程设计案例。用统一预约记录连接顾客和店员，演示状态流转、时段冲突校验与处理反馈。", "A personal workflow case linking guests and staff through one booking record, with status transitions, conflict checks and decision feedback."],
+    action: ["查看流程与系统原型", "Explore workflow prototype"],
   },
 ] as const
 
@@ -74,7 +74,7 @@ function readRoute() {
 
 const arrow = <span aria-hidden="true">↗</span>
 const next = <span aria-hidden="true">→</span>
-const projectHref = (id: string, language: Language) => `./${id}/${language === "en" && (id === "allianz" || id === "rose-of-time") ? "?lang=en" : ""}`
+const projectHref = (id: string, language: Language) => `./${id}/${language === "en" && (id === "temu" || id === "space-reservation") ? "?lang=en" : ""}`
 
 function ProjectCard({ project, language, compact = false }: { project: typeof projects[number], language: Language, compact?: boolean }) {
   const index = language === "zh" ? 0 : 1
@@ -84,7 +84,7 @@ function ProjectCard({ project, language, compact = false }: { project: typeof p
       <div className="preview">
         {project.id === "social-unlock" ?
           <><img src="./social-unlock-preview.jpg" alt="" width="1440" height="960" decoding="async" /><div className="social-caption"><strong>{t("留一个位置，", "Make room")}<br />{t("一起见面。", "for connection.")}</strong><span>{t("社交解锁 · Prezzee 课程合作", "Social Unlock · Prezzee collaboration")}</span></div></> :
-          <img src={`./previews/${project.id}.jpg${project.id === "allianz" ? "?v=zh" : ""}`} alt="" width="1280" height="720" decoding="async" />}
+          <img src={`./previews/${project.id}.jpg${project.id === "temu" ? "?v=zh" : ""}`} alt="" width="1280" height="720" decoding="async" />}
       </div>
       <div className="project-copy">
         <p className="eyebrow">{categories[project.category][index]}</p>
@@ -125,7 +125,7 @@ function Projects({ category, language, t }: { category: Category, language: Lan
   const index = language === "zh" ? 0 : 1
   const items = category === "all" ? projects : projects.filter(project => project.category === category)
   return <>
-    <PageHead title={t("项目", "Projects")} summary={t("三个校企课程项目与一个真实门店场景。", "Three industry course projects and a prototype for a real café.")} />
+    <PageHead title={t("项目", "Projects")} summary={t("从商业模式分析、用户研究到业务流程设计。", "Selected work in business model analysis, user research and workflow design.")} />
     <nav className="category-nav" aria-label={t("项目分类", "Project categories")}>
       {(Object.keys(categories) as Category[]).map(key => <a key={key} href={key === "all" ? "#projects" : "#projects/" + key} aria-current={category === key ? "page" : undefined}>{categories[key][index]} <span>{key === "all" ? projects.length : projects.filter(project => project.category === key).length}</span></a>)}
     </nav>
