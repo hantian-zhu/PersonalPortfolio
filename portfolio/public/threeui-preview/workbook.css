@@ -1,0 +1,76 @@
+/* Portfolio content adapted to Meng To's original Sketchbook layout. */
+:root{
+  --paper:#171d1c;--ink:#eee9da;--ink-soft:#bac4bc;--ink-faint:#9eaaa0;
+  --hairline:#49534b;--earth:#c6a976;
+  --font:"Microsoft YaHei UI","PingFang SC","Noto Sans CJK SC",sans-serif;
+  --track-nav:.025em;
+  color-scheme:dark;
+}
+html{scroll-padding-top:110px}
+body{background:#171d1c}
+.wash{opacity:1;background:radial-gradient(ellipse at 50% 41%,#394440 0%,#242e2a 42%,#151a19 86%)}
+.wash:after{background:linear-gradient(180deg,transparent 35%,#171d1c 92%)}
+.top{padding-block:17px 47px;gap:11px}
+.top:before{background:linear-gradient(180deg,#141a19 0%,#19201ee0 60%,#19201e00);-webkit-mask-image:none;mask-image:none}
+.top .name{font:500 clamp(1.25rem,2.25vw,1.72rem)/1.1 var(--font);letter-spacing:.04em}
+.top nav{font-weight:400;font-size:.86rem}
+.hero{min-height:100svh;padding:108px 0 55px;align-content:start}
+.hero-kicker{margin-bottom:0;font-size:.76rem;color:#d3dbce;letter-spacing:.14em;position:relative;z-index:4}
+.hero-kicker span[lang=en]{font-family:Consolas,monospace;font-size:1em}
+.sb-wrap{gap:10px}
+.sb-stage{margin-block:-105px -84px}
+.sb-3d{max-width:min(910px,79vw)}
+.sb-arrow{color:#b7c4b7}
+.sb-arrow:hover{color:#fff2cf}
+.sb-cast.ambient{background:radial-gradient(55% 50% at 50% 58%,#0009,transparent 75%);filter:blur(28px)}
+.sb-cast.contact{background:radial-gradient(52% 44% at 50% 42%,#0009,transparent 72%)}
+.sb-cast.hair{background:radial-gradient(52% 44% at 50% 42%,#000c,transparent 72%)}
+.reader-meta{display:flex;align-items:center;justify-content:center;gap:15px 26px;flex-wrap:wrap;z-index:5;text-align:center}
+.sb-caption{font-size:.87rem;letter-spacing:.04em;color:var(--ink-soft);animation-duration:.3s}
+.reader-link{display:inline-block;border-bottom:1px solid #ac9470;padding:4px 0;color:#efd7aa;font-size:.87rem}
+.reader-link:hover{color:#fff5e1;border-color:#fff5e1}
+.sb-tools{background:#1b2320d9;border-color:#526057;z-index:5}
+.tool:hover{background:#3e4a43;color:#fff}
+.tool[aria-pressed=true]{background:#4e4637;color:#e8c98b}
+.sb-hint{color:#aab9ac;letter-spacing:.05em;font-size:.72rem}
+.hero-down{bottom:9px;color:#d3dbce}
+.rule{background:none;border-top:1px solid var(--hairline);height:0;opacity:1}
+.rule.short{opacity:1}
+.section-label{color:#ded9c5;font-size:1rem;font-weight:500;letter-spacing:.045em}
+.about{grid-template-columns:minmax(0,1fr)}
+.bio{color:var(--ink-soft);font-size:clamp(1rem,1.5vw,1.15rem);font-weight:400}
+.about-resume{margin-top:17px}
+.plate .t{font-family:var(--font);font-size:clamp(.95rem,1.8vw,1.28rem)}
+.plate .p{color:#aab9ac;letter-spacing:.02em}
+.plate:hover,.plate[aria-current=true]{background:#29352d}
+.plate[aria-current=true] .p{color:#efd7aa}
+.work-entry{border-top:1px solid var(--hairline);color:var(--ink-soft)}
+.work-entry:last-child{border-bottom:1px solid var(--hairline)}
+.work-entry summary{padding:13px 0;color:var(--ink);cursor:pointer}
+.work-entry-content{max-width:62ch;padding:0 0 16px 17px;line-height:1.85}
+.work-entry-content p{margin:0 0 8px}
+.work-role{font-size:.86rem;color:#c3af89}
+.foot{margin-inline:15px;letter-spacing:.03em;color:var(--ink-soft);font-size:.76rem}
+.source-credit{color:#afbaae;font-size:.7rem}
+.bio-link{text-decoration-color:#8e9a90}
+:focus-visible{outline:2px solid #f2d09d;outline-offset:4px}
+@media(max-height:760px) and (min-width:641px){.sb-3d{max-width:min(870px,77vw)}.hero{padding-top:99px}.sb-stage{margin-block:-94px -75px}}
+@media(max-width:640px){
+  html{scroll-padding-top:92px}
+  .top{padding-block:13px 35px;gap:9px}.top nav{font-size:.79rem;gap:15px}
+  .hero{min-height:0;padding:106px 0 46px}
+  .hero-kicker{font-size:.66rem;letter-spacing:.075em}
+  .sb-stage{margin-block:-19px -28px}
+  .sb-3d{max-width:100vw}
+  .reader-meta{gap:6px 14px}
+  .reader-link,.sb-caption{font-size:.76rem}
+  .plate{grid-template-columns:28px minmax(0,1fr) minmax(62px,auto);gap:7px}
+  .plate .p{font-size:.66rem}
+  .loupe, #loupeBtn, .tool-sep{display:none!important}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+
+.sb-stage{isolation:isolate}
+.hero-kicker{text-shadow:0 1px 5px #101412}
+
+@media(max-width:640px){.sb-wrap{width:100%;margin-inline:0}.sb-arrow{width:27px;min-height:44px}}
