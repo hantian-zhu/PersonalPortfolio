@@ -1,7 +1,7 @@
 type Copy = { t: (zh: string, en: string) => string; lang: 0 | 1 }
 
 const contactEmail = "z1838716443@163.com"
-const githubHandle = "z1838716443-jpg"
+const githubHandle = "hantian-zhu"
 
 export const education = [
   {
