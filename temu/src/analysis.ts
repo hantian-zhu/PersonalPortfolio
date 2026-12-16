@@ -17,9 +17,9 @@ export const marketplace = [
 ] as const
 
 export const scenarios = [
-  { title: 'Scale through discounts', note: 'Subsidise first purchases and concentrate on price-sensitive shoppers.', mechanism: 'Discounts can help the marketplace reach critical mass. Better demand visibility gives merchants a reason to list.', tradeoff: 'Acquisition costs can keep rising if trial fails to become repeat use.', evidence: 'Compare acquisition cost and repeat purchase by promotion cohort.' },
-  { title: 'Expand the long tail', note: 'Add niche products and improve search and recommendations.', mechanism: 'A large buyer base can make many low-volume items viable. Discovery converts assortment into customer value.', tradeoff: 'More listings can increase search effort and exposure to low-quality products.', evidence: 'Track search-to-purchase behaviour alongside refunds and complaints by category.' },
-  { title: 'Strengthen governance', note: 'Increase screening and monitoring. Keep clear reporting, removals, returns and refunds.', mechanism: 'Preventive controls reduce exposure to weak listings. Remediation contains damage when bad transactions occur.', tradeoff: 'Enforcement and service recovery add costs. Removing unsafe listings can also reduce apparent breadth.', evidence: 'Track complaints, repeat violations and resolution times together with repeat purchase.' },
+  { title: 'Scale through discounts', note: 'Subsidise first purchases and concentrate on price-sensitive shoppers.', mechanism: 'Discounts can help the marketplace reach critical mass. Better demand visibility gives merchants a reason to list.', tradeoff: 'Acquisition costs can keep rising if trial fails to become repeat use.', evidence: 'Suggest comparing acquisition cost and repeat purchase by promotion cohort.' },
+  { title: 'Expand the long tail', note: 'Add niche products and improve search and recommendations.', mechanism: 'A large buyer base can make many low-volume items viable. Discovery converts assortment into customer value.', tradeoff: 'More listings can increase search effort and exposure to low-quality products.', evidence: 'Suggest tracking search-to-purchase behaviour alongside refunds and complaints by category.' },
+  { title: 'Strengthen governance', note: 'Increase screening and monitoring. Keep clear reporting, removals, returns and refunds.', mechanism: 'Preventive controls reduce exposure to weak listings. Remediation contains damage when bad transactions occur.', tradeoff: 'Enforcement and service recovery add costs. Removing unsafe listings can also reduce apparent breadth.', evidence: 'Suggest tracking complaints, repeat violations and resolution times together with repeat purchase.' },
 ] as const
 
 export const sources = [
@@ -48,7 +48,7 @@ export const marketplaceZh = [
 ] as const
 
 export const scenariosZh = [
-  { title: "用折扣扩大规模", note: "补贴首购，重点触达对价格敏感的消费者。", mechanism: "折扣能推动平台达到一定规模，清晰的需求信号也会吸引更多商家上架。", tradeoff: "首购如果无法变成复购，获客成本可能继续走高。", evidence: "按促销批次对比获客成本与复购率。" },
-  { title: "扩充长尾品类", note: "引入更多小众商品，改善搜索和个性化推荐。", mechanism: "较大的买家群让低销量商品有机会实现盈利，推荐能把丰富的品类转化为用户价值。", tradeoff: "更多商品可能增加搜索负担和接触低质量商品的风险。", evidence: "按类目追踪搜索到成交的表现，以及退款和投诉。" },
-  { title: "加强平台治理", note: "加强准入审核与监测，理顺举报、下架、退货与退款流程。", mechanism: "事前管控减少低质量商品曝光，售后补救限制问题交易的影响。", tradeoff: "审核与售后会增加成本，下架违规商品也会影响品类广度。", evidence: "结合投诉、重复违规、处置时长与复购率评估。" },
+  { title: "用折扣扩大规模", note: "补贴首购，重点触达对价格敏感的消费者。", mechanism: "折扣能推动平台达到一定规模，清晰的需求信号也会吸引更多商家上架。", tradeoff: "首购如果无法变成复购，获客成本可能继续走高。", evidence: "建议按促销批次对比获客成本与复购率。" },
+  { title: "扩充长尾品类", note: "引入更多小众商品，改善搜索和个性化推荐。", mechanism: "较大的买家群让低销量商品有机会实现盈利，推荐能把丰富的品类转化为用户价值。", tradeoff: "更多商品可能增加搜索负担和接触低质量商品的风险。", evidence: "建议按类目追踪搜索到成交的表现，以及退款和投诉。" },
+  { title: "加强平台治理", note: "加强准入审核与监测，理顺举报、下架、退货与退款流程。", mechanism: "事前管控减少低质量商品曝光，售后补救限制问题交易的影响。", tradeoff: "审核与售后会增加成本，下架违规商品也会影响品类广度。", evidence: "建议结合投诉、重复违规、处置时长与复购率评估。" },
 ] as const

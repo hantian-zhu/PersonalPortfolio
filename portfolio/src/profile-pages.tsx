@@ -22,15 +22,15 @@ const skillTracks = [
     skills: [
       {
         title: ["业务问题界定", "Business problem framing"],
-        description: ["从模糊的需求里厘清要做的决定、业务现状和限制，再拆成可以研究的问题，明确每个判断需要哪些证据。", "Clarify the decision, operating context and constraints. Break an open-ended brief into questions and identify the evidence needed to answer them."],
+        description: ["先确认业务方要做的决定、现状和限制条件，把宽泛的问题拆成可核查的子问题，并列出每条判断需要的数据或访谈依据。", "Confirm the decision on the table, baseline, and constraints, then break a broad brief into checkable questions with the data or interview evidence each requires."],
       },
       {
         title: ["行业与市场研究", "Industry and market research"],
-        description: ["梳理市场变化、客户需求、主要参与者和销售渠道。交叉核查公开资料，比较不同企业的做法，说明变化对业务判断有什么影响。", "Map market shifts, customer needs, key players and sales channels. Cross-check public sources, compare how companies operate and explain what those differences mean for the business."],
+        description: ["梳理市场规模、客户需求、竞争者与销售渠道，交叉比对公开资料和渠道信息，对比不同企业的做法并说明差异。", "Map market size, customer needs, competitors, and sales channels, cross-checking public records and channel sources to compare how companies operate."],
       },
       {
         title: ["数据分析与口径核查", "Data analysis and quality checks"],
-        description: ["整理数据并核对统计口径，按时间、市场和渠道做比较。区分真实趋势和样本变化，标明数据缺口会影响哪些结论。", "Organise data, check definitions and compare periods, markets and channels. Separate underlying trends from changes in coverage and flag conclusions affected by gaps."],
+        description: ["整理进口、交易和运营数据，核对统计口径后按时间、市场和渠道对比，区分实际变化与样本波动，标出数据缺口的影响。", "Organise import, transaction, and operating data after checking definitions, compare across time, markets, and channels, and flag where coverage shifts or gaps affect conclusions."],
       },
     ],
   },
@@ -39,15 +39,15 @@ const skillTracks = [
     skills: [
       {
         title: ["商业模式与方案评估", "Business models and option assessment"],
-        description: ["借助精益画布和多边市场模型拆解价值主张与收入来源。比较不同方案的收益、投入和执行条件，说明推荐理由以及哪些假设需要验证。", "Use Lean Canvas and multi-sided market models to examine value propositions and revenue streams. Compare benefits, effort and delivery conditions, and identify assumptions to test before acting."],
+        description: ["用精益画布和多边市场模型拆解价值主张与参与方激励，对比不同选择的收益、成本和限制条件，写明待验证的假设。", "Use Lean Canvas and multi-sided market models to unpack value propositions and incentives, comparing options on return, cost, and constraints while noting open assumptions."],
       },
       {
         title: ["用户研究与流程设计", "User research and process design"],
-        description: ["梳理用户需求、流程堵点和各方职责，把关键规则、状态变化和例外情况转成流程图或交互原型，演示方案如何运转。", "Map user needs, process bottlenecks and responsibilities. Turn key rules, status changes and exceptions into workflow diagrams or interactive prototypes that show how a solution would work."],
+        description: ["整理访谈和用户旅程中的堵点，理清角色分工、状态流转与冲突校验规则，并用流程图或可交互原型演示规则如何运行。", "Identify pain points from interviews and journeys, define handoffs, status rules, and conflict checks, and build workflows or interactive prototypes to demonstrate the logic."],
       },
       {
         title: ["咨询报告与汇报", "Consulting reports and presentations"],
-        description: ["根据读者要做的决定组织报告，先讲结论，再说明关键证据和建议。把资料来源、假设与待验证的事项标清楚，便于团队讨论和跟进。", "Structure a report around the reader's decision. Lead with the finding, then explain the evidence and recommendation. Make sources, assumptions and open questions easy for a team to discuss and follow up."],
+        description: ["按决策逻辑组织报告，先写核心判断，再列关键证据、取舍对比和参考来源。", "Structure reports around the decision—leading with the main finding, followed by supporting evidence, trade-offs, and sources."],
       },
     ],
   },
@@ -68,12 +68,12 @@ export function AboutPage({ t, lang }: Copy) {
       <a className="quiet-link back" href="#home"><span aria-hidden="true">←</span> {t("返回首页", "Back to home")}</a>
       <h1>{t("关于我", "About me")}</h1>
       <p className="profile-intro">{t(
-        "我是朱汉天，方向是商业咨询与业务分析，在悉尼大学修读商业信息系统方向的商学硕士。我擅长从复杂的业务资料里找出真正影响决策的问题。做分析时，我会先厘清企业要做什么决定，再用行业资料、用户反馈和业务数据找出原因，比较方案的收益、投入和落地条件。",
-        "I'm Hantian Zhu. My focus is business consulting and analysis, and my Master of Commerce at the University of Sydney specialises in business information systems. My strength is finding the questions that matter to a decision. I clarify what the business needs to decide, investigate the underlying issues with market, user and operational evidence, and compare the benefits, costs and practical requirements of each option.",
+        "我本科读的是市场营销，后来在悉尼大学读商学硕士，方向是商业信息系统。现在我主要关注商业咨询。我在立信会计师事务所（BDO China）的立信德豪管理咨询有限公司担任能源与可持续发展咨询实习生时，做过海外食品进入中国市场的研究，查了进口数据和销售渠道资料，测算细分品类的市场规模。最后，我推荐的一款产品进了团队的优先索样名单。",
+        "I studied marketing as an undergraduate before starting a Master of Commerce in Business Information Systems at the University of Sydney, and I'm now focused on business consulting. During my time as an Energy & Sustainability Consulting Intern at Lixin BDO Management Consulting Co., Ltd. under BDO China (Shu Lun Pan CPAs), I worked on China market entry research for overseas food products—reviewing import records and sales channels, sizing category niches, and recommending a product that made the team's priority sampling shortlist.",
       )}</p>
       <p className="profile-intro">{t(
-        "我能把分析整理成报告和汇报材料，讲清楚推荐什么、依据是什么，以及什么变化会影响判断。遇到涉及流程和系统的业务问题，我也能把方案做成流程图或可操作的原型，让团队在实施前看清规则、验证关键环节。",
-        "I turn analysis into reports and presentations that explain what I recommend, why, and what would change my judgement. For process or system questions, I can map the workflow or build an interactive prototype so teams can see the rules and test key steps before implementation.",
+        "作品集收录了几种不同的工作做法。做 Temu 案例时，我从低价首购切入，看折扣、扩品和交易治理各自怎么左右复购与信任；做门店预约时，我把顾客申请、店员审核和同一时段的冲突处理做成了可操作的原型。",
+        "This portfolio shows a few different ways I work through business problems. For Temu, I looked at how discounts, product assortment, and marketplace governance shape whether first-time buyers return. For the venue booking project, I turned guest requests, staff reviews, and same-slot conflict checks into a working prototype.",
       )}</p>
     </header>
     <div className="shell profile-detail">
@@ -104,7 +104,7 @@ export function ContactPage({ t }: Pick<Copy, "t">) {
     <header className="shell page-head profile-head" id="page-start" tabIndex={-1}>
       <a className="quiet-link back" href="#home"><span aria-hidden="true">←</span> {t("返回首页", "Back to home")}</a>
       <h1>{t("联系我", "Contact")}</h1>
-      <p className="page-subtitle">{t("欢迎交流数字化咨询、商业信息系统及相关岗位机会。", "I'm open to conversations about digital consulting, business information systems and related roles.")}</p>
+      <p className="page-subtitle">{t("欢迎联系交流商业咨询、数字化咨询与商业分析相关岗位。", "Happy to connect about roles in business consulting, digital consulting, and business analysis.")}</p>
     </header>
     <section className="shell profile-detail" aria-labelledby="contact-methods">
       <h2 id="contact-methods">{t("联系方式", "Get in touch")}</h2>

@@ -30,21 +30,21 @@ function App() {
     <main id="main">
       <section className="hero">
         <div className="shell study-overview">
-          <p className="overline">{t("商业模式分析 · Temu", "Business model analysis · Temu")}</p>
-          <h1>{t("Temu 如何把低价获客", "After the first order,")}<br /><em>{t("转化为长期复购？", "what brings shoppers back?")}</em></h1>
+          <p className="overline">{t("独立商业分析 · Temu", "Independent business analysis · Temu")}</p>
+          <h1>{t("平台增长与复购分析", "Platform Growth and Repeat Buying")}<br /><em>{t("交易治理的策略取舍", "Strategic Trade-offs in Marketplace Governance")}</em></h1>
           <div className="study-abstract">
-            <p className="lead">{t("低价与丰富的商品选择能吸引首购。平台能否持续增长，还取决于交易是否可靠、用户是否愿意再次购买。", "Low prices and broad assortment can win the first order. Growth depends on reliable transactions and shoppers returning.")}</p>
+            <p className="lead">{t("补贴和低价很容易带来首次尝试。规模扩大后，用户是否愿意再买一次，取决于交易是否可靠、履约与售后能不能建立信任。", "Promotions and low prices can win a first order. At scale, repeat buying depends on reliable fulfilment, product quality, and trust.")}</p>
             <a className="cta" href="#canvas">{t("阅读商业模型", "Explore the model")} <span aria-hidden="true">↓</span></a>
           </div>
           <dl className="study-questions">
-            <div><dt><a href="#canvas">{t("低价获客 ↘", "Acquisition ↘")}</a></dt><dd>{t("低价如何推动首次下单？", "How do low prices encourage the first purchase?")}</dd></div>
-            <div><dt><a href="#marketplace">{t("规模与复购 ↘", "Scale and repeat buying ↘")}</a></dt><dd>{t("消费者与商家如何互相带动？", "How do buyers and sellers attract each other?")}</dd></div>
-            <div><dt><a href="#governance">{t("信任与治理 ↘", "Trust and governance ↘")}</a></dt><dd>{t("规模扩大后，如何维护交易质量？", "How can a growing marketplace maintain transaction quality?")}</dd></div>
+            <div><dt><a href="#canvas">{t("问题 · 首购拉新 ↘", "Problem · First-order trial ↘")}</a></dt><dd>{t("低价与宽广选品驱动首单试水，但未自动转化为稳定留存。", "Discounts and breadth drive initial orders without guaranteeing repeat use.")}</dd></div>
+            <div><dt><a href="#marketplace">{t("方案 · 多边联动 ↘", "Approach · Marketplace flywheel ↘")}</a></dt><dd>{t("用精益画布与多边市场模型拆解买家、商家与平台的相互强化逻辑。", "Lean Canvas and two-sided logic map buyer, merchant, and platform links.")}</dd></div>
+            <div><dt><a href="#governance">{t("结果 · 治理与取舍 ↘", "Result · Governance trade-offs ↘")}</a></dt><dd>{t("对比折扣、扩品与治理三类策略取舍，提出可跟踪的复购与投诉指标。", "Compares discount, assortment, and governance choices with signals to track.")}</dd></div>
           </dl>
         </div>
       </section>
       <section id="canvas" className="shell section" aria-labelledby="canvas-heading">
-        <div className="intro"><h2 id="canvas-heading">{t("精益画布", "Lean Canvas")}</h2><p>{t("展开各个模块，查看它在商业模式中的作用与假设。", "Open each part of the model to see what it contributes and where its assumptions may break.")}</p></div>
+        <div className="intro"><h2 id="canvas-heading">{t("问题与结构 · 用精益画布拆解商业模式", "Problem & structure · Mapping the model with a Lean Canvas")}</h2><p>{t("点开九个模块，查看 Temu 获客与撮合交易的运作方式，以及规模扩大后的主要承压假设。", "Open each block to inspect how acquisition and matching work—and which assumptions face pressure at scale.")}</p></div>
         <div className="grid gap-3 md:grid-cols-3 items-start">
           {model.map(([title, explanation, tension]) => <details key={title} className="card">
             <summary>{title}</summary>
@@ -54,7 +54,7 @@ function App() {
       </section>
       <section id="marketplace" className="section dark" aria-labelledby="marketplace-heading">
         <div className="shell">
-          <div className="intro"><h2 id="marketplace-heading">{t("多边市场如何增长", "How the marketplace grows")}</h2><p>{t("切换消费者、平台与商家，查看各自在交易中的作用，以及如何影响其他参与者。", "Follow the exchange from buyers to the platform to merchants. Select a participant for its role and the effect on the other side.")}</p></div>
+          <div className="intro"><h2 id="marketplace-heading">{t("方案视角 · 多边市场里的三方联动", "Approach lens · How the multi-sided market works")}</h2><p>{t("切换买家、平台与商家，查看三方在交易中的职责分工及相互传导机制。", "Switch between buyers, marketplace, and merchants to inspect each role and cross-side feedback loops.")}</p></div>
           <div className="choices" role="group" aria-label={t("市场参与者", "Marketplace participants")}>
             {participants.map((item, index) => <button key={item.title} aria-pressed={lens === index} onClick={() => setLens(index)}>{item.title}</button>)}
           </div>
@@ -65,24 +65,24 @@ function App() {
         </div>
       </section>
       <section id="governance" className="shell section" aria-labelledby="governance-heading">
-        <div className="intro"><h2 id="governance-heading">{t("增长与平台治理", "Growth and governance")}</h2><p>{t("比较三种策略，了解每种策略的作用、取舍和衡量方式。", "Compare three strategic choices. The scenarios apply the report’s framework qualitatively.")}</p></div>
+        <div className="intro"><h2 id="governance-heading">{t("方案取舍 · 折扣、扩品与治理策略对比", "Approach trade-offs · Discounts, assortment, and governance")}</h2><p>{t("切换三种策略情景，对比各自的运作机制、潜在成本，以及后续建议跟踪的检验指标。", "Compare three strategic choices—their mechanisms, trade-offs, and suggested metrics to track.")}</p></div>
         <div className="choices" role="group" aria-label={t("策略情景", "Strategy scenarios")}>
           {strategies.map((item, index) => <button key={item.title} aria-pressed={scenario === index} onClick={() => setScenario(index)}>{item.title}</button>)}
         </div>
         <article className="result risk" aria-live="polite">
           <div><h3>{selected.title}</h3><p>{selected.note}</p><p>{selected.mechanism}</p></div>
-          <div><h4>{t("取舍", "Trade-off")}</h4><p>{selected.tradeoff}</p><h4>{t("衡量指标", "What to measure")}</h4><p>{selected.evidence}</p></div>
+          <div><h4>{t("取舍", "Trade-off")}</h4><p>{selected.tradeoff}</p><h4>{t("建议跟踪指标", "Suggested metrics to track")}</h4><p>{selected.evidence}</p></div>
         </article>
       </section>
       <section className="shell section conclusion">
-        <h2>{t("什么能让增长持续？", "What makes growth durable?")}</h2>
-        <p>{t("报告认为，低价与丰富的商品能不断吸引新客。持续的竞争优势还依赖可靠的交易、复购，以及规模扩大后对商品和商家的治理能力。", "The report finds that affordability and assortment can keep attracting new shoppers. Sustained advantage depends on dependable transactions, repeat purchases and the ability to govern listings and sellers as the marketplace expands.")}</p>
+        <h2>{t("结果 · 基于公开资料的策略比较与验证指标", "Result · Strategy comparison and validation signals from public sources")}</h2>
+        <p>{t("综合精益画布与多边市场分析，低价与广泛选品能持续带来首次下单；但要把首购真正变成复购，关键在于交易可靠性以及规模扩大后对商品和商家的治理投入。文中提到的指标均用于说明后续可验证的观察方向，报告未使用内部留存或单位经济数据。", "Low prices and broad assortment can keep drawing first-time buyers. Turning trial orders into repeat purchases depends on dependable transactions and sustained investment in seller and listing governance. All metrics listed here are proposed validation signals—no internal Temu cohort or unit-economics data is used.")}</p>
         <details className="card"><summary>{t("报告参考资料", "Selected report references")}</summary>
           <ul>{sources.map(([name, url]) => <li key={url}><a href={url}>{name}</a></li>)}</ul>
         </details>
       </section>
     </main>
-    <footer className="shell py-6">{t("朱汉天 · 独立课程分析 · 2026 年 4 月报告", "Hantian Zhu · Independent student analysis · April 2026 report")}</footer>
+    <footer className="shell py-6">{t("朱汉天 · 独立商业分析 · 2026 年 4 月报告", "Hantian Zhu · Independent business analysis · April 2026 report")}</footer>
   </>
 }
 

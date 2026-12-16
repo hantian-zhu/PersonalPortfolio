@@ -39,7 +39,7 @@ export function ExhibitArt({ id, language, eager }: Props) {
   if (id === "temu") return <div className="exhibit-art art-temu" data-cover={id}>
     <div className="art-mast"><strong>TEMU</strong><span>{t("独立研究 · 2026", "Independent research · 2026")}</span></div>
     <div className="report-art">
-      <p className="report-title">{t("低价之后，", "After the first order,")}<br /><em>{t("为什么再买？", "why buy again?")}</em></p>
+      <p className="report-title">{t("低价之后，", "After the first order,")}<br /><em>{t("复购依赖交易信任", "repeat buying relies on trust")}</em></p>
       <ol className="report-route" aria-label={t("分析框架", "Analysis framework")}>
         <li><span>{t("首购", "Acquisition")}</span><small>{t("低价与折扣", "Price and discounts")}</small></li>
         <li><span>{t("交易", "Transaction")}</span><small>{t("交付与售后", "Delivery and support")}</small></li>
