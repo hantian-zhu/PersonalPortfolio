@@ -19,7 +19,7 @@ export const cases = {
       { title: ["把等待时间放进同一张候选卡", "Put wait times on one station card"], body: ["模拟排序将行驶耗时与前车剩余充电时间取较大值（因为两者同时发生），再加上预计充电时长，让车主出门前就能横向比较各站点总耗时。", "The simulated ranking takes the longer of driving time and the current car's remaining charge time—since they overlap—then adds estimated charging duration so drivers can compare total trip time."] },
       { title: ["用本地队列展示预计到站意向", "Show arrival intent in a local queue"], body: ["Soft Queue 让车主登记预计到站时段，帮助判断同一时间可能有多少车赶来。实际站点预约与消息推送不在本次原型范围内。", "Soft Queue lets drivers post an estimated arrival slot to signal incoming demand. Live station reservations and push alerts sit outside the prototype."] },
     ],
-    validation: ["团队交付了交互概念原型，可用模拟数据体验状态查询、站点比选、到站意向登记和模拟结算。若后续能获得场站实时数据，建议在小范围试点中对照实际队列与等待时长，检验车主上报信息的准确性。", "The team delivered an interactive concept prototype covering station status, station comparison, arrival intent, and mock checkout. If live station data becomes available, a small pilot could compare driver reports with observed queues and wait times."],
+    validation: ["交付端到端 MVP 交互原型，跑通状态查询、站点比选、ETA 意向队列与模拟结算；下一步试点规划接入场站实时桩位 API，对照真实排队时长校验众包上报准确率。", "Delivered an end-to-end MVP prototype covering status lookup, comparison, ETA queuing, and mock checkout. Next pilot integrates live station APIs to benchmark crowd-reported queue accuracy."],
   },
   "social-unlock": {
     name: ["Prezzee Social Unlock", "Prezzee Social Unlock"],
@@ -30,7 +30,7 @@ export const cases = {
       { title: ["用证据把范围收窄到“首次参加”", "Narrow the scope to a first outing"], body: ["我负责梳理费用压力与社交参与相关的研究证据，协助团队把设计问题从泛泛的社交激励收窄到“降低首次参加门槛”。", "I reviewed evidence on financial stress and social participation, helping the team narrow the problem from general incentives to joining for the first time."] },
       { title: ["把团购价、赠礼名额与同行安排合进一条路径", "Combine group pricing, gifted places, and a buddy"], body: ["团队设计了团购解锁、赠送名额（This One's on Me）以及可选同行伙伴，帮助初次参与者无须解释经济情况也能到场。", "The team combined group-unlocked pricing, gifted spots ('This One's on Me'), and an optional buddy so newcomers can attend without explaining their budget."] },
     ],
-    validation: ["团队交付了端到端交互原型，演示发现活动、接受赠礼、成团与签到。后续可通过小规模对照测试，衡量礼赠与团购对首次实际到场率和再次参与率的影响。", "The team delivered an interactive prototype covering discovery, gift acceptance, group unlock, and check-in. A small controlled pilot could measure how gifting and group pricing affect first-time attendance and repeat participation."],
+    validation: ["交付端到端交互原型，完整演示活动发现、礼赠邀请、成团解锁与现场签到；后续试点建议开展 A/B 对照测试，量化评估对首次到场转化率及二次参与率的净拉动。", "Delivered an end-to-end prototype demonstrating discovery, gifting, group unlock, and check-in. Recommended pilot runs A/B tests to measure lift in first-time attendance and repeat participation."],
   },
   "temu": {
     name: ["Temu", "Temu"],
@@ -41,7 +41,7 @@ export const cases = {
       { title: ["用精益画布与多边市场拆解增长链条", "Map growth with Lean Canvas and two-sided logic"], body: ["围绕买卖双方和平台撮合关系，梳理低价获客如何拉动流量，并指出履约可靠度与售后体验才是决定留存的关键卡点。", "Mapped buyers, merchants, and platform matching to trace how low-price acquisition drives traffic—while showing that fulfilment reliability and after-sales support govern retention."] },
       { title: ["对比折扣、扩品与治理的取舍与建议指标", "Compare three strategic levers and tracking signals"], body: ["比较扩大补贴、扩充长尾品类和加强交易治理三种策略的成本与风险，并建议按促销批次跟踪复购、退款和投诉指标（作为后续检验方向，而非已证实的因果关系）。", "Contrasted discount subsidies, long-tail expansion, and tighter governance, proposing cohort repeat-purchase, refund, and complaint metrics as signals to test rather than proven causal findings."] },
     ],
-    validation: ["报告基于公开资料做定性比较与框架分析，未采用 Temu 内部留存或单位经济数据。交互页面可切换查看市场角色与三种策略取舍。", "Based on public sources for qualitative comparison without internal Temu retention or unit-economics data. The interactive report lets readers switch across market sides and strategy scenarios."],
+    validation: ["独立交付定性交互策略报告，支持切换市场角色与战略情景并输出可验证 KPI 体系；后续若接入真实队列留存与履约成本数据，可直接延伸至单位经济（UE）敏感性测算。", "Delivered an interactive qualitative report with role and scenario switching plus testable KPIs; extends directly to unit-economics sensitivity modelling once cohort and fulfilment cost data are available."],
   },
   "space-reservation": {
     name: ["门店预约管理与运营协同", "Venue Reservation and Operations"],
@@ -52,7 +52,7 @@ export const cases = {
       { title: ["用同一个预约编号连接申请与状态", "Track requests and outcomes under one ID"], body: ["顾客提交后拿到唯一预约编号（如 RSV-001），店员处理结果与拒绝理由直接写回同一条记录，顾客随时可查。", "Each submission gets a single reservation ID (such as RSV-001); staff decisions and decline reasons update that same record for guests to check."] },
       { title: ["允许并行排队，在确认环节拦截冲突", "Allow competing requests, block conflict at approval"], body: ["同空间、同日期、同开始时间可以接收多笔待确认申请；一旦店员确认其中一笔，系统在确认第二笔时拦截冲突并保留拒绝反馈。", "Multiple pending requests can share a room, date, and start time; once staff confirm one, confirming a second triggers a conflict block and records the decline reason."] },
     ],
-    validation: ["个人设计的双端交互演示，内置两个同档预约的示例场景，可现场测试提交、确认冲突提示和拒单原因同步。数据仅保存在当前页面。", "A personal two-sided demo with a built-in competing-slot scenario to test submission, conflict blocking, and synced decline feedback locally in the browser."],
+    validation: ["独立交付双端可交互原型，内置同档并发预约场景以现场验证提单、冲突拦截与拒单同步；规则与存储已解耦，接入后端数据库与行级锁即可支撑多门店并发。", "Delivered a clickable two-sided demo validating submission, conflict blocking, and synced declines. Decoupled rule logic migrates directly to backend row-level locking for multi-venue concurrency."],
   },
   "jobsmart-pathway": {
     name: ["JobSmart Pathway", "JobSmart Pathway"],

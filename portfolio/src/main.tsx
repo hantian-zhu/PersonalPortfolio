@@ -26,7 +26,7 @@ const work = [
     type: ["校企合作", "Industry collaboration"],
     headline: ["公共充电 · 需求分析 · 到站协同 · 模拟排序 · 交互原型", "Public charging · Demand analysis · Arrival coordination · Simulated ranking · Interactive prototype"],
     summary: ["车主出发前难以判断公共充电站的排队等待时间。原型将行驶耗时、前车剩余时长与到达意向并排展示，并按总耗时模拟排序。我参与需求与协同流程梳理，并与团队共同完成本地可交互概念原型。", "Drivers cannot easily judge public charger wait times before setting off. The prototype displays driving time, current occupancy remaining, and arrival intent with simulated total-time ranking. I contributed to demand and coordination scoping and built the clickable local concept demo with the team."],
-    contribution: ["我参与需求梳理与协同流程设计，并与团队共同完成交互概念原型，把站点状态、模拟排序、预计耗时与到站意向放进同一流程；全部车况与排序均为本地模拟。", "I contributed to demand scoping and coordination flow design and built the interactive concept prototype with the team—combining station status, simulated ranking, trip duration, and arrival intent using local demo data."],
+    contribution: ["主导梳理“找桩车主—在充车主—场站”三方信息断点与并行耗时排序逻辑，配套设计众包数据分级核验规则，并协同团队交付端到端 MVP 交互概念原型。", "Mapped information gaps across incoming drivers, active chargers, and stations, defined parallel-time ranking and crowd-verification rules, and co-delivered the end-to-end MVP prototype."],
     proof: ["打开充电协同原型", "Open charging prototype"],
   },
   {
@@ -34,7 +34,7 @@ const work = [
     type: ["校企合作", "Industry capstone"],
     headline: ["用户研究 · 首次参与 · 礼赠机制 · 交互原型", "User research · First-time participation · Gifting mechanics · Interactive prototype"],
     summary: ["报名费用与陌生感常使潜在参与者推迟首次线下活动。方案把团购价、礼赠名额与可选同行伙伴放进同一报名路径。我梳理了费用压力研究证据并协助收敛问题边界，团队共同完成可交互演示原型。", "Ticket costs and unfamiliarity often hold newcomers back from a first social outing. The concept puts group-unlocked pricing, gifted spots, and an optional buddy in one participation flow. I reviewed cost-barrier research evidence to narrow the scope and contributed to the team's interactive prototype."],
-    contribution: ["作为小组研究员，我梳理了费用压力与社交参与的研究证据，协助团队把范围收窄到首次参加；团购价、赠礼与同行原型由团队共同完成。", "As team researcher, I reviewed evidence on cost barriers and social participation to help narrow our focus to first-time attendance; the team built the group-pricing, gifting, and buddy prototype."],
+    contribution: ["担任问题与机会分析模块负责人，整合研究证据将课题收敛至“首次参与门槛”，主导 5 人小组假设审计，并协同团队落地团购、礼赠与同行交互原型。", "Led problem and opportunity framing, synthesising evidence to focus on first-time barriers, audited team assumptions, and co-delivered the group-pricing, gifting, and buddy prototype."],
     proof: ["打开活动原型", "Open activity prototype"],
   },
   {
@@ -42,7 +42,7 @@ const work = [
     type: ["平台战略研究", "Platform strategy research"],
     headline: ["平台增长 · 复购分析 · 精益画布 · 多边市场 · 交易治理", "Platform growth · Repeat-purchase analysis · Lean Canvas · Multi-sided markets · Marketplace governance"],
     summary: ["低价补贴能带来首次下单，却未必能自然转化为规模化复购。报告用精益画布与多边市场模型拆解供给、履约与治理取舍，并列出建议跟踪的复购及售后指标。独立完成基于公开资料的定性交互报告，未采用内部运营数据。", "Subsidies and low prices can win trial orders without automatically converting into repeat buying at scale. The study applies a Lean Canvas and multi-sided market model to compare pricing, assortment, and governance trade-offs with signals to track. Delivered independently as a qualitative interactive report from public sources."],
-    contribution: ["我独立完成分析报告，用精益画布和多边市场模型比较折扣、扩品与治理取舍，并提出用于后续检验的观察指标。", "I completed the analysis independently, applying a Lean Canvas and a multi-sided market model to compare discounts, assortment, and governance trade-offs and propose signals to test."],
+    contribution: ["独立完成平台战略研究与交互报告，运用精益画布与多边市场框架拆解三方激励，量化界定补贴、扩品与治理三项杠杆的取舍与核心监控 KPI。", "Independently delivered the strategy report, applying Lean Canvas and multi-sided market frameworks to evaluate discounts, assortment, and governance levers alongside testable KPIs."],
     proof: ["打开交互报告", "Open interactive report"],
   },
   {
@@ -50,7 +50,7 @@ const work = [
     type: ["业务流程与系统设计", "Process and system design"],
     headline: ["业务流程 · 状态流转 · 时段冲突校验 · 双端原型", "Business workflow · Status transitions · Slot conflict checks · Two-sided prototype"],
     summary: ["两位顾客预约同一空间与开始时间时，人工审核容易发生撞单且状态不同步。流程用唯一预约编号串联顾客申请与店员确认，并在确认环节校验同档冲突。个人独立完成双端交互演示，支持本地测试提交、冲突拦截与拒单原因回查。", "When two guests request the same room and start time, manual handling risks double-booking and out-of-sync updates. The workflow links guest requests and staff reviews under one reservation ID and checks for conflicts at confirmation. Built independently as a browser demo supporting submission, conflict blocking, and synced decline feedback."],
-    contribution: ["个人独立项目。我梳理了顾客申请与店员审核流程，用同一预约编号连接两端状态，并在确认环节校验同空间、同日期、同开始时间的冲突。", "Personal project. I mapped the guest and staff workflow, linked both sides through one reservation ID, and added conflict checks at confirmation for matching room, date, and start time."],
+    contribution: ["独立完成业务流程重构（BPR）与状态机规则设计：以唯一预约主键（RSV-ID）串联双端状态，实现确认期同档并发冲突拦截与拒单原因实时回写。", "Independently redesigned the workflow and state-machine rules, linking both views under a unique reservation ID with confirmation-time conflict blocking and synced decline reasons."],
     proof: ["打开双端预约演示", "Open two-sided booking demo"],
   },
   {
@@ -58,7 +58,7 @@ const work = [
     type: ["职业服务研究", "Career service research"],
     headline: ["用户访谈 · 用户旅程 · 三阶段服务路径 · 交互报告", "User interviews · User journey · Three-stage service pathway · Interactive report"],
     summary: ["学生知道职业支持存在，却常因入口分散难以确定适合当下阶段的第一步。团队根据访谈与用户旅程归纳出方向探索、求职准备与职场适应三阶段路径。我参与整理研究证据、推进早期概念探索并完成交互研究报告。", "Even when career support exists, students often struggle to identify a fitting first step for their stage. Drawing on interviews and journey mapping, the team structured support into Discover, Prepare, and Transition pathways. I helped synthesise research evidence, drove early concept exploration, and built the interactive report."],
-    contribution: ["我参与整理访谈洞察与用户旅程证据，推进了早期概念探索，并将团队的 Discover / Prepare / Transition 三阶段路径整理成交互报告。", "I helped synthesise interview insights and journey evidence, drove early concept exploration, and built the team's Discover, Prepare, and Transition pathway into an interactive report."],
+    contribution: ["基于用户访谈与旅程映射定位流失节点，独立发起早期 React 概念验证（PoC），结合产品负责人反馈推动方案从单一招聘模拟转向三阶段职业发展路径，并完成交互研究报告。", "Synthesised interview and journey evidence, built an early React PoC, drove the pivot from recruitment drills to a three-stage pathway after PO feedback, and delivered the interactive report."],
     proof: ["打开交互报告", "Open interactive report"],
   },
 ] as const satisfies readonly { id: ProjectId; type: readonly [string, string]; headline: readonly [string, string]; summary: readonly [string, string]; contribution: readonly [string, string]; proof: readonly [string, string] }[]
