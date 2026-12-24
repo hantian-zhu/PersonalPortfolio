@@ -358,3 +358,79 @@ h1, h2, h3 { line-height: 1.22; font-weight: 600; overflow-wrap: break-word; }
   .language { min-width: 28px; padding: 0 4px; }
   .topbar-actions { gap: 4px; }
 }
+
+
+/* Three-part case layouts */
+.case-stage {
+  padding-top: clamp(2.4rem, 4.5vw, 3.8rem);
+  padding-bottom: clamp(2.4rem, 4.5vw, 3.8rem);
+}
+.case-page .case-stage .eyebrow {
+  letter-spacing: 0.14em;
+  font-weight: 600;
+  opacity: 0.85;
+  margin-bottom: 0.65rem;
+}
+.case-stage .case-section-head {
+  display: block;
+  margin-bottom: 1.8rem;
+}
+.case-stage .case-section-head h2 {
+  margin-top: 0.2rem;
+  max-width: 34ch;
+}
+.responsibility.case-stage {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+}
+.case-result-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17.5rem), 1fr));
+  gap: 1.5rem 2.2rem;
+  margin-top: 1.2rem;
+}
+.responsibility .case-result-grid p + p { margin-top: 0; }
+.case-result-grid p {
+  padding-inline-start: 1.1rem;
+  border-left: 2px solid color-mix(in srgb, currentColor 22%, transparent);
+  line-height: 1.72;
+}
+.report-matrix.case-stage table {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+  margin-top: 1.2rem;
+}
+.report-matrix.case-stage th,
+.report-matrix.case-stage td {
+  padding: 1rem 1.1rem;
+  vertical-align: top;
+  line-height: 1.65;
+}
+.zeekr-exhibits figcaption p,
+.participation-path p,
+.social-screens p {
+  line-height: 1.7;
+}
+
+@media (max-width: 620px) {
+  .report-matrix.case-stage thead {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .report-matrix.case-stage :is(table, tbody, tr, th, td) {
+    display: block;
+    inline-size: 100%;
+  }
+  .report-matrix.case-stage tbody th { background: var(--surface); }
+  .report-matrix.case-stage td::before {
+    content: attr(data-label);
+    display: block;
+    color: var(--ink);
+    font-weight: 600;
+    margin-block-end: 0.25rem;
+  }
+}
