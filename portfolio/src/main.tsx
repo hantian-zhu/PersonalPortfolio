@@ -25,7 +25,7 @@ const work = [
     id: "zeekr-flow",
     type: ["校企合作", "Industry collaboration"],
     headline: ["公共充电 · 需求分析 · 到站协同 · 模拟排序 · 交互原型", "Public charging · Demand analysis · Arrival coordination · Simulated ranking · Interactive prototype"],
-    summary: ["车主出发前难以判断公共充电站的排队等待时间。原型将行驶耗时、前车剩余时长与到达意向并排展示，并按总耗时模拟排序。我参与需求与协同流程梳理，并与团队共同完成本地可交互概念原型。", "Drivers cannot easily judge public charger wait times before setting off. The prototype displays driving time, current occupancy remaining, and arrival intent with simulated total-time ranking. I contributed to demand and coordination scoping and built the clickable local concept demo with the team."],
+    summary: ["针对公共充电排队盲区与桩位信息滞后，原型整合行驶耗时、前车剩余时长与到站意向，按并行去重总耗时排序。主导三方信息断点梳理与众包数据治理规则设计，协同团队交付 MVP 交互原型。", "Addresses public charger queue blindness by unifying drive time, occupant remaining charge, and ETA intent under deduplicated total-time ranking. Mapped three-party information gaps and crowd-data governance rules, co-delivering the MVP interactive prototype."],
     contribution: ["主导梳理“找桩车主—在充车主—场站”三方信息断点与并行耗时排序逻辑，配套设计众包数据分级核验规则，并协同团队交付端到端 MVP 交互概念原型。", "Mapped information gaps across incoming drivers, active chargers, and stations, defined parallel-time ranking and crowd-verification rules, and co-delivered the end-to-end MVP prototype."],
     proof: ["打开充电协同原型", "Open charging prototype"],
   },
@@ -33,7 +33,7 @@ const work = [
     id: "social-unlock",
     type: ["校企合作", "Industry capstone"],
     headline: ["用户研究 · 首次参与 · 礼赠机制 · 交互原型", "User research · First-time participation · Gifting mechanics · Interactive prototype"],
-    summary: ["报名费用与陌生感常使潜在参与者推迟首次线下活动。方案把团购价、礼赠名额与可选同行伙伴放进同一报名路径。我梳理了费用压力研究证据并协助收敛问题边界，团队共同完成可交互演示原型。", "Ticket costs and unfamiliarity often hold newcomers back from a first social outing. The concept puts group-unlocked pricing, gifted spots, and an optional buddy in one participation flow. I reviewed cost-barrier research evidence to narrow the scope and contributed to the team's interactive prototype."],
+    summary: ["针对高价门槛与陌生感导致的首次参与流失，将团购解锁、礼赠名额与同行伙伴整合进同一转化路径。担任问题与机会分析负责人，主导小组假设审计并协同团队交付端到端交互原型。", "Tackles price and social friction blocking first-time attendance by uniting group pricing, gifted spots, and optional buddy support in one conversion path. Led problem framing and assumption auditing, co-delivering the end-to-end interactive prototype."],
     contribution: ["担任问题与机会分析模块负责人，整合研究证据将课题收敛至“首次参与门槛”，主导 5 人小组假设审计，并协同团队落地团购、礼赠与同行交互原型。", "Led problem and opportunity framing, synthesising evidence to focus on first-time barriers, audited team assumptions, and co-delivered the group-pricing, gifting, and buddy prototype."],
     proof: ["打开活动原型", "Open activity prototype"],
   },
@@ -41,7 +41,7 @@ const work = [
     id: "temu",
     type: ["平台战略研究", "Platform strategy research"],
     headline: ["平台增长 · 复购分析 · 精益画布 · 多边市场 · 交易治理", "Platform growth · Repeat-purchase analysis · Lean Canvas · Multi-sided markets · Marketplace governance"],
-    summary: ["低价补贴能带来首次下单，却未必能自然转化为规模化复购。报告用精益画布与多边市场模型拆解供给、履约与治理取舍，并列出建议跟踪的复购及售后指标。独立完成基于公开资料的定性交互报告，未采用内部运营数据。", "Subsidies and low prices can win trial orders without automatically converting into repeat buying at scale. The study applies a Lean Canvas and multi-sided market model to compare pricing, assortment, and governance trade-offs with signals to track. Delivered independently as a qualitative interactive report from public sources."],
+    summary: ["低价补贴能拉动首单转化，却未必能沉淀规模化复购。报告结合精益画布与多边市场模型，系统评估折扣、扩品与交易治理三项战略杠杆并构建可验证 KPI 体系，独立交付交互式战略报告。", "Subsidies drive trial orders without guaranteeing repeat buying at scale. Combines Lean Canvas and multi-sided market frameworks to evaluate discount, assortment, and governance trade-offs with testable KPIs, delivered independently as an interactive strategy report."],
     contribution: ["独立完成平台战略研究与交互报告，运用精益画布与多边市场框架拆解三方激励，量化界定补贴、扩品与治理三项杠杆的取舍与核心监控 KPI。", "Independently delivered the strategy report, applying Lean Canvas and multi-sided market frameworks to evaluate discounts, assortment, and governance levers alongside testable KPIs."],
     proof: ["打开交互报告", "Open interactive report"],
   },
@@ -49,7 +49,7 @@ const work = [
     id: "space-reservation",
     type: ["业务流程与系统设计", "Process and system design"],
     headline: ["业务流程 · 状态流转 · 时段冲突校验 · 双端原型", "Business workflow · Status transitions · Slot conflict checks · Two-sided prototype"],
-    summary: ["两位顾客预约同一空间与开始时间时，人工审核容易发生撞单且状态不同步。流程用唯一预约编号串联顾客申请与店员确认，并在确认环节校验同档冲突。个人独立完成双端交互演示，支持本地测试提交、冲突拦截与拒单原因回查。", "When two guests request the same room and start time, manual handling risks double-booking and out-of-sync updates. The workflow links guest requests and staff reviews under one reservation ID and checks for conflicts at confirmation. Built independently as a browser demo supporting submission, conflict blocking, and synced decline feedback."],
+    summary: ["针对同档并发预约撞单与双端状态错位，以唯一预约主键（RSV-ID）串联顾客提单与门店审批，并在确认期执行冲突拦截。独立完成业务流程重构（BPR）与双端可交互原型演示。", "Prevents concurrent slot double-booking and out-of-sync views by linking guest requests and staff approvals under one reservation ID with confirmation-time conflict blocking. Independently delivered the workflow redesign (BPR) and clickable two-sided demo."],
     contribution: ["独立完成业务流程重构（BPR）与状态机规则设计：以唯一预约主键（RSV-ID）串联双端状态，实现确认期同档并发冲突拦截与拒单原因实时回写。", "Independently redesigned the workflow and state-machine rules, linking both views under a unique reservation ID with confirmation-time conflict blocking and synced decline reasons."],
     proof: ["打开双端预约演示", "Open two-sided booking demo"],
   },
@@ -57,7 +57,7 @@ const work = [
     id: "jobsmart-pathway",
     type: ["职业服务研究", "Career service research"],
     headline: ["用户访谈 · 用户旅程 · 三阶段服务路径 · 交互报告", "User interviews · User journey · Three-stage service pathway · Interactive report"],
-    summary: ["学生知道职业支持存在，却常因入口分散难以确定适合当下阶段的第一步。团队根据访谈与用户旅程归纳出方向探索、求职准备与职场适应三阶段路径。我参与整理研究证据、推进早期概念探索并完成交互研究报告。", "Even when career support exists, students often struggle to identify a fitting first step for their stage. Drawing on interviews and journey mapping, the team structured support into Discover, Prepare, and Transition pathways. I helped synthesise research evidence, drove early concept exploration, and built the interactive report."],
+    summary: ["针对高校职业服务入口分散与阶段匹配断层，基于用户访谈与旅程映射重构“方向探索—求职准备—职场适应”三阶段路径。独立发起早期 React PoC 并推动产品定位转型，交付交互研究报告。", "Resolves fragmented university career services through user interviews and journey mapping, restructuring support into Discover, Prepare, and Transition stages. Built an early React PoC, drove the pivot from recruitment drills, and delivered the interactive report."],
     contribution: ["基于用户访谈与旅程映射定位流失节点，独立发起早期 React 概念验证（PoC），结合产品负责人反馈推动方案从单一招聘模拟转向三阶段职业发展路径，并完成交互研究报告。", "Synthesised interview and journey evidence, built an early React PoC, drove the pivot from recruitment drills to a three-stage pathway after PO feedback, and delivered the interactive report."],
     proof: ["打开交互报告", "Open interactive report"],
   },
@@ -108,7 +108,7 @@ function ProjectList({ t, lang }: Info) {
   return <section className="shell project-section" id="projects" tabIndex={-1} aria-labelledby="work-title">
     <div className="section-heading">
       <h2 id="work-title">{t("作品一览", "Selected work")}</h2>
-      <p>{t("商业咨询、平台分析与业务流程设计", "Business consulting, platform analysis & workflow design")}</p>
+      <p>{t("商业咨询、商业分析（BA）与业务流程设计", "Business consulting, business analysis (BA) & workflow design")}</p>
     </div>
     <div className="project-list">
       {work.map(project => {
@@ -146,7 +146,7 @@ function Home({ t, lang }: Info) {
       <HeroBackground t={t} />
       <div className="shell hero">
         <div className="hero-main">
-          <p className="identity">{t("商业咨询 · 个人作品集", "Business Consulting · Portfolio")}</p>
+          <p className="identity">{t("商业咨询 & 商业分析（BA）· 个人作品集", "Business Consulting & Analysis (BA) · Portfolio")}</p>
           <h1>{t("朱汉天", "Hantian Zhu")}</h1>
           {lang === 0 && <p className="hero-english" lang="en">Hantian Zhu</p>}
         </div>
@@ -197,10 +197,10 @@ function Resume({ t, lang }: Info) {
     <header className="shell page-head" id="page-start" tabIndex={-1}>
       <a className="quiet-link back" href="#home">← {t("返回首页", "Back to home")}</a>
       <h1>{t("个人履历", "Résumé")}</h1>
-      <p className="page-subtitle">{t("朱汉天 · 商业咨询求职方向", "Hantian Zhu · Business Consulting")}</p>
+      <p className="page-subtitle">{t("朱汉天 · 商业咨询 / 商业分析（BA） / 数字化咨询", "Hantian Zhu · Business Consulting, Business Analysis (BA) & Digital Consulting")}</p>
       <p className="profile-intro">{t(
-        "悉尼大学商业信息系统在读硕士，本科市场营销，求职方向为商业咨询。习惯先明确业务端要做的决定，再通过行业、渠道与用户证据对比方案取舍，必要时用流程图或原型把规则讲清楚。",
-        "Master of Commerce student in Business Information Systems at the University of Sydney with a marketing undergraduate degree, targeting business consulting. I start from the decision on the table, compare options with industry, channel, and user evidence, and map workflows or prototypes when operational rules need testing.",
+        "悉尼大学商业信息系统在读硕士，本科市场营销，求职方向为商业咨询、商业分析 / 业务分析（BA）与数字化咨询。擅长从业务决策与需求拆解切入，通过量化建模、多源数据口径核验与行业/用户证据评估商业可行性，并借助流程重构（BPR）与交互原型把业务规则落到实处。",
+        "Master of Commerce student in Business Information Systems at the University of Sydney with a marketing undergraduate degree, targeting business consulting, business analysis (BA), and digital consulting. I start from the business decision and requirements, evaluate feasibility via quantitative modelling, multi-source data reconciliation, and user evidence, and validate operational rules through BPR and interactive prototypes.",
       )}</p>
     </header>
     <div className="shell resume">
@@ -211,9 +211,9 @@ function Resume({ t, lang }: Info) {
             <h3>{t("立信会计师事务所 · BDO China", "BDO China (Shu Lun Pan CPAs)")}</h3>
             <p>{t("立信德豪管理咨询有限公司 · 能源与可持续发展咨询实习", "Lixin BDO Management Consulting Co., Ltd. · Energy & Sustainability Consulting Intern")}</p>
             <ul className="resume-internship">
-              <li><b>{t("跨境关税与供应链路径建模", "Tariff Modelling & Supply Chain Routing")}</b><p>{t("针对中国茶饮原料出海欧洲的关税成本痛点，评估 14 款茶饮小料，用 Excel 对其中 11 款比较从中国直发与在格鲁吉亚加工后出口欧盟的关税成本。结合中格自贸协定与格欧 DCFTA 核验优惠原产地准入条件，并开展价格敏感性分析，提出优先询价品类以及下一步需要核实的加工条件。", "To optimise EU export tariff costs for Chinese beverage ingredients, assessed 14 products and modelled tariffs in Excel for 11, comparing direct shipments with processing in Georgia before export to the EU. Verified preferential origin rules under the China–Georgia FTA and EU–Georgia DCFTA, and ran price sensitivity analyses to recommend which products to price with suppliers first and identify processing assumptions to verify.")}</p></li>
-              <li><b>{t("细分市场规模测算与数据口径清洗", "Market Sizing & Trade Data Cleansing")}</b><p>{t("针对目标市场苹果汁进口统计口径混杂的问题，精细拆解普通苹果汁与浓缩苹果汁海关税号（HS Code），扣除中国原产货物的复进口，估算境外来源的进口规模；据此分别针对瓶装零售与工业原料赛道提出商超采购价与加工厂需求的交叉验证方案。", "Addressed distorted import figures in the apple juice sector by analysing the apple juice and concentrate customs codes separately and excluding Chinese-origin re-imports to estimate imports from foreign suppliers. Defined distinct channel-validation plans targeting retail procurement pricing for bottled juice and industrial specs for concentrate.")}</p></li>
-              <li><b>{t("农产品选品与市场进入策略", "Fresh Produce & Beverage Category Selection")}</b><p>{t("针对海外农产品选品缺乏量化标准的问题，拆解樱桃、蓝莓及桃类的进口增速、来源集中度与供货窗口期，结合供货季和来源集中度，建议有条件地保留格鲁吉亚蓝莓的细分机会；独立完成柠檬汁与混合果蔬汁的贸易、渠道及配料交叉核验，主推的甜菜根柠檬汁单品成功入选团队优先索样与市场测试清单。", "Evaluated import growth, supplier concentration, and seasonality across cherries, blueberries, and stone fruit, identifying a potential niche for Georgian blueberries, subject to market access, buyer demand and landed cost. Independently cross-checked trade, retail, and ingredient data across lemon and mixed fruit-vegetable juices; a beetroot-lemon SKU I recommended was selected for the team's priority sampling and China market-testing shortlist.")}</p></li>
+              <li><b>{t("供应链与关税量化建模 · 商业可行性（Business Case）", "Supply Chain & Tariff Modelling · Business Case")}</b><p>{t("针对中国茶饮原料出海欧洲的关税成本痛点，搭建 14 款茶饮小料的供应链与关税量化模型，对 11 款产品建立“中国直发”与“格鲁吉亚加工转口欧盟”双路径成本测算；结合中格自贸协定与格欧 DCFTA 核验原产地规则并开展价格敏感性分析，为中转加工模式的商业可行性提供量化决策依据。", "Built a quantitative supply chain and tariff model across 14 beverage ingredients, comparing direct China-to-EU shipments against Georgia processing and re-export across 11 SKUs. Verified preferential origin rules under the China–Georgia FTA and EU–Georgia DCFTA and ran price sensitivity analyses to underpin the business case.")}</p></li>
+              <li><b>{t("多源数据清洗、口径核验与市场规模测算（Market Sizing）", "Data Cleansing, Reconciliation & Market Sizing")}</b><p>{t("针对目标市场苹果汁进口口径混杂问题，按海关税号（HS Code）开展多源数据清洗与口径核验，拆分普通与浓缩苹果汁并剔除中国原产复进口干扰，完成真实境外供给的市场规模测算（Market Sizing）及零售/工业分渠道交叉验证。", "Conducted multi-source data cleansing and reconciliation by HS Code to separate regular and concentrated apple juice, stripping out Chinese-origin re-imports to size genuine foreign supply and design channel cross-validation across retail and industrial buyers.")}</p></li>
+              <li><b>{t("市场进入策略（GTM）与选品渠道核验", "Go-To-Market (GTM) & Category Channel Validation")}</b><p>{t("围绕海外农产品市场进入策略（GTM）与品类机会分析，拆解樱桃、蓝莓及桃类的进口增速与供货窗口期，锁定格鲁吉亚蓝莓错峰切入机会；独立完成柠檬汁与混合果蔬汁的贸易数据与渠道核验，主推甜菜根柠檬汁入选优先索样与市场测试清单。", "Analysed import growth and supply windows across cherries, blueberries, and stone fruit to identify counter-seasonal GTM opportunities for Georgian blueberries. Independently cross-checked trade and channel data for lemon and mixed juices, with a recommended beetroot-lemon SKU selected for priority sampling and market testing.")}</p></li>
             </ul>
           </div>
         </article>

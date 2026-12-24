@@ -73,7 +73,7 @@ export function JobSmartCase({ language }: { language: JobSmartLanguage }) {
       <div className="shell report-lead-inner">
         <p className="eyebrow">{t("01 · 商业痛点", "01 · PROBLEM")}</p>
         <h2>{t("职业服务供给碎片化与阶段匹配断层", "Fragmented career services and stage-matching friction")}</h2>
-        <p>{t("访谈与用户旅程映射（User Journey Mapping）显示，学生参与度低并非源于服务供给不足，而是入口分散导致难以判断“哪项活动匹配当前阶段”；重构阶段化入口成为降低筛选成本与流失率的关键。", "Interviews and user journey mapping revealed low engagement stems not from scarce offerings, but from fragmented discovery—students struggle to match activities to their readiness stage, making structured entry points key to cutting drop-off.")}</p>
+        <p>{t("访谈与用户旅程映射（User Journey Mapping）显示，学生参与度低并非源于服务供给不足，而是入口分散导致难以判断“哪项活动匹配当前阶段”；重构阶段化入口是降低筛选与流失成本的关键。", "Interviews and user journey mapping revealed low engagement stems not from scarce offerings, but from fragmented discovery—students struggle to match activities to their readiness stage, making structured entry points key to cutting drop-off.")}</p>
       </div>
     </section>
     <section className="shell report-matrix case-stage">
