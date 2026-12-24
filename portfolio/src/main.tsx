@@ -205,7 +205,19 @@ function Resume({ t, lang }: Info) {
     </header>
     <div className="shell resume">
       <section aria-labelledby="experience"><h2 id="experience">{t("实习经历", "Experience")}</h2>
-        <article className="resume-entry"><p>{t("2026 年 12 月起", "From December 2026")}</p><div><h3>{t("立信会计师事务所（特殊普通合伙） · BDO China", "BDO China (Shu Lun Pan CPAs)")}</h3><p>{t("立信德豪管理咨询有限公司 · 能源与可持续发展咨询实习", "Lixin BDO Management Consulting Co., Ltd. · Energy & Sustainability Consulting Intern")}</p><p>{t("针对海外食品进入中国市场的机会评估问题，核查进口数据与销售渠道资料、测算细分品类市场规模并筛选候选产品；最终推荐的一款产品入选团队优先索样名单。", "Assessed China market entry opportunities for overseas food products by verifying import records and sales channels, sizing category niches, and screening candidates; one recommended product was placed on the team's priority sampling shortlist.")}</p></div></article>
+        <article className="resume-entry">
+          <p>{t("2026 年 12 月起", "From December 2026")}</p>
+          <div>
+            <h3>{t("立信会计师事务所 · BDO China", "BDO China (Shu Lun Pan CPAs)")}</h3>
+            <p>{t("立信德豪管理咨询有限公司 · 能源与可持续发展咨询实习", "Lixin BDO Management Consulting Co., Ltd. · Energy & Sustainability Consulting Intern")}</p>
+            <ul className="resume-internship">
+              <li><b>{t("关税测算与加工选址", "Tariff modelling and processing location")}</b><p>{t("评估 14 款茶饮小料，对 11 款用 Excel 比较从中国直发与在格鲁吉亚加工后出口欧盟的关税成本。结合中格自贸协定及格欧 DCFTA 核验优惠原产地条件，再用价格敏感性分析提出优先询价品类。", "Assessed 14 beverage ingredients and modelled tariffs in Excel for 11, comparing direct exports from China with processing in Georgia before export to the EU. Checked origin requirements under the China–Georgia FTA and EU–Georgia DCFTA, then tested price sensitivity to recommend which products to price with suppliers first.")}</p></li>
+              <li><b>{t("苹果汁与浓缩苹果汁市场", "Apple juice and concentrate market analysis")}</b><p>{t("按海关税号分别分析两类苹果汁，扣除中国原产货物的复进口，估算境外来源的进口规模。分别为瓶装苹果汁和浓缩苹果汁提出商超采购价、加工企业原料需求等验证重点。", "Analysed apple juice and concentrate under separate customs codes and excluded re-imports of Chinese-origin goods to estimate imports from foreign suppliers. Proposed checking retailer procurement prices for bottled juice and ingredient requirements at food processors for concentrate.")}</p></li>
+              <li><b>{t("樱桃与高增长鲜果选品", "Cherries and fast-growing fresh fruit")}</b><p>{t("拆解鲜樱桃、越橘属鲜果与桃及油桃的进口增量、来源集中度和供货季。结合中国进口旺季与格鲁吉亚供货窗口，建议仅保留格方蓝莓的细分机会，待核实准入、采购需求和到货成本。", "Compared import growth, supplier concentration and seasonality for cherries, Vaccinium fruit, and peaches and nectarines. Identified a niche opportunity for Georgian blueberries, subject to market access, buyer demand and landed costs.")}</p></li>
+              <li><b>{t("果汁品类研究 · 第 15、16 项", "Juice category research · Items 15 and 16")}</b><p>{t("独立研究其他柠檬汁和混合果蔬汁，交叉核查进口数据、渠道和配料。识别的一款甜菜根柠檬汁被列入团队优先索样及中国市场测试建议。", "Independently researched other lemon juices and mixed vegetable and fruit juices, cross-checking trade, retail and ingredient data. A beetroot and lemon juice I identified was included in the team's recommendations for priority sampling and China market testing.")}</p></li>
+            </ul>
+          </div>
+        </article>
       </section>
       <section aria-labelledby="education"><h2 id="education">{t("教育背景", "Education")}</h2>
         <EducationList lang={lang} />
