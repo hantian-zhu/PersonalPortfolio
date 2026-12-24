@@ -7,12 +7,12 @@ export const education = [
   {
     school: ["悉尼大学", "University of Sydney"],
     degree: ["商学硕士 · 商业信息系统", "Master of Commerce · Business Information Systems"],
-    start: ["2025 年 8 月起", "From August 2025"],
+    start: ["2025.08 – 2027.05", "Aug 2025 – May 2027"],
   },
   {
     school: ["纽卡斯尔大学", "University of Newcastle"],
     degree: ["学士学位 · 市场营销与领导力管理", "Undergraduate degree · Marketing & Leadership Management"],
-    start: ["2022 年", "2022"],
+    start: ["2024.11 毕业", "Graduated Nov 2024"],
   },
 ] as const
 
@@ -68,12 +68,12 @@ export function AboutPage({ t, lang }: Copy) {
       <a className="quiet-link back" href="#home"><span aria-hidden="true">←</span> {t("返回首页", "Back to home")}</a>
       <h1>{t("关于我", "About me")}</h1>
       <p className="profile-intro">{t(
-        "悉尼大学商业信息系统商学硕士在读，本科毕业于澳大利亚纽卡斯尔大学（市场营销与领导力管理），求职方向为商业咨询与数字化咨询。在立信会计师事务所（BDO China）立信德豪管理咨询实习期间，我深度参与跨境市场进入与供应链成本研究，通过海关数据口径清洗、关税与价格敏感性建模以及细分品类评估提出选品建议。我推荐的一款甜菜根柠檬汁被纳入团队的优先索样与市场测试建议。",
-        "Master of Commerce (Business Information Systems) candidate at the University of Sydney with a Bachelor's in Marketing and Leadership Management from the University of Newcastle, targeting business and digital consulting. As an Energy & Sustainability Consulting Intern at BDO China (Lixin BDO Management Consulting), I supported cross-border market-entry and supply-chain studies—cleansing customs trade data, building tariff and price-sensitivity models, and recommending a niche beverage SKU selected for the team's priority sampling shortlist.",
+        "悉尼大学商业信息系统商学硕士在读，本科毕业于澳大利亚纽卡斯尔大学（市场营销与领导力管理），求职方向为商业咨询、商业分析 / 业务分析（BA）与数字化咨询。在立信会计师事务所（BDO China）立信德豪管理咨询实习期间，深度参与跨境市场进入与供应链成本研究，通过海关数据口径清洗、关税与价格敏感性建模以及细分品类评估提出选品方案，主推的甜菜根柠檬汁单品入选团队优先索样与市场测试清单。",
+        "Master of Commerce (Business Information Systems) candidate at the University of Sydney with a Bachelor of Commerce in Marketing and Leadership Management from the University of Newcastle, targeting business consulting, business analysis (BA), and digital consulting. As an Energy & Sustainability Consulting Intern at BDO China (Lixin BDO Management Consulting), I worked on cross-border market-entry and supply-chain cost studies—cleansing customs trade data, building tariff and price-sensitivity models, and evaluating categories, with a recommended beetroot-lemon SKU selected for the team's priority sampling and market-testing shortlist.",
       )}</p>
       <p className="profile-intro">{t(
-        "作品集收录了几种不同的工作做法。做 Temu 案例时，我从低价首购切入，看折扣、扩品和交易治理各自怎么左右复购与信任；做门店预约时，我把顾客申请、店员审核和同一时段的冲突处理做成了可操作的原型。",
-        "This portfolio shows a few different ways I work through business problems. For Temu, I looked at how discounts, product assortment, and marketplace governance shape whether first-time buyers return. For the venue booking project, I turned guest requests, staff reviews, and same-slot conflict checks into a working prototype.",
+        "作品集收录了几种不同的分析与落地方式。做 Temu 案例时，从低价首购切入，拆解折扣、扩品与交易治理对复购和信任的取舍；做门店预约时，将顾客提单、店员审核与同档冲突校验做成可交互双端原型。",
+        "This portfolio highlights distinct ways of working across strategy and workflow design. In the Temu case, I examine how discounts, assortment expansion, and marketplace governance shape repeat buying and trust; in the venue reservation project, I turn guest requests, staff reviews, and same-slot conflict checks into a clickable two-sided prototype.",
       )}</p>
     </header>
     <div className="shell profile-detail">
