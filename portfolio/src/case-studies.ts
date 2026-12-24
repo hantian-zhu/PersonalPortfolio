@@ -19,7 +19,7 @@ export const cases = {
       { title: ["把等待时间放进同一张候选卡", "Put wait times on one station card"], body: ["模拟排序将行驶耗时与前车剩余充电时间取较大值（因为两者同时发生），再加上预计充电时长，让车主出门前就能横向比较各站点总耗时。", "The simulated ranking takes the longer of driving time and the current car's remaining charge time—since they overlap—then adds estimated charging duration so drivers can compare total trip time."] },
       { title: ["用本地队列展示预计到站意向", "Show arrival intent in a local queue"], body: ["Soft Queue 让车主登记预计到站时段，帮助判断同一时间可能有多少车赶来。实际站点预约与消息推送不在本次原型范围内。", "Soft Queue lets drivers post an estimated arrival slot to signal incoming demand. Live station reservations and push alerts sit outside the prototype."] },
     ],
-    validation: ["我参与需求与协同流程整理，并与团队共同完成交互概念原型。界面可完整走一遍选站、查看到站意向和模拟结算的流程；所有车况、排序与等待时长均为本地模拟数据，未经真实场站运营验证。", "I contributed to demand and coordination scoping and built the interactive concept prototype with the team. It walks through station comparison, arrival intent, and mock checkout using simulated data; wait times and operations have not been field-tested."],
+    validation: ["团队交付了交互概念原型，可用模拟数据体验状态查询、站点比选、到站意向登记和模拟结算。若后续能获得场站实时数据，建议在小范围试点中对照实际队列与等待时长，检验车主上报信息的准确性。", "The team delivered an interactive concept prototype covering station status, station comparison, arrival intent, and mock checkout. If live station data becomes available, a small pilot could compare driver reports with observed queues and wait times."],
   },
   "social-unlock": {
     name: ["Prezzee Social Unlock", "Prezzee Social Unlock"],
@@ -30,7 +30,7 @@ export const cases = {
       { title: ["用证据把范围收窄到“首次参加”", "Narrow the scope to a first outing"], body: ["我负责梳理费用压力与社交参与相关的研究证据，协助团队把设计问题从泛泛的社交激励收窄到“降低首次参加门槛”。", "I reviewed evidence on financial stress and social participation, helping the team narrow the problem from general incentives to joining for the first time."] },
       { title: ["把团购价、赠礼名额与同行安排合进一条路径", "Combine group pricing, gifted places, and a buddy"], body: ["团队设计了团购解锁、赠送名额（This One's on Me）以及可选同行伙伴，帮助初次参与者无须解释经济情况也能到场。", "The team combined group-unlocked pricing, gifted spots ('This One's on Me'), and an optional buddy so newcomers can attend without explaining their budget."] },
     ],
-    validation: ["原型演示了发现活动、接收赠礼名额、成团与签到的完整操作。活动价格与参与过程均为示例模拟，对真实参与率和社会连接的影响尚待后续测试。", "The prototype demonstrates browsing activities, accepting a gifted spot, reaching group size, and checking in. Listings and outcomes are simulated and remain to be field-tested."],
+    validation: ["团队交付了端到端交互原型，演示发现活动、接受赠礼、成团与签到。后续可通过小规模对照测试，衡量礼赠与团购对首次实际到场率和再次参与率的影响。", "The team delivered an interactive prototype covering discovery, gift acceptance, group unlock, and check-in. A small controlled pilot could measure how gifting and group pricing affect first-time attendance and repeat participation."],
   },
   "temu": {
     name: ["Temu", "Temu"],
@@ -63,6 +63,6 @@ export const cases = {
       { title: ["把六类画像收拢到三个职业阶段", "Group six personas into Discover, Prepare, Transition"], body: ["我参与整理访谈资料和用户旅程，协助团队把六类典型需求归纳为 Discover（方向探索）、Prepare（求职准备）与 Transition（职场适应）三段路径。", "I helped synthesise interview findings and user journeys as the team grouped six personas into three stages: Discover, Prepare, and Transition."] },
       { title: ["推进早期探索，并把路径做成交互报告", "Turn early exploration into an interactive pathway"], body: ["早期方案曾从简历与模拟招聘切入；结合产品负责人反馈后转向全阶段路径。我推进了早期概念探索，并将三阶段逻辑与迭代取舍整理成可交互报告。", "Early concepts focused on recruitment simulations before product-owner feedback broadened the scope. I drove early concept exploration and built the findings into an interactive report."] },
     ],
-    validation: ["交互报告汇总了访谈洞察、三阶段服务路径与方案迭代过程。实际参与率与留存效果属于待验证假设，当前仅记录研究与设计逻辑。", "The interactive report documents interview insights, the three-stage pathway, and design iterations. Actual uptake and retention remain hypotheses to validate."],
+    validation: ["交付物以可交互报告形式沉淀了访谈洞察、三阶段服务路径与产品定位迭代逻辑；后续落地建议以单学期新生队列为试点，追踪各阶段服务触达率与持续参与率。", "Delivered an interactive report synthesising interview insights, the three-stage pathway, and product-pivot rationale. Recommended rollout begins with a single-semester cohort pilot tracking stage-level uptake and retention."],
   },
 } as const satisfies Record<string, CaseStudy>
